@@ -19,6 +19,7 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.function.Consumer;
 
@@ -38,9 +39,18 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         scene = new Scene(appRoot, 300, 600);
+        scene.getStylesheets().add(getResource("styles.css").toExternalForm());
         appRoot.getChildren().add(loadFXML("loading"));
         stage.setScene(scene);
         stage.show();
+    }
+
+    private static URL getResource(String resourcePath) throws IOException {
+        URL resource = App.class.getResource(resourcePath);
+        if (resource == null) {
+            throw new IOException("Can't find resource: " + resourcePath);
+        }
+        return resource;
     }
 
     public static void setRoot(String fxml) throws IOException {
