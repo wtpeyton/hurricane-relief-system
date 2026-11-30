@@ -9,10 +9,11 @@
 
 <StackPane styleClass="popup-overlay" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.PopupController">
     <children>
-        <VBox alignment="CENTER_LEFT" maxWidth="260.0" spacing="14.0"
+        <VBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="260.0" spacing="14.0"
               styleClass="popup-card">
             <children>
-                <Label fx:id="titleLabel" styleClass="popup-title" wrapText="true" />
+                <Label fx:id="titleLabel" alignment="CENTER" maxWidth="Infinity"
+                       styleClass="popup-title" textAlignment="CENTER" wrapText="true" />
                 <StackPane fx:id="contentContainer" alignment="CENTER_LEFT" />
                 <HBox fx:id="buttonContainer" alignment="CENTER_RIGHT" spacing="8.0" />
             </children>
