@@ -35,7 +35,7 @@
 }
 
 .button:hover {
-    -fx-background-color: rgb(14, 49, 79);
+    -fx-background-color: #0e3f80;
 }
 
 /* Create Account button */

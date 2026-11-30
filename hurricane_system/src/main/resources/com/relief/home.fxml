@@ -47,7 +47,7 @@
          </children>
          <HBox spacing="10.0" alignment="CENTER">
             <children>
-               <Button text="Request Help" styleClass="action-button" onAction="#requestHelp">
+               <Button text="Request Help" contentDisplay="TOP" styleClass="action-button" onAction="#requestHelp">
                   <graphic>
                      <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                         <image>
@@ -56,7 +56,7 @@
                      </ImageView>
                   </graphic>
                </Button>
-               <Button text="Find Shelters" styleClass="action-button" onAction="#findShelters">
+               <Button text="Find Shelters" contentDisplay="TOP" styleClass="action-button" onAction="#findShelters">
                   <graphic>
                      <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                         <image>
