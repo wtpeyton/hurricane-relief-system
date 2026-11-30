@@ -24,7 +24,7 @@
 
 /* Main buttons */
 .button {
-    -fx-background-color: #07569B;
+    -fx-background-color: #11468C;
     -fx-text-fill: white;
     -fx-font-family: "Instrument Sans Medium";
     -fx-font-size: 13px;
@@ -35,7 +35,7 @@
 }
 
 .button:hover {
-    -fx-background-color: #123F67;
+    -fx-background-color: rgb(14, 49, 79);
 }
 
 /* Create Account button */
@@ -178,8 +178,9 @@
 }
 
 .home-title {
-    -fx-font-size: 22px;
-    -fx-font-weight: bold;
+    -fx-font-size: 28px;
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-weight: normal;
     -fx-text-fill: #123F67;
 }
 
