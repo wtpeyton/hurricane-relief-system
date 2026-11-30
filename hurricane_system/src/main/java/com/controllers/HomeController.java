@@ -36,4 +36,12 @@ public class HomeController {
         HurricaneReliefSystem.getInstance().logout(false);
         App.setRoot("login_options");
     }
+
+    /**
+     * Opens the shelter map.
+     */
+    @FXML
+    private void openMap() throws IOException {
+        App.showShelterMap();
+    }
 }
