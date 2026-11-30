@@ -16,12 +16,16 @@
 }
 
 .button:hover {
-    -fx-background-color: #008C95;
+    -fx-background-color: #123F67;
 }
 
 /* Create Account button */
 .teal-button {
     -fx-background-color: #008C95;
+}
+
+.teal-button:hover {
+    -fx-background-color: #006D75;
 }
 
 /* Continue as Guest button */
@@ -31,6 +35,10 @@
     -fx-border-color: #07569B;
     -fx-border-radius: 5px;
     -fx-border-width: 1px;
+}
+
+.outline-button:hover {
+    -fx-background-color: #DDECF5;
 }
 
 /* Headings */
