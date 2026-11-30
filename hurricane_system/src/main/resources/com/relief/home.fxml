@@ -32,7 +32,7 @@
                <children>
                   <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../images/home/warning_icon.png" />
+                        <Image url="@../../images/home/danger.png" />
                      </image>
                   </ImageView>
                   <VBox spacing="5.0">
@@ -51,7 +51,7 @@
                   <graphic>
                      <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                         <image>
-                           <Image url="@../../images/home/request_help_icon.png" />
+                           <Image url="@../../images/home/heart.png" />
                         </image>
                      </ImageView>
                   </graphic>
@@ -60,7 +60,7 @@
                   <graphic>
                      <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                         <image>
-                           <Image url="@../../images/home/find_shelters_icon.png" />
+                           <Image url="@../../images/home/location.png" />
                         </image>
                      </ImageView>
                   </graphic>

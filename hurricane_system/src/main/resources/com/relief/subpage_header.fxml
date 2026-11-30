@@ -2,11 +2,21 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.StackPane?>
 
 <StackPane styleClass="subpage-header" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SubpageHeaderController">
    <children>
-      <Button accessibleText="Go back" onAction="#goBack" styleClass="subpage-back-button" text="&#x2190;" StackPane.alignment="CENTER_LEFT" />
+      <Button accessibleText="Go back" onAction="#goBack" styleClass="subpage-back-button" StackPane.alignment="CENTER_LEFT">
+         <graphic>
+            <ImageView fitHeight="24.0" fitWidth="24.0" preserveRatio="true" smooth="true">
+               <image>
+                  <Image url="@../../images/navigation/arrow_left.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
       <Label fx:id="titleLabel" styleClass="page-title" text="Page Title" />
    </children>
 </StackPane>

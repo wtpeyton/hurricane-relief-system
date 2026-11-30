@@ -46,7 +46,7 @@
                 <Label styleClass="popup-title" text="Request Submitted" />
                 <ImageView fitHeight="36.0" fitWidth="36.0" preserveRatio="true">
                     <image>
-                        <Image url="@../../images/logo_small.png" />
+                        <Image url="@../../images/request/check.png" />
                     </image>
                 </ImageView>
             </children>
