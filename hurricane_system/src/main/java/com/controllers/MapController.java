@@ -10,6 +10,8 @@ import javafx.scene.web.WebView;
 import javafx.util.Duration;
 
 public class MapController {
+    @FXML
+    private SubpageHeaderController subpageHeaderController;
 
     @FXML
     private WebView webView;
@@ -18,6 +20,8 @@ public class MapController {
 
     @FXML
     private void initialize() {
+        subpageHeaderController.setTitle("Shelter Map");
+
         webView.getEngine().getLoadWorker().stateProperty().addListener(
                 (observable, oldState, newState) -> {
                     if (newState == Worker.State.SUCCEEDED) {

@@ -6,10 +6,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.web.WebView?>
 
-<BorderPane prefHeight="650.0" prefWidth="900.0"
-            xmlns="http://javafx.com/javafx/21.0.2"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.controllers.MapController">
+<VBox xmlns="http://javafx.com/javafx/21.0.2"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.controllers.MapController">
+      <fx:include fx:id="subpageHeader" source="subpage_header.fxml" />
+<BorderPane>
 
     <top>
         <VBox alignment="CENTER_LEFT" spacing="5.0">
@@ -18,9 +19,6 @@
             </padding>
 
             <children>
-                <Label text="Hurricane Shelter Map"
-                       style="-fx-font-size: 22px; -fx-font-weight: bold;" />
-
                 <Label fx:id="closestShelterLabel"
                        text="Closest shelter: Loading..." />
             </children>
@@ -32,3 +30,4 @@
     </center>
 
 </BorderPane>
+</VBox>
