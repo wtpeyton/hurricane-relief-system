@@ -33,7 +33,7 @@ public class ForgotPasswordController {
 
     @FXML 
     void continueAsGuest(ActionEvent event) throws IOException {
-        App.setRoot("home");
+        App.setRoot("main");
     }
 
     @FXML 

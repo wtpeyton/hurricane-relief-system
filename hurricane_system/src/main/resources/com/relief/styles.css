@@ -101,6 +101,7 @@
 .page-title {
     -fx-font-size: 20px;
     -fx-text-fill: #123F67;
+    -fx-font-weight: bold;
 }
 
 /* Welcome message */
@@ -150,4 +151,65 @@
     -fx-font-size: 22px;
     -fx-font-weight: bold;
     -fx-text-fill: #123F67;
+}
+
+.bottom-nav {
+    -fx-background-color: white;
+    -fx-border-color: #D6DEE6 transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+    -fx-padding: 6px;
+    -fx-spacing: 6px;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 5px;
+    -fx-text-fill: #123F67;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 5px;
+}
+
+.nav-button:hover,
+.nav-button-active {
+    -fx-background-color: #DDECF5;
+    -fx-text-fill: #07569B;
+}
+
+.subpage-header {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #D6DEE6 transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 8px 12px;
+    -fx-min-height: 48px;
+}
+
+.subpage-back-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #07569B;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-padding: 3px 8px;
+}
+
+.subpage-back-button:hover {
+    -fx-background-color: #DDECF5;
+}
+
+.submitted-popup {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-color: #008C95;
+    -fx-border-radius: 8px;
+    -fx-border-width: 2px;
+    -fx-padding: 12px 14px;
+    -fx-spacing: 12px;
+    -fx-max-width: 250px;
+    -fx-effect: dropshadow(gaussian, rgba(18, 63, 103, 0.3), 12, 0, 0, 3);
+}
+
+.submitted-popup-text {
+    -fx-text-fill: #123F67;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
 }

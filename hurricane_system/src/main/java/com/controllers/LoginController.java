@@ -59,9 +59,9 @@ public class LoginController {
         String phoneNumber = phoneNumberField.getText();
         String password = passwordField.getText();
         if(HurricaneReliefSystem.getInstance().login(phoneNumber, password)){
-            App.setRoot("home");    
+            App.setRoot("main");
         } else {
-            showError("Could not find that user.");
+            showError("Invalid credentials.");
         }
     }
 
@@ -78,7 +78,7 @@ public class LoginController {
 
     @FXML
     void continueAsGuest(ActionEvent event) throws IOException {
-        App.setRoot("home");
+        App.setRoot("main");
     }
 
     @FXML 

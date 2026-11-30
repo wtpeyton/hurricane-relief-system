@@ -26,8 +26,55 @@
             <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
          </padding>
       </HBox>
+      <VBox spacing="5.0" styleClass="hurricane-warning-box">
+         <children>
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+               <children>
+                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../images/home/warning_icon.png" />
+                     </image>
+                  </ImageView>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label text="Hurricane Name" styleClass="hurricane-warning-title" />
+                        <Label text="Active • Category 3" styleClass="hurricane-warning-text" />
+                        <Label text="Affected ZIP Codes: 29201, 29204, 20205" styleClass="hurricane-warning-text" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+         </children>
+         <HBox spacing="10.0" alignment="CENTER">
+            <children>
+               <Button text="Request Help" styleClass="action-button" onAction="#requestHelp">
+                  <graphic>
+                     <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                        <image>
+                           <Image url="@../../images/home/request_help_icon.png" />
+                        </image>
+                     </ImageView>
+                  </graphic>
+               </Button>
+               <Button text="Find Shelters" styleClass="action-button" onAction="#findShelters">
+                  <graphic>
+                     <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                        <image>
+                           <Image url="@../../images/home/find_shelters_icon.png" />
+                        </image>
+                     </ImageView>
+                  </graphic>
+               </Button>
+            </children>
+         </HBox>
+      </VBox>
       <Button text="View Shelter Map" onAction="#openMap" />
-      <Button fx:id="primaryButton" onAction="#switchToSecondary" text="Switch to Login Options" />
+      <Label text="My Requests" />
+      <VBox fx:id="myRequestsContainer" spacing="5.0">
+         <children>
+            <!-- My requests will be dynamically added here -->
+         </children>
+      </VBox>
    </children>
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="25.0" />
