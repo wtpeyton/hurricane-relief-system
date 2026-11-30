@@ -1,11 +1,13 @@
 package com.relief;
 import com.controllers.ShelterDetailsController;
 import com.model.Shelter;
+import javafx.scene.control.Button;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -14,20 +16,25 @@ import java.util.function.Consumer;
 import com.model.Request;
 
 import com.controllers.RequestController;
+import com.controllers.PopupController;
 
 /**
  * JavaFX App
  */
 public class App extends Application {
 
+    private static final StackPane appRoot = new StackPane();
+
     private static Scene scene;
     private static Consumer<Parent> navigationAction;
     private static Consumer<Parent> replacementAction;
     private static Runnable backAction;
+    private static Parent popupOverlay;
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("loading"), 300, 600);
+        scene = new Scene(appRoot, 300, 600);
+        appRoot.getChildren().add(loadFXML("loading"));
         stage.setScene(scene);
         stage.show();
     }
@@ -37,7 +44,8 @@ public class App extends Application {
             navigationAction = null;
             backAction = null;
         }
-        scene.setRoot(loadFXML(fxml));
+        popupOverlay = null;
+        appRoot.getChildren().setAll(loadFXML(fxml));
     }
 
     public static void setNavigationAction(Consumer<Parent> action) {
@@ -100,6 +108,30 @@ public class App extends Application {
         shelterDetailsController.setShelter(shelter);
 
         navigateTo(screen);
+    }
+
+    public static void showPopup(String title, Parent content, Button... buttons) throws IOException {
+        FXMLLoader loader = createLoader("popup");
+        Parent screen = loader.load();
+
+        PopupController popupController = loader.getController();
+        if (popupController == null) {
+            throw new IllegalStateException("popup.fxml does not define a PopupController.");
+        }
+        popupController.setTitle(title);
+        popupController.setContent(content);
+        popupController.setButtons(buttons);
+
+        closePopup();
+        popupOverlay = screen;
+        appRoot.getChildren().add(screen);
+    }
+
+    public static void closePopup() {
+        if (popupOverlay != null) {
+            appRoot.getChildren().remove(popupOverlay);
+            popupOverlay = null;
+        }
     }
 
     public static FXMLLoader createLoader(String fxml) throws IOException {

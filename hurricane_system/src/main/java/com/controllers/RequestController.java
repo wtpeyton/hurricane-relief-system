@@ -1,12 +1,18 @@
 package com.controllers;
 
+import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.animation.PauseTransition;
 import javafx.beans.binding.Bindings;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import com.model.Request;
 import com.model.RequestType;
+import com.relief.App;
 
 public class RequestController {
     @FXML
@@ -65,7 +71,21 @@ public class RequestController {
     }
 
     @FXML
-    private void editDescription() {
-        // Show popup
+    private void editDescription() throws IOException {
+        Button cancel = new Button("Cancel");
+        cancel.setOnAction(event -> App.closePopup());
+
+        Button save = new Button("Save");
+        save.setOnAction(event -> {
+            // Save form values
+            App.closePopup();
+        });
+
+        App.showPopup(
+            "Edit Description",
+            new VBox(8, new Label("Description"), new TextArea()),
+            cancel,
+            save
+        );
     }
 }

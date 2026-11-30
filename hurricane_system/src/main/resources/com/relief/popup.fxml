@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane styleClass="popup-overlay" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.PopupController">
+    <children>
+        <VBox alignment="CENTER_LEFT" maxWidth="260.0" spacing="14.0"
+              styleClass="popup-card">
+            <children>
+                <Label fx:id="titleLabel" styleClass="popup-title" wrapText="true" />
+                <StackPane fx:id="contentContainer" alignment="CENTER_LEFT" />
+                <HBox fx:id="buttonContainer" alignment="CENTER_RIGHT" spacing="8.0" />
+            </children>
+            <padding>
+                <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+            </padding>
+        </VBox>
+    </children>
+    <stylesheets>
+        <URL value="@styles.css" />
+    </stylesheets>
+</StackPane>
