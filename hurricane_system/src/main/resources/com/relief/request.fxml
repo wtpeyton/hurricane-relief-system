@@ -40,10 +40,10 @@
                 </VBox>
             </children>
         </VBox>
-        <HBox fx:id="submittedPopup" alignment="CENTER" managed="false" mouseTransparent="true"
-              styleClass="submitted-popup" visible="false" StackPane.alignment="BOTTOM_CENTER">
+        <HBox fx:id="submittedPopup" alignment="CENTER" managed="false" mouseTransparent="true" maxHeight="-Infinity"
+              styleClass="popup-card,submitted-popup" visible="false" StackPane.alignment="CENTER">
             <children>
-                <Label styleClass="submitted-popup-text" text="Request Submitted" />
+                <Label styleClass="popup-title" text="Request Submitted" />
                 <ImageView fitHeight="36.0" fitWidth="36.0" preserveRatio="true">
                     <image>
                         <Image url="@../../images/logo_small.png" />
@@ -51,7 +51,7 @@
                 </ImageView>
             </children>
             <StackPane.margin>
-                <Insets bottom="20.0" />
+                <Insets left="20.0" right="20.0" />
             </StackPane.margin>
         </HBox>
     </children>
