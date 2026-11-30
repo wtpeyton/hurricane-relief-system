@@ -61,7 +61,7 @@ public class LoginController {
         if(HurricaneReliefSystem.getInstance().login(phoneNumber, password)){
             App.setRoot("main");
         } else {
-            showError("Could not find that user.");
+            showError("Invalid credentials.");
         }
     }
 
