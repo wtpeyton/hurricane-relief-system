@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" prefHeight="600.0" prefWidth="300.0" spacing="20.0" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ProfileGuestController">
+   <children>
+        <ImageView fitHeight="100.0" fitWidth="100.0" preserveRatio="true" smooth="true">
+            <image>
+                <Image url="@../../images/logo_small.png" />
+            </image>
+        </ImageView>
+        <Label styleClass="welcome-title" text="Surge is better with an account" />
+        <Button text="Create Account"
+                onAction="#createAccount"
+                prefWidth="180"
+                styleClass="button,teal-button" />
+
+        <Button text="Log In"
+                onAction="#login"
+                prefWidth="180" />
+        </children>
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
+</VBox>

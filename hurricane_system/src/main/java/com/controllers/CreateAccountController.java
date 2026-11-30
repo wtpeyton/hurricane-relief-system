@@ -87,7 +87,7 @@ public class CreateAccountController {
             }
 
             if (system.login(phoneNumber, password)) {
-                App.setRoot("home");
+                App.setRoot("main");
             } else {
                 showError("Account was created, but automatic sign-in failed. Please log in.");
                 App.setRoot("login");
@@ -126,6 +126,6 @@ public class CreateAccountController {
         HurricaneReliefSystem system = HurricaneReliefSystem.getInstance();
 
         if(system.loginAsGuest())
-            App.setRoot("home");
+            App.setRoot("main");
     }
 }

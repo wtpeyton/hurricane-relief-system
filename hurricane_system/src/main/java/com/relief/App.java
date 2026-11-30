@@ -1,4 +1,6 @@
 package com.relief;
+import com.controllers.ShelterDetailsController;
+import com.model.Shelter;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -7,6 +9,11 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.function.Consumer;
+
+import com.model.Request;
+
+import com.controllers.RequestController;
 
 /**
  * JavaFX App
@@ -14,6 +21,9 @@ import java.io.IOException;
 public class App extends Application {
 
     private static Scene scene;
+    private static Consumer<Parent> navigationAction;
+    private static Consumer<Parent> replacementAction;
+    private static Runnable backAction;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -23,12 +33,85 @@ public class App extends Application {
     }
 
     public static void setRoot(String fxml) throws IOException {
+        if (!"main".equals(fxml)) {
+            navigationAction = null;
+            backAction = null;
+        }
         scene.setRoot(loadFXML(fxml));
     }
 
-    private static Parent loadFXML(String fxml) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
-        return fxmlLoader.load();
+    public static void setNavigationAction(Consumer<Parent> action) {
+        navigationAction = action;
+    }
+
+    public static void setBackAction(Runnable action) {
+        backAction = action;
+    }
+
+    public static void navigateTo(Parent screen) {
+        if (navigationAction == null) {
+            throw new IllegalStateException("No navigation action set.");
+        }
+        navigationAction.accept(screen);
+    }
+
+    public static void replaceCurrent(Parent screen) throws IOException {
+        if (replacementAction == null) {
+            throw new IllegalStateException("No replacement action set.");
+        }
+        replacementAction.accept(screen);
+    }
+
+    public static void setReplacementAction(Consumer<Parent> action) {
+        replacementAction = action;
+    }
+
+    public static void navigateTo(String fxml) throws IOException {
+        navigateTo(loadFXML(fxml));
+    }
+
+    public static void goBack() {
+        if (backAction == null) {
+            throw new IllegalStateException("No back action set.");
+        }
+        backAction.run();
+    }
+
+    public static void showRequest(Request request, boolean submitted) throws IOException {
+        FXMLLoader loader = createLoader("request");
+        Parent screen = loader.load();
+
+        RequestController requestController = loader.getController();
+        requestController.setRequest(request);
+
+        if (submitted) {
+            replaceCurrent(screen);
+            requestController.showSubmittedPopup();
+        } else {
+            navigateTo(screen);
+        }
+    }
+
+    public static void showShelterDetails(Shelter shelter) throws IOException {
+        FXMLLoader loader = createLoader("shelter_details");
+        Parent screen = loader.load();
+
+        ShelterDetailsController shelterDetailsController = loader.getController();
+        shelterDetailsController.setShelter(shelter);
+
+        navigateTo(screen);
+    }
+
+    public static FXMLLoader createLoader(String fxml) throws IOException {
+        var resource = App.class.getResource(fxml + ".fxml");
+        if (resource == null) {
+            throw new IOException("Can't find FXML: " + fxml + ".fxml");
+        }
+        return new FXMLLoader(resource);
+    }
+
+    public static Parent loadFXML(String fxml) throws IOException {
+        return createLoader(fxml).load();
     }
 
     public static void main(String[] args) {
