@@ -175,6 +175,7 @@
     -fx-text-fill: #123F67;
     -fx-font-size: 11px;
     -fx-font-weight: bold;
+    -fx-graphic-text-gap: 2px;
     -fx-padding: 10px 5px;
 }
 

@@ -12,6 +12,8 @@ import com.relief.App;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 
 public class MainController {
@@ -52,6 +54,28 @@ public class MainController {
 
     @FXML
     private Button profileButton;
+
+    @FXML
+    private ImageView homeIcon;
+
+    @FXML
+    private ImageView volunteerIcon;
+
+    @FXML
+    private ImageView profileIcon;
+
+    private final Image homeImage = new Image(
+            getClass().getResource("/images/navigation/home.png").toExternalForm());
+    private final Image homeSelectedImage = new Image(
+            getClass().getResource("/images/navigation/home_selected.png").toExternalForm());
+    private final Image volunteerImage = new Image(
+            getClass().getResource("/images/navigation/user.png").toExternalForm());
+    private final Image volunteerSelectedImage = new Image(
+            getClass().getResource("/images/navigation/user_selected.png").toExternalForm());
+    private final Image profileImage = new Image(
+            getClass().getResource("/images/navigation/profile.png").toExternalForm());
+    private final Image profileSelectedImage = new Image(
+            getClass().getResource("/images/navigation/profile_selected.png").toExternalForm());
 
     @FXML
     private void initialize() throws IOException {
@@ -98,6 +122,10 @@ public class MainController {
             button.getStyleClass().remove("nav-button-active");
         }
         activeButton.getStyleClass().add("nav-button-active");
+
+        homeIcon.setImage(activeButton == homeButton ? homeSelectedImage : homeImage);
+        volunteerIcon.setImage(activeButton == volunteerButton ? volunteerSelectedImage : volunteerImage);
+        profileIcon.setImage(activeButton == profileButton ? profileSelectedImage : profileImage);
     }
 
     public void navigateTo(Parent screen) {
