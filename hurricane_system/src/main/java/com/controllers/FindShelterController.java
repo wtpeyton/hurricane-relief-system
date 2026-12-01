@@ -62,4 +62,13 @@ public class FindShelterController {
         Shelter testShelter = new Shelter("Test Shelter", testAddress, 100, true, new ArrayList<>(), MedicalService.HIGH_SERVICE, true, Accessibility.VERY_ACCESSIBLE, new User(), new ArrayList<>(), new ArrayList<>());
         App.showShelterDetails(testShelter);
     }
+
+    /**
+     * Switches to the shelter map view.
+     * @throws IOException if the screen cannot be loaded
+     */
+    @FXML
+    private void showMapView() throws IOException {
+        App.replaceWithShelterMap();
+    }
 }

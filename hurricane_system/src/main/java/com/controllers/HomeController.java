@@ -30,7 +30,7 @@ public class HomeController {
 
     @FXML
     private void findShelters() throws IOException {
-        App.navigateTo("find_shelter");
+        App.showShelterMap();
     }
 
     @FXML
@@ -65,13 +65,5 @@ public class HomeController {
         
         
 
-    }
-
-    /**
-     * Opens the shelter map.
-     */
-    @FXML
-    private void openMap() throws IOException {
-        App.showShelterMap();
     }
 }

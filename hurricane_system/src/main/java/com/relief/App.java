@@ -162,6 +162,7 @@ public class App extends Application {
 
     /**
      * Opens the map and displays all shelter locations.
+     * @throws IOException if the map screen cannot be loaded
      */
     public static void showShelterMap() throws IOException {
         FXMLLoader loader = createLoader("map_view");
@@ -178,6 +179,31 @@ public class App extends Application {
         }
 
         navigateTo(screen);
+
+        if (!addresses.isEmpty()) {
+            controller.showAddressesOnMap(
+                    addresses.toArray(new Address[0])
+            );
+        }
+    }
+    /**
+     * Opens the map and displays all shelter locations.
+     */
+    public static void replaceWithShelterMap() throws IOException {
+        FXMLLoader loader = createLoader("map_view");
+        Parent screen = loader.load();
+
+        MapController controller = loader.getController();
+
+        ArrayList<Address> addresses = new ArrayList<>();
+
+        for (Shelter shelter : HurricaneReliefSystem.getInstance().getShelterList()) {
+            if (shelter.getLocation() != null) {
+                addresses.add(shelter.getLocation());
+            }
+        }
+
+        replaceCurrent(screen);
 
         if (!addresses.isEmpty()) {
             controller.showAddressesOnMap(
