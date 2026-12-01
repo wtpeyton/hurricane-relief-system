@@ -11,6 +11,12 @@ import javafx.scene.layout.Priority;
 import javafx.geometry.Pos;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import javafx.event.ActionEvent;
+import javafx.scene.control.Button;
+import javafx.scene.control.ToggleButton;
 
 public class FindShelterController {
     @FXML
@@ -26,10 +32,40 @@ public class FindShelterController {
     private VBox singleShelter;
 
     @FXML
+    private ToggleButton petsFilter;
+
+    @FXML
+    private ToggleButton medicalFilter;
+
+    @FXML
+    private ToggleButton accessibilityFilter;
+
+    @FXML
+    private Button sortDirectionButton;
+
+    private ArrayList<Shelter> nearbyShelters;
+    private boolean ascending = false;
+
+    /**
+     * Initializes the shelter list in order of proximity.
+     */
+    @FXML
     private void initialize() {
         subpageHeaderController.setTitle("Find Shelter");
 
-        for (Shelter shelter : HurricaneReliefSystem.getInstance().findNearbyShelters()) {
+        nearbyShelters = HurricaneReliefSystem.getInstance().findNearbyShelters();
+
+        displayShelters(nearbyShelters);
+    }
+
+    /**
+     * Displays the shelters in the given order.
+     * @param shelters the shelters to display
+     */
+    private void displayShelters(ArrayList<Shelter> shelters) {
+        sheltersContainer.getChildren().clear();
+
+        for (Shelter shelter : shelters) {
 
             VBox item = new VBox(5);
             item.getStyleClass().add("shelter-card");
@@ -94,6 +130,87 @@ public class FindShelterController {
 
             sheltersContainer.getChildren().add(item);
         }
+    }
+
+    /**
+     * Selects a sorting option and resets the sorting direction.
+     * @param event the selected sorting button
+     */
+    @FXML
+    private void sortShelters(ActionEvent event) {
+        ToggleButton selected = (ToggleButton) event.getSource();
+
+        if (selected != petsFilter) {
+            petsFilter.setSelected(false);
+        }
+
+        if (selected != medicalFilter) {
+            medicalFilter.setSelected(false);
+        }
+
+        if (selected != accessibilityFilter) {
+            accessibilityFilter.setSelected(false);
+        }
+
+        ascending = false;
+        applySort();
+    }
+
+    /**
+     * Reverses the current sorting direction.
+     */
+    @FXML
+    private void reverseSort() {
+        ascending = !ascending;
+        applySort();
+    }
+
+    /**
+     * Sorts the shelters based on the selected option and direction.
+     */
+    private void applySort() {
+        ArrayList<Shelter> sortedShelters = new ArrayList<>(nearbyShelters);
+
+        if (petsFilter.isSelected()) {
+            if (ascending) {
+                sortedShelters.sort(
+                        Comparator.comparing(Shelter::isPetAcceptance));
+            } else {
+                sortedShelters.sort(
+                        Comparator.comparing(Shelter::isPetAcceptance).reversed());
+            }
+
+        } else if (medicalFilter.isSelected()) {
+            if (ascending) {
+                sortedShelters.sort(
+                        Comparator.comparing(Shelter::getMedicalService));
+            } else {
+                sortedShelters.sort(
+                        Comparator.comparing(Shelter::getMedicalService).reversed());
+            }
+
+        } else if (accessibilityFilter.isSelected()) {
+            if (ascending) {
+                sortedShelters.sort(
+                        Comparator.comparing(Shelter::getAccessibility).reversed());
+            } else {
+                sortedShelters.sort(
+                        Comparator.comparing(Shelter::getAccessibility));
+            }
+
+        } else {
+            if (ascending) {
+                Collections.reverse(sortedShelters);
+            }
+        }
+
+        if (ascending) {
+            sortDirectionButton.setText("↑↓");
+        } else {
+            sortDirectionButton.setText("↓↑");
+        }
+
+        displayShelters(sortedShelters);
     }
 
     /**

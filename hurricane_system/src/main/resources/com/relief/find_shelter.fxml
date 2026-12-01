@@ -49,24 +49,28 @@
                 </StackPane>
 
                 <!-- Shelter sorting options -->
-                <HBox alignment="CENTER_LEFT" spacing="4.0">
+                <HBox alignment="CENTER_LEFT" spacing="6.0">
                     <children>
                         <ToggleButton fx:id="petsFilter"
                                     text="Pets Allowed"
                                     onAction="#sortShelters"
-                                    styleClass="shelter-filter" />
+                                    styleClass="shelter-filter"
+                                    HBox.hgrow="ALWAYS"
+                                    maxWidth="Infinity" />
 
                         <ToggleButton fx:id="medicalFilter"
                                     text="Medical"
                                     onAction="#sortShelters"
-                                    styleClass="shelter-filter" />
+                                    styleClass="shelter-filter"
+                                    HBox.hgrow="ALWAYS"
+                                    maxWidth="Infinity" />
 
                         <ToggleButton fx:id="accessibilityFilter"
                                     text="Accessibility"
                                     onAction="#sortShelters"
-                                    styleClass="shelter-filter" />
-
-                        <Region HBox.hgrow="ALWAYS" />
+                                    styleClass="shelter-filter"
+                                    HBox.hgrow="ALWAYS"
+                                    maxWidth="Infinity" />
 
                         <Button fx:id="sortDirectionButton"
                                 text="↓↑"
