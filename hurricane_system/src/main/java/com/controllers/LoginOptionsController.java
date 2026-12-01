@@ -30,6 +30,6 @@ public class LoginOptionsController {
 
     @FXML
     void continueAsGuest(ActionEvent event) throws IOException {
-        App.setRoot("home");
+        App.setRoot("main");
     }
 }

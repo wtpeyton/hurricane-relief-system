@@ -1,22 +1,41 @@
 
+@font-face {
+    font-family: "Instrument Sans";
+    font-weight: normal;
+    src: url("fonts/InstrumentSans-Regular.ttf");
+}
+
+@font-face {
+    font-family: "Instrument Sans Medium";
+    font-weight: normal;
+    src: url("fonts/InstrumentSans-Medium.ttf");
+}
+
+@font-face {
+    font-family: "Instrument Sans";
+    font-weight: bold;
+    src: url("fonts/InstrumentSans-Bold.ttf");
+}
+
 .root {
     -fx-background-color: #F5F5F5;
-    -fx-font-family: "Arial";
+    -fx-font-family: "Instrument Sans";
 }
 
 /* Main buttons */
 .button {
-    -fx-background-color: #07569B;
+    -fx-background-color: #11468C;
     -fx-text-fill: white;
-    -fx-font-size: 12px;
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-size: 17px;
     -fx-font-weight: normal;
-    -fx-background-radius: 5px;
+    -fx-background-radius: 9px;
     -fx-padding: 8px 15px;
     -fx-cursor: hand;
 }
 
 .button:hover {
-    -fx-background-color: #008C95;
+    -fx-background-color: #0e3f80;
 }
 
 /* Create Account button */
@@ -24,13 +43,26 @@
     -fx-background-color: #008C95;
 }
 
+.teal-button:hover {
+    -fx-background-color: #006D75;
+}
+
 /* Continue as Guest button */
 .outline-button {
     -fx-background-color: white;
     -fx-text-fill: #07569B;
     -fx-border-color: #07569B;
-    -fx-border-radius: 5px;
+    -fx-border-radius: 9px;
     -fx-border-width: 1px;
+}
+
+.outline-button:hover {
+    -fx-background-color: #DDECF5;
+}
+
+/* Home Screen Buttons */
+.action-button {
+    -fx-font-size: 13px;
 }
 
 /* Headings */
@@ -99,14 +131,18 @@
 
 /* Page titles */
 .page-title {
-    -fx-font-size: 20px;
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-size: 22px;
     -fx-text-fill: #123F67;
+    -fx-font-weight: normal;
 }
 
 /* Welcome message */
 .welcome-title {
-    -fx-font-size: 18px;
-    -fx-text-fill: #123F67;
+    -fx-font-size: 17px;
+    -fx-text-fill: #11468C;
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-weight: normal;
 }
 
 /* Labels above text fields */
@@ -147,7 +183,80 @@
 }
 
 .home-title {
-    -fx-font-size: 22px;
-    -fx-font-weight: bold;
+    -fx-font-size: 28px;
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-weight: normal;
     -fx-text-fill: #123F67;
+}
+
+.bottom-nav {
+    -fx-background-color: white;
+    -fx-border-color: #D6DEE6 transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+    -fx-padding: 6px;
+    -fx-spacing: 6px;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 5px;
+    -fx-text-fill: #123F67;
+    -fx-font-size: 11px;
+    -fx-graphic-text-gap: 2px;
+    -fx-padding: 10px 5px;
+}
+
+.nav-button:hover {
+    -fx-background-color: #DDECF5;
+}
+
+.nav-button-active {
+    -fx-background-color: #DDECF5;
+    -fx-text-fill: #07569B;
+}
+
+.subpage-header {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #D6DEE6 transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 8px 12px;
+    -fx-min-height: 48px;
+}
+
+.subpage-back-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #07569B;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-padding: 3px 8px;
+}
+
+.subpage-back-button:hover {
+    -fx-background-color: #DDECF5;
+}
+
+.submitted-popup {
+    -fx-spacing: 12px;
+    -fx-max-width: 250px;
+    -fx-padding: 18px 14px;
+}
+
+.popup-overlay {
+    -fx-background-color: rgba(0, 0, 0, 0.45);
+    -fx-padding: 20px;
+}
+
+.popup-card {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(18, 63, 103, 0.35), 16, 0, 0, 4);
+}
+
+.popup-title {
+    -fx-text-fill: #123F67;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
 }

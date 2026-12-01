@@ -23,7 +23,7 @@
             <Image url="@../../images/logo_small.png" />
          </image>
       </ImageView>
-      <Label styleClass="welcome-title" text="Let's find you assistance" />
+      <Label styleClass="welcome-title" textAlignment="CENTER" wrapText="true" maxWidth="140.0" text="Let's find you assistance" />
       <Label prefWidth="324.0" styleClass="form-label" text="Phone Number" />
       <StackPane>
          <children>

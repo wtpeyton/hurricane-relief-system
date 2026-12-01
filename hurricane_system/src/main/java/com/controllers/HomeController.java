@@ -8,11 +8,25 @@ import com.model.Permission;
 import com.model.User;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
 
 
 public class HomeController {
     @FXML
     private Label greetingLabel;
+
+    @FXML
+    private VBox myRequestsContainer;
+
+    @FXML
+    private void requestHelp() throws IOException {
+        App.navigateTo("request_help");
+    }
+
+    @FXML
+    private void findShelters() throws IOException {
+        App.navigateTo("find_shelter");
+    }
 
     @FXML
     private void initialize() {
@@ -29,11 +43,19 @@ public class HomeController {
 
         String firstName = currentUser.getFirstName();
         greetingLabel.setText("Hello, " + (firstName.isBlank() ? "User" : firstName));
+        
+        loadMyRequests();
     }
 
+    private void loadMyRequests() {
+        // Implement logic to load and display the user's requests in myRequestsContainer
+    }
+
+    /**
+     * Opens the shelter map.
+     */
     @FXML
-    private void switchToSecondary() throws IOException {
-        HurricaneReliefSystem.getInstance().logout(false);
-        App.setRoot("login_options");
+    private void openMap() throws IOException {
+        App.showShelterMap();
     }
 }

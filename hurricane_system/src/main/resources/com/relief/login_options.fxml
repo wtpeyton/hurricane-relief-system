@@ -16,16 +16,16 @@
       </ImageView>
    <Button text="Create Account"
          onAction="#createAccount"
-         prefWidth="180"
+         prefWidth="260"
          styleClass="button,teal-button" />
 
    <Button text="Log In"
          onAction="#login"
-         prefWidth="180" />
+         prefWidth="260" />
 
    <Button text="Continue as Guest"
          onAction="#continueAsGuest"
-         prefWidth="180"
+         prefWidth="260"
          styleClass="button,outline-button" />
    </children>
    <stylesheets>

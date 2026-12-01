@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+
+<BorderPane prefHeight="600.0" prefWidth="300.0" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.MainController">
+   <center>
+      <StackPane fx:id="contentArea" />
+   </center>
+   <bottom>
+      <HBox styleClass="bottom-nav">
+         <children>
+            <Button fx:id="homeButton" contentDisplay="TOP" maxWidth="Infinity" onAction="#showHome" styleClass="nav-button" text="Home" HBox.hgrow="ALWAYS">
+               <graphic>
+                  <ImageView fx:id="homeIcon" fitHeight="24.0" fitWidth="24.0" preserveRatio="true" smooth="true">
+                     <image>
+                        <Image url="@../../images/navigation/home.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="volunteerButton" contentDisplay="TOP" maxWidth="Infinity" onAction="#showVolunteer" styleClass="nav-button" text="Volunteer" HBox.hgrow="ALWAYS">
+               <graphic>
+                  <ImageView fx:id="volunteerIcon" fitHeight="28.0" fitWidth="28.0" preserveRatio="true" smooth="true">
+                     <image>
+                        <Image url="@../../images/navigation/user.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="profileButton" contentDisplay="TOP" maxWidth="Infinity" onAction="#showProfile" styleClass="nav-button" text="Profile" HBox.hgrow="ALWAYS">
+               <graphic>
+                  <ImageView fx:id="profileIcon" fitHeight="24.0" fitWidth="24.0" preserveRatio="true" smooth="true">
+                     <image>
+                        <Image url="@../../images/navigation/profile.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
+      </HBox>
+   </bottom>
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
+</BorderPane>
