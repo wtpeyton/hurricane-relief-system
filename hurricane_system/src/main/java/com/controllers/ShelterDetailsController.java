@@ -31,7 +31,7 @@ public class ShelterDetailsController {
         subpageHeaderController.setTitle("Shelter Details");
     }
 
-    public void setShelter(Shelter shelter) {
-        // Implement
+    public void setShelter(Shelter shelter) { //setShelter 
+        
     }
 }
