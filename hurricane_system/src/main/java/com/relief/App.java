@@ -211,7 +211,14 @@ public class App extends Application {
             );
         }
     }
+    @Override
+    public void stop() {
+        HurricaneReliefSystem system = HurricaneReliefSystem.getInstance();
 
+        if (system.getCurrentUser() != null) {
+        system.logout();
+        }
+    }
     public static void main(String[] args) {
         launch();
     }

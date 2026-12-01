@@ -3,7 +3,6 @@ package com.controllers;
 
 import java.io.IOException;
 import com.relief.App;
-import com.model.Hurricane;
 import com.model.HurricaneReliefSystem;
 import com.model.Permission;
 import com.model.Request;
@@ -11,6 +10,8 @@ import com.model.User;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import javafx.scene.control.Button;
+import javafx.scene.control.Alert;
 
 
 public class HomeController {
@@ -47,6 +48,13 @@ public class HomeController {
         greetingLabel.setText("Hello, " + (firstName.isBlank() ? "User" : firstName));
         
         loadMyRequests(system);
+        myRequestsContainer.sceneProperty().addListener(
+        (observable, oldScene, newScene) -> {
+        if (newScene != null) {
+            loadMyRequests(system);
+        }
+        }   
+        );
     }
 
     private User checkForCurrentUser(HurricaneReliefSystem system, User user){
@@ -58,12 +66,24 @@ public class HomeController {
     }
 
     private void loadMyRequests(HurricaneReliefSystem system) {
-        // Implement logic to load and display the user's requests in myRequestsContainer
-        for (Request request : system.findMyRequests()) {
-            
-        }
-        
-        
+        myRequestsContainer.getChildren().clear();
 
+        for (Request request : system.findMyRequests()) {
+            Button requestButton = new Button(
+            request.getDescription() + "\nStatus: " + request.getStatus());
+            requestButton.setMaxWidth(Double.MAX_VALUE);
+            requestButton.setWrapText(true);
+
+            requestButton.setOnAction(event -> {
+            try {
+                App.showRequest(request, false);
+            } catch (IOException e) {
+                new Alert(Alert.AlertType.ERROR,
+                    "Could not open request.").showAndWait();
+            }
+            });
+
+            myRequestsContainer.getChildren().add(requestButton);
+    }
     }
 }

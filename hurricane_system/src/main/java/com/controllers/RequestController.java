@@ -13,6 +13,8 @@ import javafx.util.Duration;
 import com.model.Request;
 import com.model.RequestType;
 import com.relief.App;
+import com.model.HurricaneReliefSystem;
+import javafx.scene.control.Alert;
 
 public class RequestController {
     @FXML
@@ -30,6 +32,7 @@ public class RequestController {
     private HBox submittedPopup;
 
     private PauseTransition popupTimer;
+    private Request currentRequest;
 
     @FXML
     private void initialize() {
@@ -42,6 +45,7 @@ public class RequestController {
     }
 
     public void setRequest(Request request) {
+        this.currentRequest = request;
         typeDropdown.setText(request.isForSomeoneElse() ? "For Someone Else" : "For Myself");
         addressField.setText(request.getLocation().toString());
         categoryDropdown.clear();
@@ -72,18 +76,27 @@ public class RequestController {
 
     @FXML
     private void editDescription() throws IOException {
+        TextArea editField = new TextArea(currentRequest.getDescription());
+
         Button cancel = new Button("Cancel");
         cancel.setOnAction(event -> App.closePopup());
 
         Button save = new Button("Save");
         save.setOnAction(event -> {
-            // Save form values
-            App.closePopup();
+            boolean updated = HurricaneReliefSystem.getInstance()
+            .updateReliefRequest(currentRequest, editField.getText());
+
+            if (updated) {
+                descriptionField.setText(currentRequest.getDescription());
+                App.closePopup();
+            } else {
+                new Alert(Alert.AlertType.ERROR, "Failed to update description. Please try again.").showAndWait();
+            }
         });
 
         App.showPopup(
             "Edit Description",
-            new VBox(8, new Label("Description"), new TextArea()),
+            new VBox(8, new Label("Description"), editField),
             cancel,
             save
         );

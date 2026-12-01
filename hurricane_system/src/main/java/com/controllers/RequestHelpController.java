@@ -8,11 +8,13 @@ import com.model.Request;
 import com.model.RequestType;
 import com.location.Address;
 import com.relief.App;
-import com.model.User;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckMenuItem;
 import javafx.scene.control.MenuButton;
+
+import com.model.HurricaneReliefSystem;
+import javafx.scene.control.Alert;
 
 public class RequestHelpController {
     @FXML
@@ -58,11 +60,21 @@ public class RequestHelpController {
                 selectedTypes.add((RequestType) categoryItem.getUserData());
             }
         });
-
-        // Test request
-        // Implement actual logic later
-        Request request = new Request(selectedTypes, new User(),
-            false, new Address("123 Street St.", "City", "State", "12345"), "desc");
+        Address address;
+        try {
+            address = Address.parse(addressField.getText());
+        } catch (IllegalArgumentException e) {
+            new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
+            return;
+        }
+        boolean forSomeoneElse = "For Someone Else".equals(typeDropdown.getValue());
+        Request request = HurricaneReliefSystem.getInstance()
+        .submitReliefRequest(selectedTypes, forSomeoneElse, address, descriptionField.getText());
+        
+        if (request == null) {
+            new Alert(Alert.AlertType.ERROR, "Failed to submit request. Please try again.").showAndWait();
+            return;
+        }
         App.showRequest(request, true);
     }
 }
