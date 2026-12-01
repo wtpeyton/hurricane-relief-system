@@ -24,9 +24,9 @@
             <Image url="@../../images/logo_small.png" />
          </image>
       </ImageView>
-      <Label styleClass="welcome-title" textAlignment="CENTER" wrapText="true" maxWidth="140.0" text="Become a Volunteer" />
+      <Label styleClass="welcome-title" textAlignment="CENTER" wrapText="true" text="Become a Volunteer" />
       <CheckBox fx:id="hasMedicalCredentialsCheckBox" text="I have medical training or credentials (Optional)" wrapText="true" />
-      <Label fx:id="credentialsLabel" styleClass="form-label" text="Credentials" visible="false" managed="false" />
+      <Label fx:id="credentialsLabel" prefWidth="324.0" styleClass="form-label" text="Credentials" visible="false" managed="false" />
       <MenuButton fx:id="credentialMenu" text="Select credentials" maxWidth="Infinity" visible="false" managed="false" />
       <Button fx:id="secondaryButton" onAction="#registerAsVolunteer" prefWidth="324.0" text="Register as Volunteer" />
    </children>
