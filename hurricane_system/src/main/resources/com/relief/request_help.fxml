@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.RequestHelpController">
+    <children>
+        <fx:include fx:id="subpageHeader" source="subpage_header.fxml" />
+        <VBox spacing="8.0">
+            <children>
+                <Label styleClass="form-label" text="Type" />
+                <ComboBox fx:id="typeDropdown" maxWidth="Infinity" />
+                <Label styleClass="form-label" text="Address" />
+                <TextField fx:id="addressField" />
+                <Label styleClass="form-label" text="Category" />
+                <MenuButton fx:id="categoryMenu" text="Select categories" maxWidth="Infinity" />
+                <Label styleClass="form-label" text="Description" />
+                <TextArea fx:id="descriptionField" prefRowCount="5" />
+                <Button text="Submit" onAction="#submitRequest" />
+            </children>
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+        </VBox>
+    </children>
+    <stylesheets>
+        <URL value="@styles.css" />
+    </stylesheets>
+</VBox>
