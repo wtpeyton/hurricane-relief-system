@@ -435,3 +435,44 @@
 .sort-direction-button:hover {
     -fx-background-color: #DDECF5;
 }
+
+/* Shelter details card */
+.shelter-details-card {
+    -fx-background-color: white;
+    -fx-background-radius: 9px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-radius: 9px;
+    -fx-border-width: 1px;
+    -fx-padding: 12px;
+}
+
+/* Shelter details name */
+.shelter-details-title {
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-size: 18px;
+    -fx-text-fill: #123F67;
+}
+
+/* Written directions card */
+.directions-card {
+    -fx-background-color: white;
+    -fx-background-radius: 9px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-radius: 9px;
+    -fx-border-width: 1px;
+    -fx-padding: 12px;
+    -fx-spacing: 10px;
+}
+
+/* Individual direction instructions */
+.direction-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: #243746;
+}
+
+/* Direction step numbers */
+.direction-number {
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-size: 13px;
+    -fx-text-fill: #008C95;
+}
