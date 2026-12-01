@@ -1,7 +1,10 @@
 package com.controllers;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import com.location.*;
+import com.relief.App;
+
 import javafx.animation.PauseTransition;
 import javafx.concurrent.Task;
 import javafx.concurrent.Worker;
@@ -203,5 +206,14 @@ public class MapController {
         javascript.append("]);");
 
         webView.getEngine().executeScript(javascript.toString());
+    }
+
+    /**
+     * Switches to the shelter list view.
+     * @throws IOException if the screen cannot be loaded
+     */
+    @FXML
+    private void showListView() throws IOException {
+        App.replaceCurrent(App.loadFXML("find_shelter"));
     }
 }

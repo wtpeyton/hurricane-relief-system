@@ -15,6 +15,8 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
 
 /**
@@ -31,7 +33,8 @@ public class MapTools {
     private static final String ROUTE_GEOJSON_URL =
         "https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson";
     private static MapTools mapTools;
-    private final String apiKey = System.getenv("MAP_API_KEY");
+    private static final String API_KEY_VARIABLE = "MAP_API_KEY";
+    private final String apiKey = loadApiKey();
     private final HttpClient httpClient;
     private final ObjectMapper objectMapper;
     private final Map<String, Coordinates> coordinateCache = new HashMap<>();
@@ -42,6 +45,56 @@ public class MapTools {
                 .build();
 
         objectMapper = new ObjectMapper();
+    }
+
+    private static String loadApiKey() {
+        String environmentValue = System.getenv(API_KEY_VARIABLE);
+        if (environmentValue != null && !environmentValue.isBlank()) {
+            return environmentValue;
+        }
+
+        Path envFile = Path.of(".env");
+        if (!Files.isRegularFile(envFile)) {
+            return null;
+        }
+
+        try {
+            for (String rawLine : Files.readAllLines(
+                    envFile,
+                    StandardCharsets.UTF_8)) {
+                String line = rawLine.trim();
+                if (line.isEmpty() || line.startsWith("#")) {
+                    continue;
+                }
+
+                if (line.startsWith("export ")) {
+                    line = line.substring("export ".length()).trim();
+                }
+
+                int separator = line.indexOf('=');
+                if (separator < 0
+                        || !line.substring(0, separator).trim()
+                                .equals(API_KEY_VARIABLE)) {
+                    continue;
+                }
+
+                String value = line.substring(separator + 1).trim();
+                if (value.length() >= 2
+                        && ((value.startsWith("\"") && value.endsWith("\""))
+                        || (value.startsWith("'") && value.endsWith("'")))) {
+                    value = value.substring(1, value.length() - 1);
+                }
+                return value;
+            }
+        } catch (IOException exception) {
+            throw new IllegalStateException(
+                    "Could not read MAP_API_KEY from "
+                            + envFile.toAbsolutePath() + ".",
+                    exception
+            );
+        }
+
+        return null;
     }
 
     public static MapTools getInstance() {
