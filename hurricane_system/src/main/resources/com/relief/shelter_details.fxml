@@ -1,100 +1,149 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import java.net.URL?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.MenuButton?>
-<?import javafx.scene.control.TextArea?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 
-<VBox xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ShelterDetailsController">
+<VBox xmlns="http://javafx.com/javafx/13"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.controllers.ShelterDetailsController">
+
     <children>
-        <fx:include fx:id="subpageHeader" source="subpage_header.fxml" />
-        <!-- shelter info box -->
-        <VBox>
-            <children>
-                <VBox>
-                    <children>
-                        <Label text="Shelter Name" fx:id="shelterNameLabel" />
+        <fx:include fx:id="subpageHeader"
+                    source="subpage_header.fxml" />
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="shelter-scroll"
+                    VBox.vgrow="ALWAYS">
+
+            <content>
+                <VBox styleClass="shelter-content">
+
+                    <!-- Shelter information -->
+                    <VBox styleClass="shelter-details-card"
+                          spacing="8.0">
+
+                        <Label fx:id="shelterNameLabel"
+                               text="Shelter Name"
+                               styleClass="shelter-details-title"
+                               wrapText="true" />
+
+                        <!-- Address -->
                         <HBox alignment="CENTER_LEFT" spacing="8.0">
-                            <children>
-                                <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true">
-                                    <image>
-                                        <Image url="@../../images/home/danger.png" />
-                                    </image>
-                                </ImageView>
-                                <Label text="Address" fx:id="addressLabel" />
-                            </children>
+                            <ImageView fitHeight="16.0"
+                                       fitWidth="16.0"
+                                       preserveRatio="true">
+                                <image>
+                                    <Image url="@../../images/shelter/location.png" />
+                                </image>
+                            </ImageView>
+
+                            <Label fx:id="addressLabel"
+                                   text="Address"
+                                   styleClass="shelter-card-text"
+                                   wrapText="true" />
                         </HBox>
-                    </children>
+
+                        <!-- Available spaces -->
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                            <ImageView fitHeight="16.0"
+                                       fitWidth="16.0"
+                                       preserveRatio="true">
+                                <image>
+                                    <Image url="@../../images/shelter/users.png" />
+                                </image>
+                            </ImageView>
+
+                            <Label fx:id="spaceAvailableLabel"
+                                   text="Space Available:"
+                                   styleClass="shelter-card-text" />
+                        </HBox>
+
+                        <!-- Pets allowed -->
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                            <ImageView fitHeight="16.0"
+                                       fitWidth="16.0"
+                                       preserveRatio="true">
+                                <image>
+                                    <Image url="@../../images/shelter/paw.png" />
+                                </image>
+                            </ImageView>
+
+                            <Label fx:id="petsAllowedLabel"
+                                   text="Pets Allowed:"
+                                   styleClass="shelter-card-text" />
+                        </HBox>
+
+                        <!-- Medical aid -->
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                            <ImageView fitHeight="16.0"
+                                       fitWidth="16.0"
+                                       preserveRatio="true">
+                                <image>
+                                    <Image url="@../../images/shelter/heart.png" />
+                                </image>
+                            </ImageView>
+
+                            <Label fx:id="medicalAidLabel"
+                                   text="Medical Aid:"
+                                   styleClass="shelter-card-text"
+                                   wrapText="true" />
+                        </HBox>
+
+                        <!-- Accessibility -->
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                            <ImageView fitHeight="16.0"
+                                       fitWidth="16.0"
+                                       preserveRatio="true">
+                                <image>
+                                    <Image url="@../../images/shelter/key.png" />
+                                </image>
+                            </ImageView>
+
+                            <Label fx:id="accessibilityLabel"
+                                   text="Accessibility:"
+                                   styleClass="shelter-card-text"
+                                   wrapText="true" />
+                        </HBox>
+
+                        <!-- Supplies -->
+                        <HBox alignment="TOP_LEFT" spacing="8.0">
+                            <ImageView fitHeight="16.0"
+                                       fitWidth="16.0"
+                                       preserveRatio="true">
+                                <image>
+                                    <Image url="@../../images/shelter/cart.png" />
+                                </image>
+                            </ImageView>
+
+                            <Label fx:id="suppliesLabel"
+                                   text="Supplies:"
+                                   styleClass="shelter-card-text"
+                                   wrapText="true" />
+                        </HBox>
+
+                    </VBox>
+
+                    <!-- Written directions -->
+                    <Label text="Directions"
+                           styleClass="section-title" />
+
+                    <VBox fx:id="directionsContainer"
+                          styleClass="directions-card"
+                          spacing="10.0">
+                        <!-- Directions will be dynamically added here -->
+                    </VBox>
+
                 </VBox>
-
-                <HBox alignment="CENTER_LEFT" spacing="8.0">
-                    <children>
-                        <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true">
-                            <image>
-                                <Image url="@../../images/home/danger.png" />
-                            </image>
-                        </ImageView>
-                        <Label text="Space Available: " fx:id="spaceAvailableLabel" />
-                    </children>
-                </HBox>
-                <HBox alignment="CENTER_LEFT" spacing="8.0">
-                    <children>
-                        <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true">
-                            <image>
-                                <Image url="@../../images/home/danger.png" />
-                            </image>
-                        </ImageView>
-                        <Label text="Pets Allowed: " fx:id="petsAllowedLabel" />
-                    </children>
-                </HBox>
-                <HBox alignment="CENTER_LEFT" spacing="8.0">
-                    <children>
-                        <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true">
-                            <image>
-                                <Image url="@../../images/home/danger.png" />
-                            </image>
-                        </ImageView>
-                        <Label text="Medical Aid: " fx:id="medicalAidLabel" />
-                    </children>
-                </HBox>
-                <HBox alignment="CENTER_LEFT" spacing="8.0">
-                    <children>
-                        <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true">
-                            <image>
-                                <Image url="@../../images/home/danger.png" />
-                            </image>
-                        </ImageView>
-                        <Label text="Accessibility: " fx:id="accessibilityLabel" />
-                    </children>
-                </HBox>
-                <HBox alignment="CENTER_LEFT" spacing="8.0">
-                    <children>
-                        <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true">
-                            <image>
-                                <Image url="@../../images/home/danger.png" />
-                            </image>
-                        </ImageView>
-                        <Label text="Supplies: " fx:id="suppliesLabel" />
-                    </children>
-                </HBox>
-            </children>
-        </VBox>
-
-        <Label text="Directions" />
-        <VBox fx:id="directionsContainer">
-            <children>
-                <!-- Directions will be displayed here -->
-            </children>
-        </VBox>
+            </content>
+        </ScrollPane>
     </children>
+
     <stylesheets>
         <URL value="@styles.css" />
     </stylesheets>

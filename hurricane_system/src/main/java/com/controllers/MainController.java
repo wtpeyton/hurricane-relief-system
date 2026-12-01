@@ -83,7 +83,7 @@ public class MainController {
         App.setReplacementAction(this::replaceCurrent);
         App.setBackAction(this::goBack);
         homeTabState = new TabState(App.loadFXML("home"));
-        volunteerTabState = new TabState(App.loadFXML("volunteer"));
+        volunteerTabState = new TabState(loadVolunteerScreen());
         profileTabState = new TabState(loadProfileScreen());
         showHome();
     }
@@ -101,6 +101,22 @@ public class MainController {
     @FXML
     private void showProfile() {
         switchToTab(profileTabState, profileButton);
+    }
+
+    private Parent loadVolunteerScreen() throws IOException {
+        User currentUser = HurricaneReliefSystem.getInstance().getCurrentUser();
+        boolean isRegistered = currentUser != null
+                && currentUser.hasPermission(Permission.REGISTERED_USER);
+        boolean isVolunteer = currentUser != null
+                && currentUser.hasPermission(Permission.VOLUNTEER);
+        
+        if (isVolunteer) {
+            return App.loadFXML("volunteer");
+        } else if (isRegistered) {
+            return App.loadFXML("volunteer_signup");
+        } else {
+            return App.loadFXML("volunteer_guest");
+        }
     }
 
     private Parent loadProfileScreen() throws IOException {

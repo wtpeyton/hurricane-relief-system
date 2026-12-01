@@ -3,8 +3,10 @@ package com.controllers;
 
 import java.io.IOException;
 import com.relief.App;
+import com.model.Hurricane;
 import com.model.HurricaneReliefSystem;
 import com.model.Permission;
+import com.model.Request;
 import com.model.User;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -19,22 +21,22 @@ public class HomeController {
     private VBox myRequestsContainer;
 
     @FXML
+    private VBox singleRequestContainer;
+
+    @FXML
     private void requestHelp() throws IOException {
         App.navigateTo("request_help");
     }
 
     @FXML
     private void findShelters() throws IOException {
-        App.navigateTo("find_shelter");
+        App.showShelterMap();
     }
 
     @FXML
     private void initialize() {
         HurricaneReliefSystem system = HurricaneReliefSystem.getInstance();
-        User currentUser = system.getCurrentUser();
-        if (currentUser == null && system.loginAsGuest()) {
-            currentUser = system.getCurrentUser();
-        }
+        User currentUser = checkForCurrentUser(HurricaneReliefSystem.getInstance(),system.getCurrentUser());
 
         if (currentUser == null || !currentUser.hasPermission(Permission.REGISTERED_USER)) {
             greetingLabel.setText("Hello, Guest");
@@ -44,18 +46,24 @@ public class HomeController {
         String firstName = currentUser.getFirstName();
         greetingLabel.setText("Hello, " + (firstName.isBlank() ? "User" : firstName));
         
-        loadMyRequests();
+        loadMyRequests(system);
     }
 
-    private void loadMyRequests() {
+    private User checkForCurrentUser(HurricaneReliefSystem system, User user){
+        User currentUser = system.getCurrentUser();
+        if (currentUser == null && system.loginAsGuest()) {
+            currentUser = system.getCurrentUser();
+        }
+        return currentUser;
+    }
+
+    private void loadMyRequests(HurricaneReliefSystem system) {
         // Implement logic to load and display the user's requests in myRequestsContainer
-    }
+        for (Request request : system.findMyRequests()) {
+            
+        }
+        
+        
 
-    /**
-     * Opens the shelter map.
-     */
-    @FXML
-    private void openMap() throws IOException {
-        App.showShelterMap();
     }
 }
