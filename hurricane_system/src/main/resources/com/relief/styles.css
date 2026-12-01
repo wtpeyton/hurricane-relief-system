@@ -332,3 +332,106 @@
     -fx-text-fill: #123F67;
     -fx-font-size: 11px;
 }
+
+/* Find Shelter screen */
+.shelter-content {
+    -fx-padding: 12px;
+    -fx-spacing: 10px;
+}
+
+/* Shelter search field */
+.shelter-search {
+    -fx-padding: 8px 8px 8px 32px;
+    -fx-background-radius: 9px;
+    -fx-border-radius: 9px;
+}
+
+/* Shelter list heading */
+.shelter-list-title {
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-size: 14px;
+    -fx-text-fill: #123F67;
+}
+
+/* Shelter cards */
+.shelter-card {
+    -fx-background-color: white;
+    -fx-background-radius: 9px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-radius: 9px;
+    -fx-border-width: 1px;
+    -fx-padding: 12px;
+    -fx-spacing: 5px;
+    -fx-cursor: hand;
+}
+
+.shelter-card:hover {
+    -fx-background-color: #E8EDF2;
+}
+
+/* Shelter name */
+.shelter-card-title {
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-size: 15px;
+    -fx-text-fill: #123F67;
+}
+
+/* Shelter information */
+.shelter-card-text {
+    -fx-font-size: 11px;
+    -fx-text-fill: #243746;
+}
+
+/* Shelter card arrow */
+.shelter-card-arrow {
+    -fx-font-size: 22px;
+    -fx-text-fill: #123F67;
+}
+
+/* Shelter list scroll pane */
+.shelter-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.shelter-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Shelter filter buttons */
+.shelter-filter {
+    -fx-background-color: white;
+    -fx-text-fill: #123F67;
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-size: 10px;
+    -fx-background-radius: 15px;
+    -fx-border-radius: 15px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-width: 1px;
+    -fx-padding: 6px 6px;
+    -fx-cursor: hand;
+}
+
+.shelter-filter:hover {
+    -fx-background-color: #DDECF5;
+}
+
+.shelter-filter:selected {
+    -fx-background-color: #11468C;
+    -fx-border-color: #11468C;
+    -fx-text-fill: white;
+}
+
+/* Shelter sorting direction button */
+.sort-direction-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #123F67;
+    -fx-font-size: 16px;
+    -fx-padding: 3px 4px;
+    -fx-background-radius: 5px;
+}
+
+.sort-direction-button:hover {
+    -fx-background-color: #DDECF5;
+}

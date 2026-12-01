@@ -2,54 +2,113 @@
 
 <?import java.net.URL?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.MenuButton?>
-<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.Tooltip?>
 
-<VBox xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.FindShelterController">
+<VBox xmlns="http://javafx.com/javafx/13"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.controllers.FindShelterController">
+
     <children>
         <fx:include fx:id="subpageHeader" source="subpage_header.fxml" />
-        <StackPane>
+
+        <VBox styleClass="shelter-content" VBox.vgrow="ALWAYS">
             <children>
-                <TextField fx:id="searchField" styleClass="icon-input">
-                <padding>
-                    <Insets left="32.0" />
-                </padding>
-                </TextField>
-                <ImageView fitHeight="16.0" fitWidth="16.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true" StackPane.alignment="CENTER_LEFT">
-                <image>
-                    <Image url="@../../images/shelter/search.png" />
-                </image>
-                <StackPane.margin>
-                    <Insets left="10.0" />
-                </StackPane.margin>
-                </ImageView>
+
+                <!-- Search bar -->
+                <StackPane>
+                    <children>
+                        <TextField fx:id="searchField"
+                                   promptText="Search by address or ZIP"
+                                   styleClass="shelter-search" />
+
+                        <ImageView fitHeight="16.0"
+                                   fitWidth="16.0"
+                                   mouseTransparent="true"
+                                   pickOnBounds="true"
+                                   preserveRatio="true"
+                                   StackPane.alignment="CENTER_LEFT">
+                            <image>
+                                <Image url="@../../images/search.png" />
+                            </image>
+                            <StackPane.margin>
+                                <Insets left="10.0" />
+                            </StackPane.margin>
+                        </ImageView>
+                    </children>
+                </StackPane>
+
+                <!-- Shelter sorting options -->
+                <HBox alignment="CENTER_LEFT" spacing="4.0">
+                    <children>
+                        <ToggleButton fx:id="petsFilter"
+                                    text="Pets Allowed"
+                                    onAction="#sortShelters"
+                                    styleClass="shelter-filter" />
+
+                        <ToggleButton fx:id="medicalFilter"
+                                    text="Medical"
+                                    onAction="#sortShelters"
+                                    styleClass="shelter-filter" />
+
+                        <ToggleButton fx:id="accessibilityFilter"
+                                    text="Accessibility"
+                                    onAction="#sortShelters"
+                                    styleClass="shelter-filter" />
+
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <Button fx:id="sortDirectionButton"
+                                text="↓↑"
+                                onAction="#reverseSort"
+                                styleClass="sort-direction-button">
+                            <tooltip>
+                                <Tooltip text="Reverse sorting direction" />
+                            </tooltip>
+                        </Button>
+                    </children>
+                </HBox>
+
+                <!-- Shelter list heading and map button -->
+                <HBox alignment="CENTER_LEFT" spacing="5.0">
+                    <children>
+                        <Label text="Nearby Shelters"
+                               styleClass="shelter-list-title" />
+
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <Button text="Map View"
+                                onAction="#showMapView"
+                                styleClass="view-toggle-button" />
+                    </children>
+                </HBox>
+
+                <!-- Shelter list -->
+                <ScrollPane fitToWidth="true"
+                            hbarPolicy="NEVER"
+                            styleClass="shelter-scroll"
+                            VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox fx:id="sheltersContainer" spacing="10.0">
+                            <!-- Shelters will be dynamically added here -->
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
             </children>
-        </StackPane>
-        <!-- filter options -->
-        <HBox alignment="CENTER_RIGHT">
-            <children>
-                <Button text="Map View"
-                        onAction="#showMapView"
-                        styleClass="view-toggle-button" />
-            </children>
-        </HBox>
-        
-        <VBox fx:id="sheltersContainer" spacing="5.0">
-         <children>
-            <!-- Shelters will be dynamically added here -->
-            <Button fx:id="viewTestShelterButton" text="View Test Shelter" onAction="#handleViewTestShelter" />
-         </children>
-      </VBox>
+        </VBox>
     </children>
+
     <stylesheets>
         <URL value="@styles.css" />
     </stylesheets>
