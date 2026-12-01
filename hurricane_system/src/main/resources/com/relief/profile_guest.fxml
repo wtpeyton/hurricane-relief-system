@@ -17,12 +17,12 @@
         <Label styleClass="welcome-title" text="Surge is better with an account" />
         <Button text="Create Account"
                 onAction="#createAccount"
-                prefWidth="180"
+                prefWidth="260"
                 styleClass="button,teal-button" />
 
         <Button text="Log In"
                 onAction="#login"
-                prefWidth="180" />
+                prefWidth="260" />
         </children>
    <stylesheets>
       <URL value="@styles.css" />
