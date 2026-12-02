@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.control.ScrollPane?>
 
-<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.controllers.ProfileController">
     <Label fx:id="titleLabel" styleClass="page-title" text="Profile" />
     <!-- Account Information Section -->
     <VBox>
@@ -63,7 +63,7 @@
                         </image>
                     </ImageView>
                     <Label text="Password:"  />
-                    <Label text="••••••••" />
+                    <Label fx:id="passwordLabel"/>
                     <Button fx:id="editPasswordButton" text="Edit" />
                 </children>
             </HBox>
