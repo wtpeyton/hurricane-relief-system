@@ -226,4 +226,33 @@ public class User {
     public String toString() {
         return userId + ", " + firstName + " " + lastName + ", " + phoneNumber + ", " + location;
     }
+    /**
+     * Sets the users first Name
+     */
+    public void setFirstName(String name){
+        this.firstName = name;
+    }
+
+    /**
+     * Sets the users last name
+     */
+    public void setLastName(String name){
+        this.lastName = name;
+    }
+
+    /**
+     * Sets the users phone number
+     */
+    public void setPhoneNumber(String number){
+        if((number.length()==10)){
+            this.phoneNumber = number;
+        }
+    }
+    
+    /**
+     * Sets the users password
+     */
+    public void setPassword(String password){
+        this.password = password;
+    }
 }

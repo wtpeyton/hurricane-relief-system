@@ -1,14 +1,19 @@
 package com.controllers;
 
 
+import java.io.IOException;
 import java.util.EnumSet;
 
 import com.model.HurricaneReliefSystem;
 import com.model.Permission;
 import com.model.User;
+import com.relief.App;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
 
 public class ProfileController {
     @FXML
@@ -60,23 +65,75 @@ public class ProfileController {
     }
 
     @FXML
-    private void editFirstName() {
+    private void editFirstName() throws IOException {
         // Handle edit first name action
+        TextField field = new TextField(firstNameLabel.getText());
+
+        Button cancel = new Button("Cancel");
+        cancel.setOnAction(e -> App.closePopup());
+
+        Button save = new Button("Save");
+        save.setOnAction(e -> {
+            User user = HurricaneReliefSystem.getInstance().getCurrentUser();
+            user.setFirstName(field.getText());
+            firstNameLabel.setText(field.getText());
+            App.closePopup();
+        });
+        App.showPopup("Edit First Name", new VBox(8, new Label("First name"), field), cancel, save);
     }
 
     @FXML
-    private void editLastName() {
+    private void editLastName() throws IOException{
         // Handle edit last name action
+        TextField field = new TextField(lastNameLabel.getText());
+
+        Button cancel = new Button("Cancel");
+        cancel.setOnAction(e -> App.closePopup());
+
+        Button save = new Button("Save");
+        save.setOnAction(e -> {
+            User user = HurricaneReliefSystem.getInstance().getCurrentUser();
+            user.setLastName(field.getText());
+            lastNameLabel.setText(field.getText());
+            App.closePopup();
+        });
+        App.showPopup("Edit Last Name", new VBox(8, new Label("Last name"), field), cancel, save);
     }
 
     @FXML
-    private void editPhoneNumber() {
+    private void editPhoneNumber() throws IOException{
         // Handle edit phone number action
+        TextField field = new TextField(phoneNumberLabel.getText());
+
+        Button cancel = new Button("Cancel");
+        cancel.setOnAction(e -> App.closePopup());
+
+        Button save = new Button("Save");
+        save.setOnAction(e -> {
+            User user = HurricaneReliefSystem.getInstance().getCurrentUser();
+            user.setPhoneNumber(field.getText());
+            phoneNumberLabel.setText(field.getText());
+            App.closePopup();
+        });
+        App.showPopup("Edit Phone Number", new VBox(8, new Label("Phone Number"), field), cancel, save);
     }
 
     @FXML
-    private void editPassword() {
+    private void editPassword() throws IOException{
         // Handle edit password action
+        TextField field = new TextField(HurricaneReliefSystem.getInstance().getCurrentUser().getPassword());
+
+        Button cancel = new Button("Cancel");
+        cancel.setOnAction(e -> App.closePopup());
+
+        Button save = new Button("Save");
+        save.setOnAction(e -> {
+            User user = HurricaneReliefSystem.getInstance().getCurrentUser();
+            user.setPassword(field.getText());
+            passwordLabel.setText(convertPasswordString(field.getText()));
+            App.closePopup();
+        });
+        App.showPopup("Edit Password", new VBox(8, new Label("Password"), field), cancel, save);
     }
 
     @FXML

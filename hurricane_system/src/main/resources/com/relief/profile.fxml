@@ -28,7 +28,7 @@
                     </ImageView>
                     <Label text="First Name:"  />
                     <Label fx:id="firstNameLabel" />
-                    <Button fx:id="editFirstNameButton" text="Edit" />
+                    <Button fx:id="editFirstNameButton" text="Edit" onAction="#editFirstName" />
                 </children>
             </HBox>
             <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="account-info-row">
@@ -40,7 +40,7 @@
                     </ImageView>
                     <Label text="Last Name:"  />
                     <Label fx:id="lastNameLabel" />
-                    <Button fx:id="editLastNameButton" text="Edit" />
+                    <Button fx:id="editLastNameButton" text="Edit" onAction="#editLastName" />
                 </children>
             </HBox>
             <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="account-info-row">
@@ -52,7 +52,7 @@
                     </ImageView>
                     <Label text="Phone Number:"  />
                     <Label fx:id="phoneNumberLabel" />
-                    <Button fx:id="editPhoneNumberButton" text="Edit" />
+                    <Button fx:id="editPhoneNumberButton" text="Edit" onAction="#editPhoneNumber"/>
                 </children>
             </HBox>
             <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="account-info-row">
@@ -64,7 +64,7 @@
                     </ImageView>
                     <Label text="Password:"  />
                     <Label fx:id="passwordLabel"/>
-                    <Button fx:id="editPasswordButton" text="Edit" />
+                    <Button fx:id="editPasswordButton" text="Edit" onAction="#editPassword"/>
                 </children>
             </HBox>
             <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="account-info-row">
