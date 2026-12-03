@@ -680,3 +680,57 @@
     -fx-background-color: #DDECF5;
 }
 
+/* Volunteer medical credentials checkbox */
+.volunteer-checkbox {
+    -fx-font-size: 12px;
+    -fx-text-fill: #243746;
+    -fx-graphic-text-gap: 6px;
+    -fx-cursor: hand;
+}
+
+/* Checkbox appearance */
+.volunteer-checkbox .box {
+    -fx-background-color: white;
+    -fx-background-radius: 3px;
+    -fx-border-color: #008C95;
+    -fx-border-radius: 3px;
+    -fx-border-width: 1px;
+}
+
+/* Selected checkbox */
+.volunteer-checkbox:selected .box {
+    -fx-background-color: #008C95;
+}
+
+/* Volunteer medical credentials checkbox */
+.volunteer-checkbox {
+    -fx-font-size: 11px;
+    -fx-text-fill: #243746;
+    -fx-graphic-text-gap: 6px;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+}
+
+/* Credentials dropdown placeholder */
+.credential-dropdown.placeholder > .label {
+    -fx-text-fill: #A0A0A0;
+}
+
+/* Register as Volunteer button */
+.volunteer-register-button {
+    -fx-font-size: 15px;
+    -fx-padding: 8px;
+}
+
+/* Volunteer medical support heading */
+.volunteer-section-title {
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-size: 14px;
+    -fx-text-fill: #123F67;
+}
+
+/* Volunteer page title */
+.volunteer-title {
+    -fx-font-family: "Instrument Sans Medium";
+}
+

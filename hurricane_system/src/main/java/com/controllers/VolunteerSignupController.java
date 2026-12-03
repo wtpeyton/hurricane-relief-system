@@ -52,6 +52,14 @@ public class VolunteerSignupController {
             .map(item -> item.getText())
             .collect(Collectors.joining(", "));
         credentialMenu.setText(selectedNames.isEmpty() ? "Select credentials" : selectedNames);
+        // Updates the dropdown placeholder color
+        if (selectedNames.isEmpty()) {
+            if (!credentialMenu.getStyleClass().contains("placeholder")) {
+                credentialMenu.getStyleClass().add("placeholder");
+            }
+        } else {
+            credentialMenu.getStyleClass().remove("placeholder");
+        }
     }
 
     @FXML
