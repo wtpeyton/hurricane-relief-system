@@ -41,6 +41,19 @@ public class RequestHelpController {
             item.setOnAction(event -> updateCategoryMenuText());
             categoryMenu.getItems().add(item);
         }
+
+        // Sets the placeholder color until a type is selected
+        if (typeDropdown.getValue() == null) {
+            typeDropdown.getStyleClass().add("placeholder");
+        }
+
+        typeDropdown.valueProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue == null) {
+                typeDropdown.getStyleClass().add("placeholder");
+            } else {
+                typeDropdown.getStyleClass().remove("placeholder");
+            }
+        });
     }
 
     private void updateCategoryMenuText() {
@@ -77,4 +90,5 @@ public class RequestHelpController {
         }
         App.showRequest(request, true);
     }
+
 }

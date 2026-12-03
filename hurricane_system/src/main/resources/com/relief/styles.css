@@ -476,3 +476,61 @@
     -fx-font-size: 13px;
     -fx-text-fill: #008C95;
 }
+
+/* Request form */
+.request-form {
+    -fx-padding: 16px;
+    -fx-spacing: 14px;
+}
+
+/* Request dropdowns */
+.request-dropdown {
+    -fx-background-color: #E8EDF2;
+    -fx-background-radius: 5px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-radius: 5px;
+    -fx-font-size: 12px;
+    -fx-min-height: 30px;
+}
+
+.request-dropdown .label,
+.request-dropdown .list-cell {
+    -fx-text-fill: #243746;
+    -fx-font-size: 12px;
+}
+
+.request-dropdown:focused {
+    -fx-border-color: #008C95;
+}
+
+/* Request description */
+.request-description {
+    -fx-background-color: #E8EDF2;
+    -fx-background-radius: 5px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-radius: 5px;
+    -fx-font-size: 12px;
+    -fx-text-fill: #243746;
+}
+
+.request-description .content {
+    -fx-background-color: #E8EDF2;
+    -fx-background-radius: 5px;
+}
+
+.request-description:focused {
+    -fx-border-color: #008C95;
+}
+
+/* Submit request button */
+.request-submit-button {
+    -fx-font-size: 15px;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px;
+}
+
+/* Request dropdown placeholders */
+.category-dropdown > .label,
+.type-dropdown.placeholder > .list-cell {
+    -fx-text-fill: #A0A0A0;
+}
