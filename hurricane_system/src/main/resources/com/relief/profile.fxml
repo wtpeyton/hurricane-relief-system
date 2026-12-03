@@ -247,7 +247,7 @@
                         </VBox>
                     </children>
                 </VBox>
-
+                <Button onAction="#logOut" prefWidth="324.0" text="Log Out" />
             </VBox>
         </content>
     </ScrollPane>

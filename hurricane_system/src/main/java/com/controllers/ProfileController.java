@@ -146,6 +146,12 @@ public class ProfileController {
         // Handle add pet action
     }
 
+    @FXML
+    private void logOut() throws IOException {
+        HurricaneReliefSystem.getInstance().logout();
+        App.setRoot("login_options");
+    }
+
     private User checkForCurrentUser(HurricaneReliefSystem system, User user){
         User currentUser = system.getCurrentUser();
         if (currentUser == null && system.loginAsGuest()) {
