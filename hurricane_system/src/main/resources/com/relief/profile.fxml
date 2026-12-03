@@ -2,112 +2,253 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.Region?>
 
-<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.controllers.ProfileController">
-    <Label fx:id="titleLabel" styleClass="page-title" text="Profile" />
-    <!-- Account Information Section -->
-    <VBox>
-        <children>
-            <VBox>
-                <children>
-                    <Label text="Account Information" />
-                </children>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.controllers.ProfileController">
+
+    <ScrollPane fitToWidth="true"
+                hbarPolicy="NEVER"
+                vbarPolicy="AS_NEEDED"
+                minHeight="0.0"
+                VBox.vgrow="ALWAYS"
+                styleClass="shelter-scroll">
+
+        <content>
+            <VBox styleClass="profile-content">
+
+                <Label fx:id="titleLabel"
+                       styleClass="page-title, profile-title"
+                       text="Profile"
+                       alignment="CENTER"
+                       maxWidth="Infinity" />
+
+                <!-- Account Information Section -->
+                <VBox styleClass="profile-card">
+                    <children>
+                        <VBox styleClass="profile-card-header">
+                            <children>
+                                <Label text="Account Information"
+                                       styleClass="profile-section-title" />
+                            </children>
+                        </VBox>
+
+                        <!-- First Name -->
+                        <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="account-info-row">
+                            <children>
+                                <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true" styleClass="account-info-icon">
+                                    <image>
+                                        <Image url="@../../images/login/profile.png" />
+                                    </image>
+                                </ImageView>
+
+                                <Label text="First Name:" styleClass="account-info-text" />
+                                <Label fx:id="firstNameLabel" styleClass="account-info-text" />
+
+                                <Region HBox.hgrow="ALWAYS" />
+
+                                <Button fx:id="editFirstNameButton"
+                                        onAction="#editFirstName"
+                                        styleClass="profile-edit-button"
+                                        accessibleText="Edit first name">
+                                    <graphic>
+                                        <ImageView fitHeight="13.0" fitWidth="13.0" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../../images/request/edit.png" />
+                                            </image>
+                                        </ImageView>
+                                    </graphic>
+                                </Button>
+                            </children>
+                        </HBox>
+
+                        <!-- Last Name -->
+                        <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="account-info-row">
+                            <children>
+                                <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true" styleClass="account-info-icon">
+                                    <image>
+                                        <Image url="@../../images/login/profile.png" />
+                                    </image>
+                                </ImageView>
+
+                                <Label text="Last Name:" styleClass="account-info-text" />
+                                <Label fx:id="lastNameLabel" styleClass="account-info-text" />
+
+                                <Region HBox.hgrow="ALWAYS" />
+
+                                <Button fx:id="editLastNameButton"
+                                        onAction="#editLastName"
+                                        styleClass="profile-edit-button"
+                                        accessibleText="Edit last name">
+                                    <graphic>
+                                        <ImageView fitHeight="13.0" fitWidth="13.0" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../../images/request/edit.png" />
+                                            </image>
+                                        </ImageView>
+                                    </graphic>
+                                </Button>
+                            </children>
+                        </HBox>
+
+                        <!-- Phone Number -->
+                        <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="account-info-row">
+                            <children>
+                                <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true" styleClass="account-info-icon">
+                                    <image>
+                                        <Image url="@../../images/login/phone.png" />
+                                    </image>
+                                </ImageView>
+
+                                <Label text="Phone Number:" styleClass="account-info-text" />
+                                <Label fx:id="phoneNumberLabel" styleClass="account-info-text" />
+
+                                <Region HBox.hgrow="ALWAYS" />
+
+                                <Button fx:id="editPhoneNumberButton"
+                                        onAction="#editPhoneNumber"
+                                        styleClass="profile-edit-button"
+                                        accessibleText="Edit phone number">
+                                    <graphic>
+                                        <ImageView fitHeight="13.0" fitWidth="13.0" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../../images/request/edit.png" />
+                                            </image>
+                                        </ImageView>
+                                    </graphic>
+                                </Button>
+                            </children>
+                        </HBox>
+
+                        <!-- Password -->
+                        <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="account-info-row">
+                            <children>
+                                <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true" styleClass="account-info-icon">
+                                    <image>
+                                        <Image url="@../../images/login/lock.png" />
+                                    </image>
+                                </ImageView>
+
+                                <Label text="Password:" styleClass="account-info-text" />
+                                <Label fx:id="passwordLabel" styleClass="account-info-text" />
+
+                                <Region HBox.hgrow="ALWAYS" />
+
+                                <Button fx:id="editPasswordButton"
+                                        onAction="#editPassword"
+                                        styleClass="profile-edit-button"
+                                        accessibleText="Edit password">
+                                    <graphic>
+                                        <ImageView fitHeight="13.0" fitWidth="13.0" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../../images/request/edit.png" />
+                                            </image>
+                                        </ImageView>
+                                    </graphic>
+                                </Button>
+                            </children>
+                        </HBox>
+
+                        <!-- Account Type -->
+                        <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="account-info-row">
+                            <children>
+                                <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true" styleClass="account-info-icon">
+                                    <image>
+                                        <Image url="@../../images/navigation/user.png" />
+                                    </image>
+                                </ImageView>
+
+                                <Label text="Account Type:" styleClass="account-info-text" />
+                                <Label fx:id="accountTypeLabel" styleClass="account-info-text" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Dependents Section -->
+                <VBox styleClass="profile-card">
+                    <children>
+                        <VBox styleClass="profile-card-header">
+                            <children>
+                                <Label text="Dependents"
+                                       styleClass="profile-section-title" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="4.0" styleClass="profile-members-content">
+
+                            <!-- List of dependents -->
+                            <ScrollPane fitToHeight="false"
+                                        hbarPolicy="AS_NEEDED"
+                                        vbarPolicy="NEVER"
+                                        minHeight="65.0"
+                                        prefHeight="65.0"
+                                        styleClass="shelter-scroll">
+                                <content>
+                                    <HBox spacing="8.0" styleClass="dependents-list">
+
+                                        <!-- Individual dependent items go here -->
+
+                                        <Button fx:id="addDependentButton"
+                                                text="Add Person"
+                                                styleClass="profile-add-button">
+                                            <graphic>
+                                                <ImageView fitHeight="20.0"
+                                                           fitWidth="20.0"
+                                                           preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../../images/login/profile.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </Button>
+                                    </HBox>
+                                </content>
+                            </ScrollPane>
+
+                            <!-- Pets Section -->
+                            <Label text="Pets"
+                                   styleClass="profile-section-title" />
+
+                            <ScrollPane fitToHeight="false"
+                                        hbarPolicy="AS_NEEDED"
+                                        vbarPolicy="NEVER"
+                                        minHeight="65.0"
+                                        prefHeight="65.0"
+                                        styleClass="shelter-scroll">
+                                <content>
+                                    <HBox spacing="8.0" styleClass="pets-list">
+
+                                        <!-- Individual pet items go here -->
+
+                                        <Button fx:id="addPetButton"
+                                                text="Add Pet"
+                                                styleClass="profile-add-button">
+                                            <graphic>
+                                                <ImageView fitHeight="20.0"
+                                                           fitWidth="20.0"
+                                                           preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../../images/shelter/paw.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </Button>
+                                    </HBox>
+                                </content>
+                            </ScrollPane>
+
+                        </VBox>
+                    </children>
+                </VBox>
+
             </VBox>
-
-            <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="account-info-row">
-                <children>
-                    <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true" styleClass="account-info-icon">
-                        <image>
-                            <Image url="@../../images/home/danger.png" />
-                        </image>
-                    </ImageView>
-                    <Label text="First Name:"  />
-                    <Label fx:id="firstNameLabel" />
-                    <Button fx:id="editFirstNameButton" text="Edit" onAction="#editFirstName" />
-                </children>
-            </HBox>
-            <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="account-info-row">
-                <children>
-                    <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true" styleClass="account-info-icon">
-                        <image>
-                            <Image url="@../../images/home/danger.png" />
-                        </image>
-                    </ImageView>
-                    <Label text="Last Name:"  />
-                    <Label fx:id="lastNameLabel" />
-                    <Button fx:id="editLastNameButton" text="Edit" onAction="#editLastName" />
-                </children>
-            </HBox>
-            <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="account-info-row">
-                <children>
-                    <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true" styleClass="account-info-icon">
-                        <image>
-                            <Image url="@../../images/home/danger.png" />
-                        </image>
-                    </ImageView>
-                    <Label text="Phone Number:"  />
-                    <Label fx:id="phoneNumberLabel" />
-                    <Button fx:id="editPhoneNumberButton" text="Edit" onAction="#editPhoneNumber"/>
-                </children>
-            </HBox>
-            <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="account-info-row">
-                <children>
-                    <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true" styleClass="account-info-icon">
-                        <image>
-                            <Image url="@../../images/home/danger.png" />
-                        </image>
-                    </ImageView>
-                    <Label text="Password:"  />
-                    <Label fx:id="passwordLabel"/>
-                    <Button fx:id="editPasswordButton" text="Edit" onAction="#editPassword"/>
-                </children>
-            </HBox>
-            <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="account-info-row">
-                <children>
-                    <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true" styleClass="account-info-icon">
-                        <image>
-                            <Image url="@../../images/home/danger.png" />
-                        </image>
-                    </ImageView>
-                    <Label text="Account Type:"  />
-                    <Label fx:id="accountTypeLabel" />
-                </children>
-            </HBox>
-        </children>
-    </VBox>
-
-    <!-- Dependents Section -->
-    <VBox>
-        <children>
-            <VBox>
-                <children>
-                    <Label text="Dependents" />
-                </children>
-            </VBox>
-
-            <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="NEVER">
-                <content>
-                    <HBox spacing="8.0" styleClass="dependents-list">
-                        <!-- Individual dependent items go here -->
-                        <Button fx:id="addDependentButton" text="Add Dependent" />
-                    </HBox>
-                </content>
-            </ScrollPane>
-
-            <Label text="Pets" />
-            <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="NEVER">
-                <content>
-                    <HBox spacing="8.0" styleClass="pets-list">
-                        <!-- Individual pet items go here -->
-                        <Button fx:id="addPetButton" text="Add Pet" />
-                    </HBox>
-                </content>
-            </ScrollPane>
-        </children>
-    </VBox>
+        </content>
+    </ScrollPane>
 </VBox>

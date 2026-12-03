@@ -292,24 +292,27 @@
     -fx-padding: 18px 14px;
 }
 
+/* Popup background overlay */
 .popup-overlay {
-    -fx-background-color: rgba(0, 0, 0, 0.45);
+    -fx-background-color: rgba(0, 0, 0, 0.50);
     -fx-padding: 20px;
 }
 
+/* Popup container */
 .popup-card {
     -fx-background-color: white;
-    -fx-background-radius: 8px;
+    -fx-background-radius: 9px;
     -fx-border-color: #D6DEE6;
-    -fx-border-radius: 8px;
+    -fx-border-radius: 9px;
     -fx-border-width: 1px;
-    -fx-effect: dropshadow(gaussian, rgba(18, 63, 103, 0.35), 16, 0, 0, 4);
 }
 
+/* Popup title */
 .popup-title {
     -fx-text-fill: #123F67;
-    -fx-font-size: 18px;
-    -fx-font-weight: bold;
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-size: 17px;
+    -fx-font-weight: normal;
 }
 
 /* Map and list view buttons */
@@ -534,3 +537,146 @@
 .type-dropdown.placeholder > .list-cell {
     -fx-text-fill: #A0A0A0;
 }
+
+/* Profile screen */
+.profile-content {
+    -fx-padding: 12px;
+    -fx-spacing: 8px;
+}
+
+/* Profile page title */
+.profile-title {
+    -fx-padding: 5px 0 4px 0;
+}
+
+/* Profile section cards */
+.profile-card {
+    -fx-background-color: white;
+    -fx-background-radius: 9px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-radius: 9px;
+    -fx-border-width: 1px;
+}
+
+/* Profile section headers */
+.profile-card-header {
+    -fx-background-color: #E5F0F6;
+    -fx-background-radius: 9px 9px 0 0;
+    -fx-padding: 8px 10px;
+    -fx-border-color: transparent transparent #D6DEE6 transparent;
+}
+
+/* Profile section titles */
+.profile-section-title {
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-size: 14px;
+    -fx-text-fill: #123F67;
+}
+
+/* Account information rows */
+.account-info-row {
+    -fx-padding: 5px 10px;
+    -fx-spacing: 5px;
+}
+
+/* Account information text */
+.account-info-text {
+    -fx-font-size: 11px;
+    -fx-text-fill: #243746;
+}
+
+/* Profile edit buttons */
+.profile-edit-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 5px;
+    -fx-padding: 3px;
+}
+
+.profile-edit-button:hover {
+    -fx-background-color: #DDECF5;
+}
+
+/* Dependents and pets section */
+.profile-members-content {
+    -fx-padding: 8px;
+    -fx-spacing: 4px;
+}
+
+/* Add Person and Add Pet buttons */
+.profile-add-button {
+    -fx-background-color: #11468C;
+    -fx-background-radius: 9px;
+    -fx-text-fill: white;
+    -fx-font-size: 10px;
+    -fx-content-display: top;
+    -fx-graphic-text-gap: 4px;
+    -fx-pref-width: 65px;
+    -fx-pref-height: 60px;
+    -fx-min-width: 65px;
+    -fx-min-height: 60px;
+    -fx-padding: 5px 4px;
+}
+
+.profile-add-button:hover {
+    -fx-background-color: #0e3f80;
+}
+
+/* Individual dependent and pet cards */
+.profile-member-card {
+    -fx-background-color: #F5F5F5;
+    -fx-background-radius: 9px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-radius: 9px;
+    -fx-padding: 5px 4px;
+    -fx-spacing: 3px;
+    -fx-pref-width: 65px;
+    -fx-pref-height: 60px;
+    -fx-alignment: center;
+}
+
+/* Dependent and pet names */
+.profile-member-name {
+    -fx-font-size: 10px;
+    -fx-text-fill: #123F67;
+}
+
+/* Dependent and pet details */
+.profile-member-details {
+    -fx-font-size: 10px;
+    -fx-text-fill: #243746;
+}
+
+/* Popup form labels */
+.popup-content .label {
+    -fx-text-fill: #123F67;
+    -fx-font-size: 12px;
+}
+
+/* Popup input fields */
+.popup-content .text-field,
+.popup-content .password-field {
+    -fx-font-size: 12px;
+    -fx-padding: 7px;
+}
+
+/* Popup buttons */
+.popup-buttons .button {
+    -fx-font-size: 13px;
+    -fx-background-radius: 5px;
+    -fx-pref-width: 110px;
+    -fx-padding: 8px;
+}
+
+/* Popup cancel button */
+.popup-cancel-button {
+    -fx-background-color: white;
+    -fx-text-fill: #11468C;
+    -fx-border-color: #11468C;
+    -fx-border-radius: 5px;
+    -fx-border-width: 1px;
+}
+
+.popup-cancel-button:hover {
+    -fx-background-color: #DDECF5;
+}
+
