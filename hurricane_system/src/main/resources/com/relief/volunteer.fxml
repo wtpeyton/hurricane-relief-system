@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
-    <Label text="volunteer" />
+<VBox xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VolunteerController">
+    <StackPane styleClass="header">
+        <children>
+            <Label fx:id="titleLabel" styleClass="page-title" text="Volunteer" />
+        </children>
+    </StackPane>
 </VBox>

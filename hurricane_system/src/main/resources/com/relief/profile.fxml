@@ -9,7 +9,11 @@
 <?import javafx.scene.control.ScrollPane?>
 
 <VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.controllers.ProfileController">
-    <Label fx:id="titleLabel" styleClass="page-title" text="Profile" />
+    <StackPane styleClass="header">
+        <children>
+            <Label fx:id="titleLabel" styleClass="page-title" text="Volunteer" />
+        </children>
+    </StackPane>
     <!-- Account Information Section -->
     <VBox>
         <children>

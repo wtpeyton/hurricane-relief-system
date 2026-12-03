@@ -266,6 +266,11 @@
     -fx-text-fill: #07569B;
 }
 
+.header {
+    -fx-padding: 8px 12px;
+    -fx-min-height: 48px;
+}
+
 .subpage-header {
     -fx-background-color: white;
     -fx-border-color: transparent transparent #D6DEE6 transparent;
