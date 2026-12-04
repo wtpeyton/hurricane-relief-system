@@ -3,6 +3,7 @@ package com.relief;
 import com.controllers.ShelterDetailsController;
 import com.controllers.MapController;
 import com.controllers.RequestController;
+import com.controllers.RequestVolunteerController;
 import com.controllers.PopupController;
 
 import com.model.Shelter;
@@ -112,6 +113,16 @@ public class App extends Application {
         } else {
             navigateTo(screen);
         }
+    }
+
+    public static void showVolunteerRequest(Request request) throws IOException {
+        FXMLLoader loader = createLoader("request_volunteer");
+        Parent screen = loader.load();
+
+        RequestVolunteerController requestController = loader.getController();
+        requestController.setRequest(request);
+
+        navigateTo(screen);
     }
 
     public static void showShelterDetails(Shelter shelter) throws IOException {

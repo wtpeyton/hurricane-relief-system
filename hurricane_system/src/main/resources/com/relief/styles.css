@@ -396,6 +396,46 @@
     -fx-text-fill: #123F67;
 }
 
+/* Available requests */
+.available-request-filter-label {
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-size: 11px;
+    -fx-text-fill: #123F67;
+}
+
+.available-request-filter {
+    -fx-background-color: white;
+    -fx-background-radius: 5px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-radius: 5px;
+    -fx-min-height: 32px;
+    -fx-font-size: 11px;
+}
+
+.available-request-card {
+    -fx-background-color: white;
+    -fx-background-radius: 9px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-radius: 9px;
+    -fx-border-width: 1px;
+    -fx-padding: 12px;
+    -fx-cursor: hand;
+}
+
+.available-request-card:hover {
+    -fx-background-color: #E8EDF2;
+}
+
+.available-request-distance {
+    -fx-font-size: 11px;
+    -fx-text-fill: #243746;
+}
+
+.available-request-text {
+    -fx-font-size: 11px;
+    -fx-text-fill: #243746;
+}
+
 /* Savior badge card */
 .savior-badge-card {
     -fx-background-color: white;
@@ -686,6 +726,89 @@
 /* Dependent and pet details */
 .profile-member-details {
     -fx-font-size: 10px;
+    -fx-text-fill: #243746;
+}
+
+/* Volunteer request details */
+.request-details-content {
+    -fx-padding: 12px;
+}
+
+.request-details-header {
+    -fx-background-color: #E5F0F6;
+    -fx-background-radius: 9px 9px 0 0;
+    -fx-border-color: transparent transparent #D6DEE6 transparent;
+    -fx-padding: 10px;
+    -fx-spacing: 8px;
+}
+
+.request-details-type {
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-size: 15px;
+    -fx-text-fill: #123F67;
+}
+
+.request-details-distance {
+    -fx-font-size: 12px;
+    -fx-text-fill: #243746;
+}
+
+.request-details-address {
+    -fx-font-size: 12px;
+    -fx-text-fill: #243746;
+}
+
+.request-details-body {
+    -fx-padding: 12px 10px;
+    -fx-spacing: 16px;
+}
+
+.request-details-label {
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-size: 12px;
+    -fx-text-fill: #123F67;
+}
+
+.request-priority-pill {
+    -fx-background-color: #DDECF5;
+    -fx-background-radius: 12px;
+    -fx-padding: 3px 10px;
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-size: 11px;
+    -fx-text-fill: #11468C;
+    -fx-alignment: center;
+}
+
+.request-details-list {
+    -fx-background-color: #F5F5F5;
+    -fx-background-radius: 5px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-radius: 5px;
+    -fx-min-height: 48px;
+    -fx-padding: 8px;
+    -fx-spacing: 6px;
+}
+
+.request-description-content {
+    -fx-background-color: #F5F5F5;
+    -fx-background-radius: 5px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-radius: 5px;
+    -fx-min-height: 80px;
+    -fx-padding: 8px;
+    -fx-alignment: top-left;
+    -fx-font-size: 11px;
+    -fx-text-fill: #243746;
+}
+
+.request-status-content {
+    -fx-background-color: #F5F5F5;
+    -fx-background-radius: 5px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-radius: 5px;
+    -fx-min-height: 32px;
+    -fx-padding: 8px;
+    -fx-font-size: 11px;
     -fx-text-fill: #243746;
 }
 
