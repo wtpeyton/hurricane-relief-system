@@ -1,15 +1,19 @@
 package com.controllers;
 
+import java.io.IOException;
+
+import com.relief.App;
+
 public class VolunteerController {
-    public void showAvailableRequests() {
-        // Logic to show available requests
+    public void showAvailableRequests() throws IOException {
+        App.navigateTo("available_requests");
     }
 
-    public void findShelters() {
-        // Logic to find shelters
+    public void findShelters() throws IOException {
+        App.navigateTo("find_shelters");
     }
 
-    public void viewCompletedRequests() {
-        // Logic to view completed requests
+    public void viewCompletedRequests() throws IOException {
+        App.navigateTo("completed_requests");
     }
 }

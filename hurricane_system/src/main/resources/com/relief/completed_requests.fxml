@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/13"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.controllers.CompletedRequestsController">
+
+    <children>
+        <fx:include fx:id="subpageHeader"
+                    source="subpage_header.fxml" />
+
+        <VBox styleClass="shelter-content"
+              VBox.vgrow="ALWAYS">
+            <children>
+                <StackPane>
+                    <children>
+                        <TextField fx:id="searchField"
+                                   promptText="Search by address or ZIP"
+                                   styleClass="shelter-search" />
+
+                        <ImageView fitHeight="16.0"
+                                   fitWidth="16.0"
+                                   mouseTransparent="true"
+                                   preserveRatio="true"
+                                   StackPane.alignment="CENTER_LEFT">
+                            <image>
+                                <Image url="@../../images/search.png" />
+                            </image>
+                            <StackPane.margin>
+                                <Insets left="10.0" />
+                            </StackPane.margin>
+                        </ImageView>
+                    </children>
+                </StackPane>
+
+                <Label text="Completed Requests"
+                       styleClass="shelter-list-title" />
+
+                <ScrollPane fitToWidth="true"
+                            hbarPolicy="NEVER"
+                            styleClass="shelter-scroll"
+                            VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox fx:id="requestsContainer"
+                              spacing="10.0">
+                            <!-- Completed requests will be dynamically added here -->
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </children>
+        </VBox>
+    </children>
+
+    <stylesheets>
+        <URL value="@styles.css" />
+    </stylesheets>
+</VBox>
