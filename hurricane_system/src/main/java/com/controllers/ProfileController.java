@@ -13,6 +13,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 public class ProfileController {
@@ -26,6 +27,8 @@ public class ProfileController {
     private Label accountTypeLabel;
     @FXML
     private Label passwordLabel;
+    @FXML
+    private HBox volunteerProfileActions;
 
     @FXML 
     private void initialize(){
@@ -38,6 +41,12 @@ public class ProfileController {
         passwordLabel.setText(convertPasswordString(currentUser.getPassword()));
         accountTypeLabel.setText(selectHighestPermission(currentUser.getPermissions()));
 
+        boolean isVolunteer = currentUser.getPermissions().contains(Permission.VOLUNTEER)
+                || currentUser.getPermissions().contains(Permission.MEDICAL_VOLUNTEER)
+                || currentUser.getPermissions().contains(
+                        Permission.EMERGENCY_RESPONSE_PROFESSIONAL);
+        volunteerProfileActions.setVisible(isVolunteer);
+        volunteerProfileActions.setManaged(isVolunteer);
     }
 
     private String convertPasswordString(String password){
@@ -144,6 +153,16 @@ public class ProfileController {
     @FXML
     private void addPet() {
         // Handle add pet action
+    }
+
+    @FXML
+    private void viewCredentials() {
+        // Placeholder for the volunteer credentials page.
+    }
+
+    @FXML
+    private void viewEquipment() {
+        // Placeholder for the volunteer equipment page.
     }
 
     @FXML
