@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/13"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.controllers.RequestVolunteerController">
+
+    <children>
+        <fx:include fx:id="subpageHeader"
+                    source="subpage_header.fxml" />
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    minHeight="0.0"
+                    styleClass="shelter-scroll,request-details-scroll"
+                    VBox.vgrow="ALWAYS">
+
+            <content>
+                <VBox styleClass="request-details-content">
+
+                    <!-- Request information card -->
+                    <VBox styleClass="request-details-card">
+                        <children>
+
+                            <!-- Request header -->
+                            <VBox styleClass="request-details-header">
+                                <children>
+                                    <HBox alignment="CENTER_LEFT"
+                                          spacing="6.0">
+                                        <children>
+                                            <Label fx:id="requestTypeLabel"
+                                                   text="Request Type"
+                                                   styleClass="request-details-type"
+                                                   wrapText="true"
+                                                   minWidth="0.0"
+                                                   HBox.hgrow="ALWAYS"
+                                                   maxWidth="Infinity" />
+
+                                            <Label fx:id="distanceLabel"
+                                                   text="Distance unavailable"
+                                                   styleClass="request-details-distance"
+                                                   wrapText="true"
+                                                   minWidth="70.0"
+                                                   maxWidth="85.0" />
+                                        </children>
+                                    </HBox>
+
+                                    <!-- Request address -->
+                                    <HBox alignment="CENTER_LEFT"
+                                          spacing="6.0">
+                                        <children>
+                                            <ImageView fitHeight="14.0"
+                                                       fitWidth="14.0"
+                                                       preserveRatio="true">
+                                                <image>
+                                                    <Image url="@../../images/shelter/location.png" />
+                                                </image>
+                                            </ImageView>
+
+                                            <Label fx:id="addressLabel"
+                                                   text="Request Address"
+                                                   styleClass="request-details-address"
+                                                   wrapText="true"
+                                                   minWidth="0.0"
+                                                   HBox.hgrow="ALWAYS" />
+                                        </children>
+                                    </HBox>
+                                </children>
+                            </VBox>
+
+                            <!-- Request information -->
+                            <VBox styleClass="request-details-body">
+                                <children>
+
+                                    <!-- Priority -->
+                                    <VBox spacing="4.0">
+                                        <children>
+                                            <Label text="Priority"
+                                                   styleClass="request-details-label" />
+
+                                            <Label fx:id="priorityLabel"
+                                                   text="0"
+                                                   styleClass="request-priority-pill" />
+                                        </children>
+                                    </VBox>
+
+                                    <!-- People needing assistance -->
+                                    <VBox spacing="4.0">
+                                        <children>
+                                            <Label text="People Needing Assistance"
+                                                   styleClass="request-details-label" />
+
+                                            <VBox fx:id="peopleContainer"
+                                                  styleClass="request-details-list" />
+                                        </children>
+                                    </VBox>
+
+                                    <!-- Pets -->
+                                    <VBox spacing="4.0">
+                                        <children>
+                                            <Label text="Pets"
+                                                   styleClass="request-details-label" />
+
+                                            <VBox fx:id="petsContainer"
+                                                  styleClass="request-details-list" />
+                                        </children>
+                                    </VBox>
+
+                                    <!-- Description -->
+                                    <VBox spacing="4.0">
+                                        <children>
+                                            <Label text="Description"
+                                                   styleClass="request-details-label" />
+
+                                            <Label fx:id="descriptionLabel"
+                                                   text=""
+                                                   styleClass="request-description-content"
+                                                   wrapText="true"
+                                                   maxWidth="Infinity" />
+                                        </children>
+                                    </VBox>
+
+                                    <!-- Request status -->
+                                    <VBox spacing="4.0">
+                                        <children>
+                                            <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                                <children>
+                                                    <Label text="Request Status"
+                                                        styleClass="request-details-label" />
+
+                                                    <Region HBox.hgrow="ALWAYS" />
+
+                                                    <ImageView fitHeight="14.0"
+                                                            fitWidth="14.0"
+                                                            preserveRatio="true">
+                                                        <image>
+                                                            <Image url="@../../images/request/edit.png" />
+                                                        </image>
+                                                    </ImageView>
+                                                </children>
+                                            </HBox>
+
+                                            <HBox alignment="CENTER_LEFT"
+                                                  spacing="5.0">
+                                                <children>
+                                                    <Region styleClass="request-status-dot" />
+
+                                                    <Label fx:id="statusLabel"
+                                                           text=""
+                                                           styleClass="request-status-content"
+                                                           wrapText="true"
+                                                           maxWidth="Infinity" />
+                                                </children>
+                                            </HBox>
+                                        </children>
+                                    </VBox>
+
+                                </children>
+                            </VBox>
+                        </children>
+                    </VBox>
+
+                    <!-- Accept Request or Unassign -->
+                    <Button fx:id="secondaryButton"
+                            text="Accept Request"
+                            onAction="#toggleAssignment"
+                            maxWidth="Infinity"
+                            styleClass="button,request-assignment-button" />
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </children>
+
+    <stylesheets>
+        <URL value="@styles.css" />
+    </stylesheets>
+</VBox>

@@ -9,6 +9,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ScrollPane?>
 
 <VBox spacing="15.0" styleClass="home-screen" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.HomeController">
    <children>
@@ -71,11 +72,21 @@
 
       <Label text="My Requests" styleClass="section-title" />
 
-      <VBox fx:id="myRequestsContainer" spacing="10.0">
-         <children>
-            <!-- My requests will be dynamically added here -->
-         </children>
-      </VBox>
+      <ScrollPane fitToWidth="true"
+                  hbarPolicy="NEVER"
+                  minHeight="0.0"
+                  styleClass="shelter-scroll"
+                  VBox.vgrow="ALWAYS">
+         <content>
+            <VBox fx:id="myRequestsContainer"
+                  spacing="10.0"
+                  styleClass="my-requests-list">
+                  <children>
+                     <!-- My requests will be dynamically added here -->
+                  </children>
+            </VBox>
+         </content>
+      </ScrollPane>
 
    </children>
    <padding>

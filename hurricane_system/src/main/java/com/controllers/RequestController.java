@@ -77,8 +77,12 @@ public class RequestController {
     @FXML
     private void editDescription() throws IOException {
         TextArea editField = new TextArea(currentRequest.getDescription());
+        editField.getStyleClass().add("edit-description-text");
+        editField.setWrapText(true);
+        editField.setPrefRowCount(6);
 
         Button cancel = new Button("Cancel");
+        cancel.getStyleClass().add("popup-cancel-button");
         cancel.setOnAction(event -> App.closePopup());
 
         Button save = new Button("Save");

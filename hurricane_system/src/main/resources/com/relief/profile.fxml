@@ -171,6 +171,55 @@
                     </children>
                 </VBox>
 
+                <!-- Volunteer resources -->
+                <HBox fx:id="volunteerProfileActions"
+                      alignment="CENTER"
+                      spacing="15.0"
+                      visible="false"
+                      managed="false">
+                    <children>
+                        <Button text="View Credentials"
+                                contentDisplay="TOP"
+                                styleClass="action-button"
+                                onAction="#viewCredentials"
+                                prefWidth="120.0"
+                                prefHeight="80.0"
+                                minWidth="0.0"
+                                maxWidth="Infinity"
+                                HBox.hgrow="ALWAYS">
+                            <graphic>
+                                <ImageView fitHeight="30.0"
+                                           fitWidth="30.0"
+                                           preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../images/volunteer/badge_bronze.png" />
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                        </Button>
+
+                        <Button text="View Equipment"
+                                contentDisplay="TOP"
+                                styleClass="action-button"
+                                onAction="#viewEquipment"
+                                prefWidth="120.0"
+                                prefHeight="80.0"
+                                minWidth="0.0"
+                                maxWidth="Infinity"
+                                HBox.hgrow="ALWAYS">
+                            <graphic>
+                                <ImageView fitHeight="30.0"
+                                           fitWidth="30.0"
+                                           preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../images/shelter/cart.png" />
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                        </Button>
+                    </children>
+                </HBox>
+
                 <!-- Dependents Section -->
                 <VBox styleClass="profile-card">
                     <children>

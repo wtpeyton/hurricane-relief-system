@@ -12,6 +12,17 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.Button;
 import javafx.scene.control.Alert;
+import java.util.stream.Collectors;
+import com.model.RequestType;
+import javafx.geometry.Pos;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.time.Instant;
 
 
 public class HomeController {
@@ -65,25 +76,110 @@ public class HomeController {
         return currentUser;
     }
 
+    /**
+     * Displays the current user's requests as request cards.
+     * @param system the hurricane relief system
+     */
     private void loadMyRequests(HurricaneReliefSystem system) {
         myRequestsContainer.getChildren().clear();
 
         for (Request request : system.findMyRequests()) {
-            Button requestButton = new Button(
-            request.getDescription() + "\nStatus: " + request.getStatus());
+
+            String requestType = request.getRequestType().stream()
+                    .map(RequestType::toString)
+                    .collect(Collectors.joining(", "));
+
+            Label typeLabel = new Label(requestType);
+            typeLabel.getStyleClass().add("my-request-title");
+            typeLabel.setWrapText(true);
+
+            DateTimeFormatter timeFormatter = DateTimeFormatter
+                    .ofPattern("HH:mm")
+                    .withZone(ZoneId.systemDefault());
+
+            Instant createdAt = request.getCreatedAt();
+
+            Label timeLabel = new Label(createdAt == null
+                    ? "Time unavailable"
+                    : timeFormatter.format(createdAt));
+
+            timeLabel.getStyleClass().add("my-request-time");
+
+            ImageView clockIcon = new ImageView(new Image(
+                    getClass().getResourceAsStream(
+                            "/images/home/clock.png")));
+
+            clockIcon.setFitWidth(10);
+            clockIcon.setFitHeight(10);
+            clockIcon.setPreserveRatio(true);
+
+            timeLabel.setGraphic(clockIcon);
+            timeLabel.setGraphicTextGap(4);
+
+            Label statusLabel = new Label(
+                    formatStatus(request.getStatus().name()));
+
+            statusLabel.getStyleClass().addAll(
+                    "my-request-status",
+                    "status-" + request.getStatus().name()
+                            .toLowerCase().replace("_", "-"));
+
+            VBox requestInformation = new VBox(3,
+                    typeLabel, timeLabel, statusLabel);
+
+            requestInformation.setMinWidth(0);
+            requestInformation.setMaxHeight(Region.USE_PREF_SIZE);
+            HBox.setHgrow(requestInformation, Priority.ALWAYS);
+
+            ImageView arrow = new ImageView(new Image(
+                    getClass().getResourceAsStream(
+                            "/images/navigation/arrow_right.png")));
+
+            arrow.setFitWidth(12);
+            arrow.setFitHeight(12);
+            arrow.setPreserveRatio(true);
+
+            HBox card = new HBox(8, requestInformation, arrow);
+            card.setAlignment(Pos.CENTER_LEFT);
+
+            Button requestButton = new Button();
+            requestButton.setGraphic(card);
             requestButton.setMaxWidth(Double.MAX_VALUE);
-            requestButton.setWrapText(true);
+            requestButton.setMinHeight(Region.USE_PREF_SIZE);
+            requestButton.setMaxHeight(Region.USE_PREF_SIZE);
+            requestButton.getStyleClass().add("my-request-card");
 
             requestButton.setOnAction(event -> {
-            try {
-                App.showRequest(request, false);
-            } catch (IOException e) {
-                new Alert(Alert.AlertType.ERROR,
-                    "Could not open request.").showAndWait();
-            }
+                try {
+                    App.showRequest(request, false);
+                } catch (IOException e) {
+                    new Alert(Alert.AlertType.ERROR,
+                            "Could not open request.").showAndWait();
+                }
             });
 
             myRequestsContainer.getChildren().add(requestButton);
+        }
     }
+
+    /**
+     * Formats a request status for display.
+     * @param status the request status
+     * @return the formatted status
+     */
+    private String formatStatus(String status) {
+        String[] words = status.toLowerCase().split("_");
+        StringBuilder formatted = new StringBuilder();
+
+        for (String word : words) {
+            if (formatted.length() > 0) {
+                formatted.append(' ');
+            }
+
+            formatted.append(Character.toUpperCase(word.charAt(0)))
+                    .append(word.substring(1));
+        }
+
+        return formatted.toString();
     }
 }

@@ -28,6 +28,7 @@ public class ProfileController {
     private Label accountTypeLabel;
     @FXML
     private Label passwordLabel;
+<<<<<<< HEAD
     @FXML 
     private HBox dependentsBox;
     @FXML 
@@ -39,6 +40,10 @@ public class ProfileController {
     @FXML 
     private Button addPetButton;
     
+=======
+    @FXML
+    private HBox volunteerProfileActions;
+>>>>>>> 0a9eb5d375a292b01de68e592740686fd2f2cabf
 
     @FXML 
     private void initialize(){
@@ -51,6 +56,12 @@ public class ProfileController {
         passwordLabel.setText(convertPasswordString(currentUser.getPassword()));
         accountTypeLabel.setText(selectHighestPermission(currentUser.getPermissions()));
 
+        boolean isVolunteer = currentUser.getPermissions().contains(Permission.VOLUNTEER)
+                || currentUser.getPermissions().contains(Permission.MEDICAL_VOLUNTEER)
+                || currentUser.getPermissions().contains(
+                        Permission.EMERGENCY_RESPONSE_PROFESSIONAL);
+        volunteerProfileActions.setVisible(isVolunteer);
+        volunteerProfileActions.setManaged(isVolunteer);
     }
 
     private String convertPasswordString(String password){
@@ -198,6 +209,16 @@ public class ProfileController {
         VBox card = new VBox(2, name, age);
         card.getStyleClass().add("profile-member");
         box.getChildren().add(box.getChildren().indexOf(addButton), card);
+    }
+
+    @FXML
+    private void viewCredentials() {
+        // Placeholder for the volunteer credentials page.
+    }
+
+    @FXML
+    private void viewEquipment() {
+        // Placeholder for the volunteer equipment page.
     }
 
     @FXML
