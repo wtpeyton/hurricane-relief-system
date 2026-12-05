@@ -729,7 +729,7 @@
 
 /* Profile screen */
 .profile-content {
-    -fx-padding: 12px;
+    -fx-padding: 12px 20px 20px 20px;
     -fx-spacing: 8px;
 }
 
