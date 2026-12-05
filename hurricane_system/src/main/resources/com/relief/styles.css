@@ -70,6 +70,15 @@
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.18), 4, 0, 0, 2);
 }
 
+/* Volunteer action buttons */
+.volunteer-action-button {
+    -fx-font-size: 13px;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+    -fx-padding: 8px 5px;
+    -fx-graphic-text-gap: 5px;
+}
+
 /* Headings */
 .title {
     -fx-text-fill: #07569B;

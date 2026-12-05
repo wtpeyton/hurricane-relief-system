@@ -11,11 +11,15 @@
 <?import javafx.scene.image.ImageView?>
 
 <VBox styleClass="home-screen" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VolunteerController">
-    <StackPane styleClass="header">
-        <children>
-            <Label fx:id="titleLabel" styleClass="page-title" text="Volunteer" />
-        </children>
-    </StackPane>
+    <Label fx:id="titleLabel"
+        text="Volunteer"
+        styleClass="page-title,profile-title"
+        alignment="CENTER"
+        maxWidth="Infinity">
+        <VBox.margin>
+            <Insets top="12.0" bottom="8.0" />
+        </VBox.margin>
+    </Label>
 
     <VBox spacing="15.0">
         <children>
@@ -41,7 +45,17 @@
 
             <HBox spacing="15.0" alignment="CENTER">
                 <children>
-            <Button text="Available Requests" contentDisplay="TOP" styleClass="action-button" onAction="#showAvailableRequests" prefWidth="120.0" prefHeight="80.0" minWidth="0.0" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+            <Button text="Available&#10;Requests"
+                contentDisplay="TOP"
+                styleClass="action-button,volunteer-action-button"
+                onAction="#showAvailableRequests"
+                prefWidth="120.0"
+                prefHeight="90.0"
+                minWidth="0.0"
+                maxWidth="Infinity"
+                wrapText="true"
+                textAlignment="CENTER"
+                HBox.hgrow="ALWAYS">
                 <graphic>
                     <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                         <image>
@@ -50,7 +64,17 @@
                     </ImageView>
                 </graphic>
             </Button>
-            <Button text="Find Shelter" contentDisplay="TOP" styleClass="action-button" onAction="#findShelters" prefWidth="120.0" prefHeight="80.0" minWidth="0.0" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+            <Button text="Find&#10;Shelter"
+                    contentDisplay="TOP"
+                    styleClass="action-button,volunteer-action-button"
+                    onAction="#findShelters"
+                    prefWidth="120.0"
+                    prefHeight="90.0"
+                    minWidth="0.0"
+                    maxWidth="Infinity"
+                    wrapText="true"
+                    textAlignment="CENTER"
+                    HBox.hgrow="ALWAYS">
                 <graphic>
                     <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                         <image>
