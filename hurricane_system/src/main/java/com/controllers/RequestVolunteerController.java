@@ -20,7 +20,10 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-
+/**
+ * 
+ * RequestVolunteerController manages the display and interaction with a specific volunteer request's details, including type, address, priority, description, and assignment status.
+ */
 public class RequestVolunteerController {
     private static final String WHITE_BUTTON_STYLE = "outline-button";
 
@@ -48,7 +51,9 @@ public class RequestVolunteerController {
     private Label statusLabel;
     @FXML
     private Button secondaryButton;
-
+    /**
+     * Initializes the controller, setting up the subpage header and configuring the initial state of the distance label and secondary button.
+     */
     @FXML
     private void initialize() {
         subpageHeaderController.setTitle("Request Details");
@@ -60,6 +65,7 @@ public class RequestVolunteerController {
 
     /**
      * Displays the selected request and its assignment state.
+     * @param request the request to be displayed in the controller
      */
     public void setRequest(Request request) {
         currentRequest = request;
@@ -134,7 +140,10 @@ public class RequestVolunteerController {
 
         return row;
     }
-
+    /**
+     * Sets the text and style of the secondary button based on whether the current user is assigned to the request.
+     * @param assigned true if the current user is assigned to the request, false otherwise
+     */
     public void setVolunteerAssigned(boolean assigned) {
         secondaryButton.setText(assigned ? "Unassign" : "Accept Request");
         secondaryButton.getStyleClass().remove(WHITE_BUTTON_STYLE);
@@ -153,7 +162,9 @@ public class RequestVolunteerController {
         return currentRequest != null && user != null
                 && currentRequest.getResponders().contains(user);
     }
-
+    /**
+     * Refreshes the assignment state of the request, updating the status label and secondary button based on whether the current user is assigned to the request and whether the request is closed.
+     */
     private void refreshAssignmentState() {
         statusLabel.setText(formatStatus(
                 currentRequest.getStatus().name()));
@@ -205,7 +216,11 @@ public class RequestVolunteerController {
                     + "but could not be saved.").showAndWait();
         }
     }
-
+    /**
+     * Formats the request status string by replacing underscores with spaces and capitalizing the first letter of each word.
+     * @param status the request status string to format
+     * @return the formatted status string
+     */
     private String formatStatus(String status) {
         String[] words = status.toLowerCase().split("_");
         StringBuilder formatted = new StringBuilder();

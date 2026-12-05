@@ -14,7 +14,10 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.CheckMenuItem;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
-
+/**
+ * 
+ * VolunteerSignupController manages the user interface for signing up as a volunteer, including selecting medical credentials and registering the user as a volunteer in the system.
+ */
 public class VolunteerSignupController {
     @FXML
     private CheckBox hasMedicalCredentialsCheckBox;
@@ -24,7 +27,9 @@ public class VolunteerSignupController {
 
     @FXML
     private MenuButton credentialMenu;
-
+    /**
+     * Initializes the controller, setting up the visibility and management of UI elements based on the user's selection of medical credentials, and populating the credential menu with selectable options.
+     */
     @FXML
     private void initialize() {
         credentialsLabel.visibleProperty().bind(hasMedicalCredentialsCheckBox.selectedProperty());
@@ -45,7 +50,9 @@ public class VolunteerSignupController {
             credentialMenu.getItems().add(item);
         }
     }
-
+    /**
+     * Updates the text of the credential menu based on the selected credentials, and manages the placeholder styling of the menu.
+     */
     private void updateCategoryMenuText() {
         String selectedNames = credentialMenu.getItems().stream()
             .filter(item -> ((CheckMenuItem) item).isSelected())
@@ -62,6 +69,10 @@ public class VolunteerSignupController {
         }
     }
 
+    /**
+     * Registers the user as a volunteer, adding any selected medical credentials to their profile, and navigates to the main screen if successful. Displays an error alert if registration fails.
+     * @throws IOException if an input or output error occurs while navigating to the main screen
+     */
     @FXML
     private void registerAsVolunteer() throws IOException {
         EnumSet<Credential> selectedTypes = EnumSet.noneOf(Credential.class);

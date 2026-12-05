@@ -11,7 +11,10 @@ import javafx.concurrent.Worker;
 import javafx.fxml.FXML;
 import javafx.scene.web.WebView;
 import javafx.util.Duration;
-
+/**
+ * 
+ * MapController handles the display of a map with locations and routes, allowing users to view addresses and driving routes on the map.
+ */
 public class MapController {
     @FXML
     private SubpageHeaderController subpageHeaderController;
@@ -22,6 +25,9 @@ public class MapController {
     private ArrayList<Coordinates> routePointsToShow;
 
     @FXML
+    /**
+     * Initializes the MapController by setting up the subpage header and loading the map page when the WebView is ready.
+     */
     private void initialize() {
         subpageHeaderController.setTitle("Shelter Map");
 
@@ -93,7 +99,9 @@ public class MapController {
         backgroundThread.setDaemon(true);
         backgroundThread.start();
     }
-
+    /**
+     * Loads the map page into the WebView and displays the specified locations and routes on the map.
+     */
     private void loadMapPage() {
         String mapPage = MapController.class
                 .getResource("/com/relief/map.html")
@@ -101,7 +109,9 @@ public class MapController {
 
         webView.getEngine().load(mapPage);
     }
-
+    /**
+     * Displays the specified locations on the map by executing JavaScript code in the WebView.
+     */
     private void showLocationsOnMap() {
         if (locationsToShow == null) {
             return;
@@ -136,7 +146,11 @@ public class MapController {
 
         webView.getEngine().executeScript(javascript.toString());
     }
-
+    /**
+     * Escapes a string for use in JavaScript code by replacing backslashes and single quotes with their escaped counterparts.
+     * @param text the string to escape
+     * @return the escaped string
+     */
     private String makeJavaScriptString(String text) {
         return "'" + text
                 .replace("\\", "\\\\")
@@ -179,7 +193,9 @@ public class MapController {
         backgroundThread.setDaemon(true);
         backgroundThread.start();
     }
-
+    /**
+     * Draws the route on the map by executing JavaScript code in the WebView to display the route points.
+     */
     private void drawRouteOnMap() {
         if (routePointsToShow == null) {
             return;

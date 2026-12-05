@@ -14,7 +14,10 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.CheckMenuItem;
 import javafx.scene.control.MenuButton;
-
+/**
+ * 
+ * RequestHelpController manages the user interface for submitting a new help request, including selecting request types, entering an address, and providing a description.
+ */
 public class RequestHelpController {
     @FXML
     private SubpageHeaderController subpageHeaderController;
@@ -26,7 +29,9 @@ public class RequestHelpController {
     private MenuButton categoryMenu;
     @FXML
     private javafx.scene.control.TextArea descriptionField;
-
+    /**
+     * Initializes the controller, setting up the subpage header, populating the type dropdown, and configuring the category menu with selectable request types.
+     */
     @FXML
     private void initialize() {
         subpageHeaderController.setTitle("Request Help");
@@ -53,7 +58,9 @@ public class RequestHelpController {
             }
         });
     }
-
+    /**
+     * Updates the text of the category menu to reflect the currently selected request types, displaying them as a comma-separated list or a default message if none are selected.
+     */
     private void updateCategoryMenuText() {
         String selectedNames = categoryMenu.getItems().stream()
             .filter(item -> ((CheckMenuItem) item).isSelected())
@@ -61,7 +68,10 @@ public class RequestHelpController {
             .collect(Collectors.joining(", "));
         categoryMenu.setText(selectedNames.isEmpty() ? "Select categories" : selectedNames);
     }
-
+    /**
+     * Submits the help request with the selected types, address, and description. Validates the input and displays an error alert if submission fails.
+     * @throws IOException if an input or output error occurs while submitting the request
+     */
     @FXML
     private void submitRequest() throws IOException {
         EnumSet<RequestType> selectedTypes = EnumSet.noneOf(RequestType.class);

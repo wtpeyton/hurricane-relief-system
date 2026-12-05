@@ -17,7 +17,10 @@ import javafx.scene.control.TextArea;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
-
+/**
+ * 
+ * RequestController manages the display and editing of a specific request's details, including type, address, category, description, and submission status.
+ */
 public class RequestController {
     @FXML
     private SubpageHeaderController subpageHeaderController;
@@ -34,7 +37,9 @@ public class RequestController {
 
     private PauseTransition popupTimer;
     private Request currentRequest;
-
+    /**
+     * Initializes the controller, setting up the subpage header and binding the category dropdown's row count to its text content.
+     */
     @FXML
     private void initialize() {
         subpageHeaderController.setTitle("Request");
@@ -44,7 +49,10 @@ public class RequestController {
                         : categoryDropdown.getText().split("\\R", -1).length,
                 categoryDropdown.textProperty()));
     }
-
+    /**
+     * Sets the current request to be displayed and updates the UI elements with the request's details, including type, address, category, and description.
+     * @param request the request to be displayed in the controller
+     */
     public void setRequest(Request request) {
         this.currentRequest = request;
         typeDropdown.setText(request.isForSomeoneElse() ? "For Someone Else" : "For Myself");
@@ -58,7 +66,9 @@ public class RequestController {
         }
         descriptionField.setText(request.getDescription());
     }
-
+    /**
+     * Displays a temporary popup indicating that the request has been submitted, which automatically hides after 3 seconds.
+     */
     public void showSubmittedPopup() {
         if (popupTimer != null) {
             popupTimer.stop();
@@ -74,7 +84,10 @@ public class RequestController {
         });
         popupTimer.play();
     }
-
+    /**
+     * Opens a popup allowing the user to edit the description of the current request. The user can save changes or cancel the edit. If saving fails, an error alert is shown.
+     * @throws IOException if an input or output error occurs while opening the popup
+     */
     @FXML
     private void editDescription() throws IOException {
         TextArea editField = new TextArea(currentRequest.getDescription());

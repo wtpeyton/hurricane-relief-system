@@ -12,7 +12,10 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.geometry.Pos;
 import javafx.concurrent.Task;
-
+/**
+ * 
+ * ShelterDetailsController manages the display of detailed information about a selected shelter, including its name, address, available space, pet policy, medical aid, accessibility, supplies, and driving directions from the user's location.
+ */
 public class ShelterDetailsController {
     @FXML
     private Label shelterNameLabel;

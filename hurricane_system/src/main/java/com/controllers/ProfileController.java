@@ -22,7 +22,10 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-
+/**
+ * 
+ * ProfileController manages the user's profile view, allowing users to view and edit their personal information, dependents, pets, and volunteer credentials.
+ */
 public class ProfileController {
     @FXML
     private Label firstNameLabel;
@@ -49,6 +52,10 @@ public class ProfileController {
     private HBox volunteerProfileActions;
 
     @FXML 
+    /**
+    * Initializes the profile labels with the current user's information
+    * and shows volunteer actions when the user has a volunteer permission.
+    */
     private void initialize(){
         HurricaneReliefSystem system = HurricaneReliefSystem.getInstance();
         User currentUser = checkForCurrentUser(system, system.getCurrentUser());
@@ -66,7 +73,12 @@ public class ProfileController {
         volunteerProfileActions.setVisible(isVolunteer);
         volunteerProfileActions.setManaged(isVolunteer);
     }
-
+    /**
+    * Masks a password with one bullet character per character in the password.
+    *
+    * @param password the password to mask
+    * @return the masked password
+    */
     private String convertPasswordString(String password){
         String bulletPassword = ""; 
         for(int i = 0; i < password.length(); i++){
@@ -74,7 +86,11 @@ public class ProfileController {
         }
         return bulletPassword;
     }
-
+    /**
+     * Selects the highest permission level from the given set of permissions and returns a corresponding account type string.
+     * @param permissions the set of permissions to evaluate
+     * @return a string representing the highest account type based on the permissions
+     */
     private String selectHighestPermission(EnumSet<Permission> permissions){
         String accountType = "";
         if(permissions.contains(Permission.APP_ADMINISTRATOR)){
@@ -91,6 +107,12 @@ public class ProfileController {
         return accountType;
     }
 
+    /**
+    * Opens a popup to edit the current user's first name and updates
+    * the profile label when saved.
+    *
+    * @throws IOException if the popup cannot be loaded
+    */
     @FXML
     private void editFirstName() throws IOException {
         // Handle edit first name action
@@ -108,7 +130,12 @@ public class ProfileController {
         });
         App.showPopup("Edit First Name", new VBox(8, new Label("First name"), field), cancel, save);
     }
-
+   /**
+    * Opens a popup to edit the current user's last name and updates
+    * the profile label when saved.
+    *
+    * @throws IOException if the popup cannot be loaded
+    */
     @FXML
     private void editLastName() throws IOException{
         // Handle edit last name action
@@ -127,6 +154,12 @@ public class ProfileController {
         App.showPopup("Edit Last Name", new VBox(8, new Label("Last name"), field), cancel, save);
     }
 
+    /**
+    * Opens a popup to edit the current user's phone number and updates
+    * the profile label when saved.
+    *
+    * @throws IOException if the popup cannot be loaded
+    */
     @FXML
     private void editPhoneNumber() throws IOException{
         // Handle edit phone number action
@@ -144,7 +177,12 @@ public class ProfileController {
         });
         App.showPopup("Edit Phone Number", new VBox(8, new Label("Phone Number"), field), cancel, save);
     }
-
+    /**
+    * Opens a popup to edit the current user's password and updates
+    * the masked password label when saved.
+    *
+    * @throws IOException if the popup cannot be loaded
+    */
     @FXML
     private void editPassword() throws IOException{
         // Handle edit password action
@@ -162,7 +200,12 @@ public class ProfileController {
         });
         App.showPopup("Edit Password", new VBox(8, new Label("Password"), field), cancel, save);
     }
-
+    /**
+    * Opens a popup to enter a dependent's name and age, then adds the
+    * saved dependent to the current user and displays their card.
+    *
+    * @throws IOException if the popup cannot be loaded
+    */
     @FXML
     private void addDependent() throws IOException {
         // Handle add dependent action
@@ -182,7 +225,12 @@ public class ProfileController {
         });
         App.showPopup("Add Dependents", new VBox(8, new Label("Name"), nameField, new Label("Age"), ageField), cancel, save);
     }
-
+    /**
+    * Opens a popup to enter a pet's name and type, then adds the
+    * saved pet to the current user and displays its card.
+    *
+    * @throws IOException if the popup cannot be loaded
+    */
     @FXML
     private void addPet() throws IOException {
         // Handle add dependent action
@@ -259,6 +307,12 @@ public class ProfileController {
     }
 
     @FXML
+    /**
+    * Opens a popup displaying the current user's credentials,
+    * or a message if the user has no credentials.
+    *
+    * @throws IOException if the popup cannot be loaded
+    */
     private void viewCredentials() throws IOException{
         // Placeholder for the volunteer credentials page.
         User user = HurricaneReliefSystem.getInstance().getCurrentUser();
@@ -279,7 +333,11 @@ public class ProfileController {
         });
         App.showPopup("My Credentials", content, accept);
     }
-
+    /**
+    * Opens a popup displaying a placeholder for the user's equipment.
+    *
+    * @throws IOException if the popup cannot be loaded
+    */
     @FXML
     private void viewEquipment() throws IOException {
         // Placeholder for the volunteer equipment page.
@@ -293,13 +351,23 @@ public class ProfileController {
         });
         App.showPopup("My Equipment", content, accept);
     }
-
+    /**
+    * Logs out the current user and opens the login options screen.
+    *
+    * @throws IOException if the login options screen cannot be loaded
+    */
     @FXML
     private void logOut() throws IOException {
         HurricaneReliefSystem.getInstance().logout();
         App.setRoot("login_options");
     }
-
+    /**
+    * Retrieves the current user, attempting a guest login if no user is logged in.
+    *
+    * @param system the system used to retrieve the user and attempt guest login
+    * @param user an unused parameter
+    * @return the current user, or null if no user is available
+    */
     private User checkForCurrentUser(HurricaneReliefSystem system, User user){
         User currentUser = system.getCurrentUser();
         if (currentUser == null && system.loginAsGuest()) {

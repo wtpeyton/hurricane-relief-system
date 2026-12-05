@@ -26,7 +26,9 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
-
+/**
+ * Controller for the home view, displaying a greeting and the current user's requests.
+ */
 public class HomeController {
     @FXML
     private Label greetingLabel;
@@ -68,7 +70,12 @@ public class HomeController {
         }   
         );
     }
-
+    /**
+     * Checks for the current user in the system, logging in as a guest if no user is currently logged in.
+     * @param system the hurricane relief system
+     * @param user the user to check for current user
+     * @return the current user, or null if no user is logged in and guest login fails
+     */
     private User checkForCurrentUser(HurricaneReliefSystem system, User user){
         User currentUser = system.getCurrentUser();
         if (currentUser == null && system.loginAsGuest()) {

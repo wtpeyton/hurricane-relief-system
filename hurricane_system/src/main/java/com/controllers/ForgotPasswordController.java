@@ -10,7 +10,9 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-
+/**
+ * Controller for the forgot password view, allowing users to retrieve their password using their phone number.
+ */
 public class ForgotPasswordController {
     @FXML 
     private TextField phoneNumberField;
@@ -22,20 +24,40 @@ public class ForgotPasswordController {
     private Label errorLabel;
 
     @FXML 
+    /**
+     * Handles the login button click event.
+     *
+     * @param event the action event triggered by the login button
+     * @throws IOException if an uncaught input or output error occurs
+     */
     void login(ActionEvent event) throws IOException {
         App.setRoot("login");
     }
-
+     /**
+     * Opens the create account screen.
+     *
+     * @param event the action event triggered by the create account button
+     * @throws IOException if the create account screen cannot be loaded
+     */
     @FXML 
     void createAccount(ActionEvent event) throws IOException {
         App.setRoot("create_account");
     }
-
+    /**
+     * Opens the main screen.
+     *
+     * @param event the action event triggered by the continue as guest button
+     * @throws IOException if the main screen cannot be loaded
+     */
     @FXML 
     void continueAsGuest(ActionEvent event) throws IOException {
         App.setRoot("main");
     }
-
+    /**
+    * Finds the password associated with the entered phone number and displays it, or shows an error message if no account is found.
+    * @param event the action event triggered by the find password button
+    * @throws IOException if an uncaught input or output error occurs
+    */
     @FXML 
     void findPassword(ActionEvent event) throws IOException {
         String phoneNumber = phoneNumberField.getText();
@@ -54,7 +76,10 @@ public class ForgotPasswordController {
         passwordLabel.setManaged(true);
          
     }
-
+    /**
+     * Displays a message in the error label.
+     * @param message the message to display
+     */
     private void showMessage(String message){
         errorLabel.setText(message);
         errorLabel.setVisible(true);

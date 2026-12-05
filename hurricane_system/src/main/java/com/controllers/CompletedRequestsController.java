@@ -1,7 +1,9 @@
 package com.controllers;
 
 import javafx.fxml.FXML;
-
+/**
+ * Controller for the completed requests view, extending the AvailableRequestsController to display completed requests.
+ */
 public class CompletedRequestsController extends AvailableRequestsController {
     @FXML
     @Override

@@ -16,6 +16,9 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Circle;
 import javafx.util.Duration;
 
+/**
+ * Controller for the loading screen, displaying a logo and animated loading dots before navigating to the login options screen.
+ */
 public class LoadingController {
 
     private static final double LOGO_WIDTH_RATIO = 0.57;
@@ -41,6 +44,9 @@ public class LoadingController {
     private Circle dotThree;
 
     @FXML
+    /**
+     * Initializes the loading screen by setting up the logo size, loading dot animations, and a delay before navigating to the login options screen.
+     */
     public void initialize() {
         DoubleBinding logoWidth = loadingScreen.widthProperty().multiply(LOGO_WIDTH_RATIO);
         DoubleBinding dotRadius = logoWidth.multiply(DOT_ROW_WIDTH_RATIO)
@@ -70,7 +76,12 @@ public class LoadingController {
         });
         delay.play();
     }
-
+    /**
+     * Creates a fade transition animation for a loading dot with a specified delay.
+     * @param dot the Circle representing the loading dot
+     * @param delay the Duration to delay the start of the animation
+     * @return the configured FadeTransition for the loading dot
+     */
     private FadeTransition createDotAnimation(Circle dot, Duration delay) {
         FadeTransition animation = new FadeTransition(Duration.millis(450), dot);
         animation.setFromValue(0.35);

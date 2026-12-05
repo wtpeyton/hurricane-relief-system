@@ -24,7 +24,10 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
-
+/**
+ * 
+ * VolunteerController manages the display and interaction with the current volunteer's assignments, allowing them to view, update, and withdraw from requests they are assigned to.
+ */
 public class VolunteerController {
     @FXML
     private VBox myAssignmentContainer;
@@ -36,6 +39,9 @@ public class VolunteerController {
             HurricaneReliefSystem.getInstance();
 
     @FXML
+    /**
+     * Initializes the controller, loading the current volunteer's assignments and setting up a listener to refresh the assignments when the scene changes.
+     */
     private void initialize() {
         loadAssignments();
 
@@ -125,6 +131,7 @@ public class VolunteerController {
 
     /**
      * Opens the existing shelter map.
+     * @throws IOException if the map cannot be loaded
      */
     @FXML
     public void findShelters() throws IOException {
@@ -133,6 +140,7 @@ public class VolunteerController {
 
     /**
      * Shows closed requests assigned to the current volunteer.
+     * @throws IOException if the popup cannot be loaded
      */
     @FXML
     public void viewCompletedRequests() throws IOException {
@@ -224,7 +232,11 @@ public class VolunteerController {
 
         return card;
     }
-
+    /**
+     * Checks if the given request is assigned to the current user.
+     * @param request the request to check
+     * @return true if the request is assigned to the current user, false otherwise
+     */
     private boolean isAssignedToCurrentUser(Request request) {
         User currentUser = system.getCurrentUser();
 
@@ -236,7 +248,11 @@ public class VolunteerController {
                 responder -> responder.getUserId().equals(
                         currentUser.getUserId()));
     }
-
+    /**
+     * Opens the details of a specific volunteer request in a new screen.
+     * @param request the request to open
+     * @param status the status of the request to display
+     */
     private void changeStatus(Request request, RequestStatus status) {
         if (system.updateRequestStatus(request, status)) {
             saveRequests();
@@ -245,7 +261,12 @@ public class VolunteerController {
             showError("Could not update this request's status.");
         }
     }
-
+    /**
+     * Displays a popup with the specified title and content.
+     * @param title the title of the popup
+     * @param content the content to display in the popup
+     * @throws IOException if the popup cannot be loaded
+     */
     private void showRequestPopup(String title, VBox content)
             throws IOException {
         ScrollPane scrollPane = new ScrollPane(content);
@@ -257,7 +278,9 @@ public class VolunteerController {
 
         App.showPopup(title, scrollPane, close);
     }
-
+    /**
+     * Saves the current state of requests to persistent storage, displaying a warning if the save operation fails.
+     */
     private void saveRequests() {
         if (!system.getRequestList().saveRequests()) {
             new Alert(Alert.AlertType.WARNING,
@@ -265,10 +288,17 @@ public class VolunteerController {
                     + "but could not be saved.").showAndWait();
         }
     }
-
+    /**
+     * Displays an error alert with the specified message.
+     * @param message the error message to display
+     */
     private void showError(String message) {
         new Alert(Alert.AlertType.ERROR, message).showAndWait();
     }
+    /**
+     * Opens the details of a specific volunteer request in a new screen.
+     * @param request the request to open
+     */
     private void openVolunteerRequest(Request request) {
     try {
         FXMLLoader loader = App.createLoader("request_volunteer");
