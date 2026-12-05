@@ -14,6 +14,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 
 public class VolunteerController {
     @FXML
@@ -167,7 +169,10 @@ public class VolunteerController {
         Label status = new Label(
                 "Status: " + request.getStatus());
 
-        return new VBox(8, description, location, categories, status);
+        Button details = new Button("View Details");
+        details.setOnAction(event -> openVolunteerRequest(request));
+
+        return new VBox(8, description, location, categories, status, details);
     }
 
     private boolean isAssignedToCurrentUser(Request request) {
@@ -214,4 +219,19 @@ public class VolunteerController {
     private void showError(String message) {
         new Alert(Alert.AlertType.ERROR, message).showAndWait();
     }
+    private void openVolunteerRequest(Request request) {
+    try {
+        FXMLLoader loader = App.createLoader("request_volunteer");
+        Parent screen = loader.load();
+
+        RequestVolunteerController controller = loader.getController();
+        controller.setRequest(request);
+
+        App.closePopup();
+        App.navigateTo(screen);
+    } catch (IOException e) {
+        showError("Could not open request details.");
+        e.printStackTrace();
+    }
+}
 }

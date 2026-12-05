@@ -126,6 +126,7 @@
                             prefWidth="324.0"
                             maxWidth="Infinity"
                             styleClass="button" />
+                    </VBox>
                 </VBox>
             </content>
         </ScrollPane>
