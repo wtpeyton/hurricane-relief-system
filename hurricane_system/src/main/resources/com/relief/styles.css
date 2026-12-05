@@ -766,6 +766,8 @@
 .account-info-row {
     -fx-padding: 5px 10px;
     -fx-spacing: 5px;
+    -fx-min-height: 38px;
+    -fx-pref-height: 38px;
 }
 
 /* Account information text */
@@ -787,8 +789,8 @@
 
 /* Dependents and pets section */
 .profile-members-content {
-    -fx-padding: 8px;
-    -fx-spacing: 4px;
+    -fx-padding: 10px;
+    -fx-spacing: 8px;
 }
 
 /* Add Person and Add Pet buttons */
@@ -1327,3 +1329,4 @@
 .request-status-dropdown .arrow {
     -fx-background-color: #123F67;
 }
+

@@ -102,7 +102,7 @@
                             <children>
                                 <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true" styleClass="account-info-icon">
                                     <image>
-                                        <Image url="@../../images/login/profile.png" />
+                                        <Image url="@../../images/profile/Profile.png" />
                                     </image>
                                 </ImageView>
 
@@ -259,14 +259,14 @@
                             </children>
                         </VBox>
 
-                        <VBox spacing="4.0" styleClass="profile-members-content">
+                        <VBox styleClass="profile-members-content">
 
                             <!-- List of dependents -->
                             <ScrollPane fitToHeight="false"
                                         hbarPolicy="AS_NEEDED"
                                         vbarPolicy="NEVER"
-                                        minHeight="78.0"
-                                        prefHeight="78.0"
+                                        minHeight="64.0"
+                                        prefHeight="64.0"
                                         styleClass="shelter-scroll">
                                 <content>
                                     <HBox fx:id="dependentsBox" spacing="8.0" styleClass="dependents-list" >
@@ -298,8 +298,8 @@
                             <ScrollPane fitToHeight="false"
                                         hbarPolicy="AS_NEEDED"
                                         vbarPolicy="NEVER"
-                                        minHeight="78.0"
-                                        prefHeight="78.0"
+                                        minHeight="64.0"
+                                        prefHeight="64.0"
                                         styleClass="shelter-scroll">
                                 <content>
                                     <HBox fx:id="petsBox" spacing="8.0" styleClass="pets-list" >
