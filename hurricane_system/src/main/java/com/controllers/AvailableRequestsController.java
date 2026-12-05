@@ -69,6 +69,7 @@ public class AvailableRequestsController {
                 "En Route",
                 "In Progress",
                 "Awaiting Additional Assistance",
+                "Completed",
                 "Closed");
         statusFilter.setValue("Submitted");
 

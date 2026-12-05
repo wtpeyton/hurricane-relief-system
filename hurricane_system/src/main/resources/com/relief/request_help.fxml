@@ -9,6 +9,8 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 
 <VBox xmlns="http://javafx.com/javafx/13"
       xmlns:fx="http://javafx.com/fxml/1"
@@ -28,8 +30,15 @@
 
                     <!-- Request type -->
                     <VBox spacing="4.0">
-                        <Label text="Type"
-                               styleClass="form-label" />
+                        <Label text="Type" styleClass="form-label" graphicTextGap="6">
+                            <graphic>
+                                <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../images/profile/Profile.png" />
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                        </Label>
 
                         <ComboBox fx:id="typeDropdown"
                                   promptText="Select type"
@@ -39,8 +48,15 @@
 
                     <!-- Request location -->
                     <VBox spacing="4.0">
-                        <Label text="Location"
-                               styleClass="form-label" />
+                        <Label text="Location" styleClass="form-label" graphicTextGap="6">
+                            <graphic>
+                                <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../images/shelter/location.png" />
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                        </Label>
 
                         <TextField fx:id="addressField"
                                    promptText="Enter your address" />
@@ -48,8 +64,15 @@
 
                     <!-- Request category -->
                     <VBox spacing="4.0">
-                        <Label text="Category"
-                               styleClass="form-label" />
+                        <Label text="Category" styleClass="form-label" graphicTextGap="6">
+                            <graphic>
+                                <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../images/shelter/squares.png" />
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                        </Label>
 
                         <MenuButton fx:id="categoryMenu"
                                     text="Select categories"

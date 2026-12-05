@@ -258,7 +258,7 @@ public class HurricaneReliefSystem {
 
         return requestList.getRequests().stream()
                 .anyMatch(request ->
-                        request.getStatus() != RequestStatus.CLOSED
+                        request.getStatus() != RequestStatus.COMPLETED
                                 && request.getResponders().stream()
                                         .anyMatch(responder ->
                                                 responder.getUserId().equals(

@@ -121,7 +121,7 @@ public class Request {
         int index = responders.indexOf(responder);
         if (index != -1) {
             responders.remove(index);
-            if (responders.isEmpty() && status != RequestStatus.CLOSED) {
+            if (responders.isEmpty() && status != RequestStatus.COMPLETED) {
                 status = RequestStatus.SUBMITTED;
             }
             return true;
