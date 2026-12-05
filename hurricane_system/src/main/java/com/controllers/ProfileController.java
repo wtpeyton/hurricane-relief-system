@@ -68,7 +68,6 @@ public class ProfileController {
         lastNameLabel.setText(currentUser.getLastName());
         addressLabel.setText(currentUser.getLocation() != null ? currentUser.getLocation().toString() : "");
         phoneNumberLabel.setText(currentUser.getPhoneNumber());
-        passwordLabel.setText(convertPasswordString(currentUser.getPassword()));
         accountTypeLabel.setText(selectHighestPermission(currentUser.getPermissions()));
 
         boolean isVolunteer = currentUser.getPermissions().contains(Permission.VOLUNTEER)
@@ -77,19 +76,6 @@ public class ProfileController {
                         Permission.EMERGENCY_RESPONSE_PROFESSIONAL);
         volunteerProfileActions.setVisible(isVolunteer);
         volunteerProfileActions.setManaged(isVolunteer);
-    }
-    /**
-    * Masks a password with one bullet character per character in the password.
-    *
-    * @param password the password to mask
-    * @return the masked password
-    */
-    private String convertPasswordString(String password){
-        String bulletPassword = ""; 
-        for(int i = 0; i < password.length(); i++){
-            bulletPassword += "•";
-        }
-        return bulletPassword;
     }
     /**
      * Selects the highest permission level from the given set of permissions and returns a corresponding account type string.
@@ -231,7 +217,6 @@ public class ProfileController {
             User user = HurricaneReliefSystem.getInstance().getCurrentUser();
             UserList userList = HurricaneReliefSystem.getInstance().getUserList();
             if (userList.updatePassword(user, field.getText())) {
-                passwordLabel.setText(convertPasswordString(field.getText()));
                 App.closePopup();
             }
         });
