@@ -20,6 +20,8 @@ public class User {
     private EnumSet<Permission> permissions;
     private EnumSet<Credential> credentials;
     private ArrayList<ReliefResource> equipment;
+    private ArrayList<Person> dependents;
+    private ArrayList<Person> pets;
 
     /**
      * Creates a new guest user
@@ -34,6 +36,8 @@ public class User {
         this.permissions = EnumSet.noneOf(Permission.class);
         this.credentials = EnumSet.noneOf(Credential.class);
         this.equipment = new ArrayList<ReliefResource>();
+        this.dependents = new ArrayList<Person>();
+        this.pets = new ArrayList<Person>();
     }
 
     /**
@@ -55,6 +59,8 @@ public class User {
         this.permissions = EnumSet.of(Permission.REGISTERED_USER);
         this.credentials = EnumSet.noneOf(Credential.class);
         this.equipment = new ArrayList<ReliefResource>();
+        this.dependents = new ArrayList<Person>();
+        this.pets = new ArrayList<Person>();
     }
     
     /**
@@ -83,6 +89,8 @@ public class User {
         this.permissions = permissions;
         this.credentials = credentials;
         this.equipment = equipment;
+        this.dependents = new ArrayList<Person>();
+        this.pets = new ArrayList<Person>();
     }
 
     /**
@@ -254,5 +262,53 @@ public class User {
      */
     public void setPassword(String password){
         this.password = password;
+    }
+
+    /**
+     * Adds dependent to the users list
+     * @param dependent to be added
+     */
+    public void addDependent(Person dependent){
+        dependents.add(dependent);
+    }
+
+    /**
+     * Removes dependent to the users list
+     * @param dependent to be removed
+     */
+    public void removeDependent(Person dependent){
+        dependents.remove(dependent);
+    }
+
+    /**
+     * Returns the list of dependents
+     * @return ArrayList<Person> of dependents
+     */
+    public ArrayList<Person> getDependents(){
+        return this.dependents;
+    }
+
+    /**
+     * Adds pet to the list
+     * @param pet the person to be added
+     */
+    public void addPet(Person pet){
+        pets.add(pet);
+    }
+
+    /**
+     * Removes pet from the list 
+     * @param pet the person to be removed
+     */
+    public void removePet(Person pet){
+        pets.remove(pet);
+    }
+
+    /**
+     * Gets the pets of a user
+     * @return ArrayList<Person> of the users pet
+     */
+    public ArrayList<Person> getPets(){
+        return this.pets;
     }
 }

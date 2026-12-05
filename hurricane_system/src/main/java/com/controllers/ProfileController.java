@@ -6,6 +6,7 @@ import java.util.EnumSet;
 
 import com.model.HurricaneReliefSystem;
 import com.model.Permission;
+import com.model.Person;
 import com.model.User;
 import com.relief.App;
 
@@ -13,6 +14,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 public class ProfileController {
@@ -26,6 +28,17 @@ public class ProfileController {
     private Label accountTypeLabel;
     @FXML
     private Label passwordLabel;
+    @FXML 
+    private HBox dependentsBox;
+    @FXML 
+    private HBox petsBox;
+    @FXML 
+    private Button dependentsButton;
+    @FXML 
+    private Button addDependentButton;
+    @FXML 
+    private Button addPetButton;
+    
 
     @FXML 
     private void initialize(){
@@ -137,13 +150,54 @@ public class ProfileController {
     }
 
     @FXML
-    private void addDependent() {
+    private void addDependent() throws IOException {
         // Handle add dependent action
+        TextField nameField = new TextField();
+        TextField ageField = new TextField();
+
+        Button cancel = new Button("Cancel");
+        cancel.setOnAction(e -> App.closePopup());
+
+        Button save = new Button("Save");
+        save.setOnAction(e -> {
+            User user = HurricaneReliefSystem.getInstance().getCurrentUser();
+            Person dependent = new Person(nameField.getText(), Integer.parseInt(ageField.getText()));
+            user.addDependent(dependent);
+            addPersonCard(dependentsBox, addDependentButton, dependent);
+            App.closePopup();
+        });
+        App.showPopup("Add Dependents", new VBox(8, new Label("Name"), nameField, new Label("Age"), ageField), cancel, save);
     }
 
     @FXML
-    private void addPet() {
-        // Handle add pet action
+    private void addPet() throws IOException {
+        // Handle add dependent action
+        TextField nameField = new TextField();
+        TextField ageField = new TextField();
+
+        Button cancel = new Button("Cancel");
+        cancel.setOnAction(e -> App.closePopup());
+
+        Button save = new Button("Save");
+        save.setOnAction(e -> {
+            User user = HurricaneReliefSystem.getInstance().getCurrentUser();
+            Person dependent = new Person(nameField.getText(), Integer.parseInt(ageField.getText()));
+            user.addPet(dependent);
+            addPersonCard(petsBox, addPetButton, dependent);
+            App.closePopup();
+        });
+        App.showPopup("Add Pets", new VBox(8, new Label("Name"), nameField, new Label("Age"), ageField), cancel, save);
+    }
+
+        private void addPersonCard(HBox box, Button addButton, Person person) {
+        Label name = new Label(person.getName());
+        name.getStyleClass().add("profile-member-name");
+        Label age = new Label("Age " + person.getAge());
+        age.getStyleClass().add("profile-member-age");
+
+        VBox card = new VBox(2, name, age);
+        card.getStyleClass().add("profile-member");
+        box.getChildren().add(box.getChildren().indexOf(addButton), card);
     }
 
     @FXML

@@ -191,12 +191,13 @@
                                         prefHeight="65.0"
                                         styleClass="shelter-scroll">
                                 <content>
-                                    <HBox spacing="8.0" styleClass="dependents-list">
+                                    <HBox fx:id="dependentsBox" spacing="8.0" styleClass="dependents-list" >
 
                                         <!-- Individual dependent items go here -->
 
                                         <Button fx:id="addDependentButton"
                                                 text="Add Person"
+                                                onAction="#addDependent"
                                                 styleClass="profile-add-button">
                                             <graphic>
                                                 <ImageView fitHeight="20.0"
@@ -223,12 +224,14 @@
                                         prefHeight="65.0"
                                         styleClass="shelter-scroll">
                                 <content>
-                                    <HBox spacing="8.0" styleClass="pets-list">
+                                    <HBox fx:id="petsBox" spacing="8.0" styleClass="pets-list" >
 
                                         <!-- Individual pet items go here -->
 
+
                                         <Button fx:id="addPetButton"
                                                 text="Add Pet"
+                                                onAction="#addPet"
                                                 styleClass="profile-add-button">
                                             <graphic>
                                                 <ImageView fitHeight="20.0"
