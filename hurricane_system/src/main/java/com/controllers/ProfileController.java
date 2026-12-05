@@ -4,6 +4,7 @@ package com.controllers;
 import java.io.IOException;
 import java.util.EnumSet;
 
+import com.model.Credential;
 import com.model.HurricaneReliefSystem;
 import com.model.Permission;
 import com.model.Person;
@@ -209,13 +210,40 @@ public class ProfileController {
     }
 
     @FXML
-    private void viewCredentials() {
+    private void viewCredentials() throws IOException{
         // Placeholder for the volunteer credentials page.
+        User user = HurricaneReliefSystem.getInstance().getCurrentUser();
+        EnumSet<Credential> credentials = user.getCredentials();
+
+        VBox content = new VBox();
+        if(credentials.isEmpty()) {
+            content.getChildren().add(new Label("No credentials."));
+        } else {
+            for (Credential credential : credentials) {
+                content.getChildren().add(new Label(credential.name()));
+            }
+        }
+
+        Button accept = new Button("Return");
+        accept.setOnAction(e -> {
+            App.closePopup();
+        });
+        App.showPopup("My Credentials", content, accept);
     }
 
     @FXML
-    private void viewEquipment() {
+    private void viewEquipment() throws IOException {
         // Placeholder for the volunteer equipment page.
+        User user = HurricaneReliefSystem.getInstance().getCurrentUser();
+
+        VBox content = new VBox();
+        content.getChildren().add(new Label("Equipment goes here"));
+        
+        Button accept = new Button("Return");
+        accept.setOnAction(e -> {
+            App.closePopup();
+        });
+        App.showPopup("My Equipment", content, accept);
     }
 
     @FXML
