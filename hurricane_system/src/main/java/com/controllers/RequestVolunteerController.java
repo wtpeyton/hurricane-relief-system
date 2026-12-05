@@ -308,9 +308,10 @@ public class RequestVolunteerController {
 
     /**
      * Accepts or withdraws from the selected request and saves changes.
+     * @throws IOException if the withdrawal confirmation cannot be loaded
      */
     @FXML
-    private void toggleAssignment() {
+    private void toggleAssignment() throws IOException {
         if (currentRequest == null || system.getCurrentUser() == null) {
             return;
         }
@@ -329,14 +330,46 @@ public class RequestVolunteerController {
             return;
         }
 
-        boolean updated = assigned
+        if (assigned) {
+            Button cancel = new Button("Cancel");
+            cancel.getStyleClass().add("popup-cancel-button");
+            cancel.setOnAction(event -> App.closePopup());
+
+            Button confirm = new Button("Confirm");
+            confirm.setOnAction(event -> {
+                App.closePopup();
+                completeAssignmentChange(true);
+            });
+
+            Label confirmationMessage = new Label(
+                    "Are you sure you want to withdraw from this request?");
+            confirmationMessage.setWrapText(true);
+
+            App.showPopup(
+                    "Withdraw from Request",
+                    new VBox(8, confirmationMessage),
+                    cancel,
+                    confirm
+            );
+            return;
+        }
+
+        completeAssignmentChange(false);
+    }
+
+    /**
+     * Applies and saves an assignment change.
+     * @param withdrawing true when the volunteer is withdrawing
+     */
+    private void completeAssignmentChange(boolean withdrawing) {
+        boolean updated = withdrawing
                 ? system.withdrawFromRequest(currentRequest)
                 : system.respondToRequest(currentRequest);
 
         if (!updated) {
             refreshAssignmentState();
             new Alert(Alert.AlertType.ERROR,
-                    assigned
+                    withdrawing
                             ? "Could not unassign from this request."
                             : "Could not accept this request.").showAndWait();
             return;
