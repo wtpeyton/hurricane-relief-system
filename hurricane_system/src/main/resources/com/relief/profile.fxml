@@ -106,7 +106,7 @@
                                     </image>
                                 </ImageView>
 
-                                <Label text="Address:" styleClass="account-info-text" />
+                                <Label text="Address:" styleClass="account-info-text" minWidth="-Infinity" />
                                 <Label fx:id="addressLabel" styleClass="account-info-text" />
 
                                 <Region HBox.hgrow="ALWAYS" />
