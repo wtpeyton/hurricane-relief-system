@@ -16,6 +16,7 @@ import com.model.User;
 import com.location.Address;
 import com.location.MapTools;
 
+import javafx.geometry.Pos;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -26,7 +27,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import java.io.IOException;
 import com.relief.App;
 import javafx.scene.control.ComboBox;
 /**
@@ -58,6 +58,10 @@ public class RequestVolunteerController {
     private Label descriptionLabel;
     @FXML
     private Label statusLabel;
+    @FXML
+    private VBox directionsSection;
+    @FXML
+    private VBox directionsContainer;
     @FXML
     private Button secondaryButton;
     @FXML
@@ -199,6 +203,107 @@ public class RequestVolunteerController {
         } else if (hasAnotherActiveAssignment) {
             secondaryButton.setText("Active Assignment");
         }
+
+        updateDirectionsVisibility();
+    }
+
+    /**
+     * Shows and loads directions when a request requires travel.
+     */
+    private void updateDirectionsVisibility() {
+        RequestStatus status = currentRequest.getStatus();
+        boolean showDirections = status == RequestStatus.EN_ROUTE
+                || status == RequestStatus.AWAITING_ADDITIONAL_ASSISTANCE;
+
+        directionsSection.setVisible(showDirections);
+        directionsSection.setManaged(showDirections);
+
+        if (showDirections) {
+            loadDirections();
+        } else {
+            directionsContainer.getChildren().clear();
+        }
+    }
+
+    /**
+     * Loads driving directions from the current user to the request.
+     */
+    private void loadDirections() {
+        User user = system.getCurrentUser();
+
+        if (user == null || user.getLocation() == null
+                || currentRequest.getLocation() == null) {
+            showDirectionsMessage("Location unavailable.");
+            return;
+        }
+
+        Request request = currentRequest;
+        showDirectionsMessage("Loading directions...");
+
+        Task<String[]> task = new Task<>() {
+            @Override
+            protected String[] call() throws IOException, InterruptedException {
+                return MapTools.getInstance().getDrivingDirections(
+                        user.getLocation(), request.getLocation());
+            }
+        };
+
+        task.setOnSucceeded(event -> {
+            if (currentRequest == request) {
+                displayDirections(task.getValue());
+            }
+        });
+        task.setOnFailed(event -> {
+            if (currentRequest == request) {
+                showDirectionsMessage("Unable to load directions.");
+            }
+        });
+
+        Thread thread = new Thread(task, "request-directions");
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    /**
+     * Displays each driving instruction in order.
+     * @param directions the driving instructions
+     */
+    private void displayDirections(String[] directions) {
+        directionsContainer.getChildren().clear();
+
+        if (directions == null || directions.length == 0) {
+            showDirectionsMessage("No directions available.");
+            return;
+        }
+
+        for (int i = 0; i < directions.length; i++) {
+            Label number = new Label((i + 1) + ".");
+            number.getStyleClass().add("direction-number");
+
+            Label instruction = new Label(directions[i]);
+            instruction.getStyleClass().add("direction-text");
+            instruction.setWrapText(true);
+            instruction.setMaxWidth(Double.MAX_VALUE);
+            HBox.setHgrow(instruction, Priority.ALWAYS);
+
+            HBox step = new HBox(8);
+            step.setAlignment(Pos.TOP_LEFT);
+            step.getChildren().addAll(number, instruction);
+            directionsContainer.getChildren().add(step);
+        }
+    }
+
+    /**
+     * Displays a message when directions are loading or unavailable.
+     * @param message the message to display
+     */
+    private void showDirectionsMessage(String message) {
+        directionsContainer.getChildren().clear();
+
+        Label label = new Label(message);
+        label.getStyleClass().add("direction-text");
+        label.setWrapText(true);
+        directionsContainer.getChildren().add(label);
     }
 
     /**

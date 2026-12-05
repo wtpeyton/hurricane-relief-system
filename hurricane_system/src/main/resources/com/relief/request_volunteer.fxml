@@ -160,6 +160,21 @@
                         </children>
                     </VBox>
 
+                    <!-- Written directions -->
+                    <VBox fx:id="directionsSection"
+                          spacing="8.0"
+                          visible="false"
+                          managed="false">
+                        <children>
+                            <Label text="Directions"
+                                   styleClass="section-title" />
+
+                            <VBox fx:id="directionsContainer"
+                                  styleClass="directions-card"
+                                  spacing="10.0" />
+                        </children>
+                    </VBox>
+
                     <!-- Request actions -->
                     <HBox spacing="8.0">
                         <children>
