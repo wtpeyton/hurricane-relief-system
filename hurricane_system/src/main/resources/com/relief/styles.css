@@ -396,29 +396,59 @@
     -fx-text-fill: #123F67;
 }
 
-/* Available requests */
+/* Available requests screen */
+.available-requests-content {
+    -fx-padding: 12px;
+    -fx-spacing: 10px;
+}
+
+/* Request filter labels */
 .available-request-filter-label {
     -fx-font-family: "Instrument Sans Medium";
     -fx-font-size: 11px;
     -fx-text-fill: #123F67;
 }
 
+/* Request filter dropdowns */
 .available-request-filter {
     -fx-background-color: white;
     -fx-background-radius: 5px;
     -fx-border-color: #D6DEE6;
     -fx-border-radius: 5px;
-    -fx-min-height: 32px;
+    -fx-min-height: 28px;
     -fx-font-size: 11px;
 }
 
+.available-request-filter > .list-cell {
+    -fx-text-fill: #243746;
+    -fx-font-size: 11px;
+}
+
+.available-request-filter:focused {
+    -fx-border-color: #008C95;
+}
+
+/* Request sorting label */
+.available-request-sort {
+    -fx-font-size: 10px;
+    -fx-text-fill: #123F67;
+}
+
+/* Request list spacing */
+.available-requests-list {
+    -fx-padding: 2px 3px 5px 2px;
+}
+
+/* Available request cards */
 .available-request-card {
     -fx-background-color: white;
     -fx-background-radius: 9px;
     -fx-border-color: #D6DEE6;
     -fx-border-radius: 9px;
     -fx-border-width: 1px;
-    -fx-padding: 12px;
+    -fx-padding: 10px;
+    -fx-spacing: 6px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.18), 4, 0, 0, 2);
     -fx-cursor: hand;
 }
 
@@ -426,13 +456,22 @@
     -fx-background-color: #E8EDF2;
 }
 
-.available-request-distance {
-    -fx-font-size: 11px;
-    -fx-text-fill: #243746;
+/* Available request title */
+.available-request-card .request-card-title {
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-size: 13px;
+    -fx-text-fill: #123F67;
 }
 
+/* Request distance */
+.available-request-distance {
+    -fx-font-size: 9px;
+    -fx-text-fill: #008C95;
+}
+
+/* Request location and priority */
 .available-request-text {
-    -fx-font-size: 11px;
+    -fx-font-size: 10px;
     -fx-text-fill: #243746;
 }
 

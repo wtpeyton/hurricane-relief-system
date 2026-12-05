@@ -89,36 +89,12 @@ public class VolunteerController {
     }
 
     /**
-     * Shows requests available for the volunteer to accept.
+     * Opens the available requests screen.
+     * @throws IOException if the screen cannot be loaded
      */
     @FXML
     public void showAvailableRequests() throws IOException {
-        VBox requests = new VBox(10);
-
-        for (Request request : system.findVolunteerOpportunities()) {
-            VBox card = createRequestCard(request);
-
-            Button accept = new Button("Accept Request");
-            accept.setOnAction(event -> {
-                if (system.respondToRequest(request)) {
-                    saveRequests();
-                    App.closePopup();
-                    loadAssignments();
-                } else {
-                    showError("Could not accept this request.");
-                }
-            });
-
-            card.getChildren().add(accept);
-            requests.getChildren().add(card);
-        }
-
-        if (requests.getChildren().isEmpty()) {
-            requests.getChildren().add(
-                    new Label("No available requests."));
-        }
-
-        showRequestPopup("Available Requests", requests);
+        App.navigateTo("available_requests");
     }
 
     /**

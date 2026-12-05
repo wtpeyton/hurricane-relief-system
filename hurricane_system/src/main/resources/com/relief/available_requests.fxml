@@ -9,6 +9,7 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
@@ -20,13 +21,16 @@
         <fx:include fx:id="subpageHeader"
                     source="subpage_header.fxml" />
 
-        <VBox styleClass="shelter-content"
+        <VBox styleClass="available-requests-content"
               VBox.vgrow="ALWAYS">
+
             <children>
+
+                <!-- Search field -->
                 <StackPane>
                     <children>
                         <TextField fx:id="searchField"
-                                   promptText="Search by address or ZIP"
+                                   promptText="Search near my address"
                                    styleClass="shelter-search" />
 
                         <ImageView fitHeight="16.0"
@@ -44,46 +48,71 @@
                     </children>
                 </StackPane>
 
-                <HBox spacing="10.0">
+                <!-- Request filters -->
+                <HBox spacing="8.0">
                     <children>
                         <VBox spacing="4.0"
+                              prefWidth="130.0"
+                              minWidth="0.0"
                               HBox.hgrow="ALWAYS">
                             <children>
                                 <Label text="Request Type"
                                        styleClass="available-request-filter-label" />
+
                                 <ComboBox fx:id="requestTypeFilter"
                                           maxWidth="Infinity"
+                                          minWidth="0.0"
                                           styleClass="available-request-filter" />
                             </children>
                         </VBox>
 
                         <VBox spacing="4.0"
+                              prefWidth="130.0"
+                              minWidth="0.0"
                               HBox.hgrow="ALWAYS">
                             <children>
                                 <Label text="Status"
                                        styleClass="available-request-filter-label" />
+
                                 <ComboBox fx:id="statusFilter"
                                           maxWidth="Infinity"
+                                          minWidth="0.0"
                                           styleClass="available-request-filter" />
                             </children>
                         </VBox>
                     </children>
                 </HBox>
 
-                <Label text="Available Requests"
-                       styleClass="shelter-list-title" />
+                <!-- Requests heading and sorting -->
+                <HBox alignment="CENTER_LEFT">
+                    <children>
+                        <Label text="Requests"
+                               styleClass="shelter-list-title" />
 
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <Label text="↕ Distance"
+                               styleClass="available-request-sort" />
+                    </children>
+                </HBox>
+
+                <!-- Scrollable request list -->
                 <ScrollPane fitToWidth="true"
                             hbarPolicy="NEVER"
+                            minHeight="0.0"
                             styleClass="shelter-scroll"
                             VBox.vgrow="ALWAYS">
                     <content>
                         <VBox fx:id="requestsContainer"
-                              spacing="10.0">
+                              spacing="10.0"
+                              styleClass="available-requests-list">
+
                             <!-- Requests will be dynamically added here -->
+
                         </VBox>
                     </content>
                 </ScrollPane>
+
             </children>
         </VBox>
     </children>
