@@ -160,7 +160,7 @@ public class AvailableRequestsController {
 
         Label priorityLabel = createIconLabel(
                 "Priority score: " + priorityScore,
-                "/images/volunteer/request.png");
+                "/images/shelter/danger.png");
 
         VBox requestInformation = new VBox(4,
                 titleRow, addressLabel, priorityLabel);

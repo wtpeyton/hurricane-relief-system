@@ -14,6 +14,11 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 
 public class RequestVolunteerController {
     private static final String WHITE_BUTTON_STYLE = "outline-button";
@@ -66,17 +71,67 @@ public class RequestVolunteerController {
         descriptionLabel.setText(request.getDescription());
 
         peopleContainer.getChildren().clear();
+
         for (Person person : request.getPeople()) {
-            peopleContainer.getChildren().add(new Label(
-                    person.getName() + " (" + person.getAge() + ")"));
+            peopleContainer.getChildren().add(createDetailsRow(
+                    person.getName(),
+                    "Age " + person.getAge(),
+                    "/images/shelter/users.png"));
+        }
+
+        if (peopleContainer.getChildren().isEmpty()) {
+            peopleContainer.getChildren().add(createDetailsRow(
+                    "None", "", "/images/shelter/users.png"));
         }
 
         petsContainer.getChildren().clear();
+
         for (String pet : request.getPets()) {
-            petsContainer.getChildren().add(new Label(pet));
+            petsContainer.getChildren().add(createDetailsRow(
+                    pet,
+                    "",
+                    "/images/shelter/paw.png"));
+        }
+
+        if (petsContainer.getChildren().isEmpty()) {
+            petsContainer.getChildren().add(createDetailsRow(
+                    "None", "", "/images/shelter/paw.png"));
         }
 
         refreshAssignmentState();
+    }
+
+    /**
+     * Creates a row displaying a person or pet with an icon.
+     * @param name the name displayed in the row
+     * @param details additional information displayed on the right
+     * @param imagePath the resource path of the icon
+     * @return the formatted information row
+     */
+    private HBox createDetailsRow(String name, String details,
+            String imagePath) {
+
+        Image image = new Image(getClass().getResourceAsStream(imagePath));
+        ImageView icon = new ImageView(image);
+        icon.setFitWidth(14);
+        icon.setFitHeight(14);
+        icon.setPreserveRatio(true);
+
+        Label nameLabel = new Label(name);
+        nameLabel.getStyleClass().add("request-details-name");
+        nameLabel.setWrapText(true);
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        Label detailsLabel = new Label(details);
+        detailsLabel.getStyleClass().add("request-details-secondary-text");
+        detailsLabel.setMinWidth(Region.USE_PREF_SIZE);
+
+        HBox row = new HBox(5, icon, nameLabel, spacer, detailsLabel);
+        row.getStyleClass().add("request-details-row");
+
+        return row;
     }
 
     public void setVolunteerAssigned(boolean assigned) {
