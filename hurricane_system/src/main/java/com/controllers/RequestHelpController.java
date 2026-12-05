@@ -81,7 +81,7 @@ public class RequestHelpController {
         boolean forSomeoneElse = "For Someone Else".equals(typeDropdown.getValue());
         Request request = HurricaneReliefSystem.getInstance()
         .submitReliefRequest(selectedTypes, forSomeoneElse, address, descriptionField.getText());
-        
+
         if (request == null) {
             new Alert(Alert.AlertType.ERROR, "Failed to submit request. Please try again.").showAndWait();
             return;

@@ -2,27 +2,29 @@ package com.controllers;
 
 
 import java.io.IOException;
-import com.relief.App;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.stream.Collectors;
+
 import com.model.HurricaneReliefSystem;
 import com.model.Permission;
 import com.model.Request;
-import com.model.User;
-import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
-import javafx.scene.control.Button;
-import javafx.scene.control.Alert;
-import java.util.stream.Collectors;
 import com.model.RequestType;
+import com.model.User;
+import com.relief.App;
+
+import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
-import java.time.Instant;
+import javafx.scene.layout.VBox;
 
 
 public class HomeController {
@@ -52,7 +54,6 @@ public class HomeController {
 
         if (currentUser == null || !currentUser.hasPermission(Permission.REGISTERED_USER)) {
             greetingLabel.setText("Hello, Guest");
-            return;
         }
 
         String firstName = currentUser.getFirstName();
