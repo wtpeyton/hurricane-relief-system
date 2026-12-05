@@ -160,7 +160,7 @@
                             <children>
                                 <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true" styleClass="account-info-icon">
                                     <image>
-                                        <Image url="@../../images/navigation/user.png" />
+                                        <Image url="@../../images/shelter/squares.png" />
                                     </image>
                                 </ImageView>
 
@@ -236,8 +236,8 @@
                             <ScrollPane fitToHeight="false"
                                         hbarPolicy="AS_NEEDED"
                                         vbarPolicy="NEVER"
-                                        minHeight="65.0"
-                                        prefHeight="65.0"
+                                        minHeight="78.0"
+                                        prefHeight="78.0"
                                         styleClass="shelter-scroll">
                                 <content>
                                     <HBox fx:id="dependentsBox" spacing="8.0" styleClass="dependents-list" >
@@ -269,8 +269,8 @@
                             <ScrollPane fitToHeight="false"
                                         hbarPolicy="AS_NEEDED"
                                         vbarPolicy="NEVER"
-                                        minHeight="65.0"
-                                        prefHeight="65.0"
+                                        minHeight="78.0"
+                                        prefHeight="78.0"
                                         styleClass="shelter-scroll">
                                 <content>
                                     <HBox fx:id="petsBox" spacing="8.0" styleClass="pets-list" >
