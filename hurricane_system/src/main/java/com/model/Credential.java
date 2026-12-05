@@ -22,6 +22,10 @@ public enum Credential {
 
     public final String name;
 
+    /**
+     * The label for the credential name
+     * @param name the name of the credential
+     */
     Credential(String name) {
         this.name = name;
     }

@@ -8,11 +8,14 @@ import com.model.Credential;
 import com.model.HurricaneReliefSystem;
 import com.model.Permission;
 import com.model.Person;
+import com.model.Pet;
+import com.model.PetType;
 import com.model.User;
 import com.relief.App;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
@@ -182,7 +185,9 @@ public class ProfileController {
     private void addPet() throws IOException {
         // Handle add dependent action
         TextField nameField = new TextField();
-        TextField ageField = new TextField();
+        ComboBox<PetType> typeList = new ComboBox<>();
+        typeList.getItems().addAll(PetType.values());
+        typeList.setPromptText("Select Pet Type");
 
         Button cancel = new Button("Cancel");
         cancel.setOnAction(e -> App.closePopup());
@@ -190,18 +195,29 @@ public class ProfileController {
         Button save = new Button("Save");
         save.setOnAction(e -> {
             User user = HurricaneReliefSystem.getInstance().getCurrentUser();
-            Person dependent = new Person(nameField.getText(), Integer.parseInt(ageField.getText()));
+            Pet dependent = new Pet(nameField.getText(), typeList.getValue());
             user.addPet(dependent);
             addPersonCard(petsBox, addPetButton, dependent);
             App.closePopup();
         });
-        App.showPopup("Add Pets", new VBox(8, new Label("Name"), nameField, new Label("Age"), ageField), cancel, save);
+        App.showPopup("Add Pets", new VBox(8, new Label("Name"), nameField, new Label("Age"), typeList), cancel, save);
     }
 
         private void addPersonCard(HBox box, Button addButton, Person person) {
         Label name = new Label(person.getName());
         name.getStyleClass().add("profile-member-name");
         Label age = new Label("Age " + person.getAge());
+        age.getStyleClass().add("profile-member-age");
+
+        VBox card = new VBox(2, name, age);
+        card.getStyleClass().add("profile-member");
+        box.getChildren().add(box.getChildren().indexOf(addButton), card);
+    }
+
+    private void addPersonCard(HBox box, Button addButton, Pet pet) {
+        Label name = new Label(pet.getName());
+        name.getStyleClass().add("profile-member-name");
+        Label age = new Label("Age " + pet.getPetType());
         age.getStyleClass().add("profile-member-age");
 
         VBox card = new VBox(2, name, age);
@@ -234,7 +250,6 @@ public class ProfileController {
     @FXML
     private void viewEquipment() throws IOException {
         // Placeholder for the volunteer equipment page.
-        User user = HurricaneReliefSystem.getInstance().getCurrentUser();
 
         VBox content = new VBox();
         content.getChildren().add(new Label("Equipment goes here"));

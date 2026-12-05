@@ -21,7 +21,7 @@ public class User {
     private EnumSet<Credential> credentials;
     private ArrayList<ReliefResource> equipment;
     private ArrayList<Person> dependents;
-    private ArrayList<Person> pets;
+    private ArrayList<Pet> pets;
 
     /**
      * Creates a new guest user
@@ -37,7 +37,7 @@ public class User {
         this.credentials = EnumSet.noneOf(Credential.class);
         this.equipment = new ArrayList<ReliefResource>();
         this.dependents = new ArrayList<Person>();
-        this.pets = new ArrayList<Person>();
+        this.pets = new ArrayList<Pet>();
     }
 
     /**
@@ -60,7 +60,7 @@ public class User {
         this.credentials = EnumSet.noneOf(Credential.class);
         this.equipment = new ArrayList<ReliefResource>();
         this.dependents = new ArrayList<Person>();
-        this.pets = new ArrayList<Person>();
+        this.pets = new ArrayList<Pet>();
     }
     
     /**
@@ -90,7 +90,7 @@ public class User {
         this.credentials = credentials;
         this.equipment = equipment;
         this.dependents = new ArrayList<Person>();
-        this.pets = new ArrayList<Person>();
+        this.pets = new ArrayList<Pet>();
     }
 
     /**
@@ -292,7 +292,7 @@ public class User {
      * Adds pet to the list
      * @param pet the person to be added
      */
-    public void addPet(Person pet){
+    public void addPet(Pet pet){
         pets.add(pet);
     }
 
@@ -300,7 +300,7 @@ public class User {
      * Removes pet from the list 
      * @param pet the person to be removed
      */
-    public void removePet(Person pet){
+    public void removePet(Pet pet){
         pets.remove(pet);
     }
 
@@ -308,7 +308,7 @@ public class User {
      * Gets the pets of a user
      * @return ArrayList<Person> of the users pet
      */
-    public ArrayList<Person> getPets(){
+    public ArrayList<Pet> getPets(){
         return this.pets;
     }
 }

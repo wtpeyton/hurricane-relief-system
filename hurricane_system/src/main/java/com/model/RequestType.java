@@ -26,7 +26,10 @@ public enum RequestType {
         this.priority = priority;
         this.name = name;
     }
-
+    
+    /**    
+     * returns a string of the RequestTypes name
+     */
     @Override
     public String toString() {
         return name;

@@ -1,6 +1,6 @@
 package com.model;
 /**
- * @Author Ryan Kouchoukos
+ * @author Ryan Kouchoukos
  * Enum representing different levels of medical service.
  */
 public enum MedicalService {

@@ -559,6 +559,11 @@ public class HurricaneReliefSystem {
         return false;
     }
 
+    /**
+     * Checks if the currentUser has specific permissions
+     * @param permission the permission that is checked
+     * @return true if the currentUser has the specified permissions
+     */
     private boolean hasAnyPermission(Permission... permission) {
         if (currentUser == null) return false;
         for (Permission p : permission) {

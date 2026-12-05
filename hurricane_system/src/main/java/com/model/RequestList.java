@@ -33,6 +33,10 @@ public class RequestList implements Iterable<Request> {
         }
         return instance;
     }
+    /**
+     * Returns an Arraylist of requests
+     * @return the ArrayList<Request> of requests
+     */
     public ArrayList<Request> getRequests(){
         return requests;
     }

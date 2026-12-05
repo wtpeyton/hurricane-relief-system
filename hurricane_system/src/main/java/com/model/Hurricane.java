@@ -6,7 +6,6 @@ import java.util.UUID;
 /**
  * Represents a hurricane with its details and status.
  * Provides methods to check if the hurricane is active and which areas are affected.
- *
  * @author Jack Andrin
  */
 public class Hurricane {
@@ -18,7 +17,6 @@ public class Hurricane {
 
     /**
      * Constructs a new Hurricane with the specified details.
-     *
      * @param name the name of the hurricane
      * @param affectedZipCodes the list of affected zip codes
      * @param status the current status of the hurricane
@@ -30,7 +28,6 @@ public class Hurricane {
 
     /**
      * Constructs a new Hurricane with the specified details, including a unique hurricane ID.
-     *
      * @param hurricaneId the unique ID of the hurricane
      * @param name the name of the hurricane
      * @param affectedZipCodes the list of affected zip codes
@@ -47,7 +44,6 @@ public class Hurricane {
 
     /**
      * Returns the unique ID of the hurricane.
-     *
      * @return the hurricane's UUID
      */
     public UUID getHurricaneId() {
@@ -56,7 +52,6 @@ public class Hurricane {
 
     /**
      * Returns the name of the hurricane.
-     *
      * @return the hurricane's name
      */
     public String getName() {
@@ -65,7 +60,6 @@ public class Hurricane {
 
     /**
      * Returns the list of zip codes affected by the hurricane.
-     *
      * @return the list of affected zip codes
      */
     public ArrayList<String> getAffectedZipCodes() {
@@ -74,7 +68,6 @@ public class Hurricane {
 
     /**
      * Returns the current status of the hurricane.
-     *
      * @return the hurricane's status
      */
     public HurricaneStatus getStatus() {
@@ -83,7 +76,6 @@ public class Hurricane {
 
     /**
      * Sets the current status of the hurricane.
-     *
      * @param status the new status of the hurricane
      */
     public void setStatus(HurricaneStatus status) {
@@ -92,7 +84,6 @@ public class Hurricane {
 
     /**
      * Sets whether the hurricane is currently active.
-     *
      * @param active true if the hurricane is active, false otherwise
      */
     public void setActive(boolean active) {
@@ -101,7 +92,6 @@ public class Hurricane {
 
     /**
      * Sets the name of the hurricane.
-     *
      * @param name the new name of the hurricane
      */
     public void setName(String name) {
@@ -110,7 +100,6 @@ public class Hurricane {
 
     /**
      * Sets the list of zip codes affected by the hurricane.
-     *
      * @param affectedZipCodes the new list of affected zip codes
      */
     public void setAffectedZipCodes(ArrayList<String> affectedZipCodes) {
@@ -119,7 +108,6 @@ public class Hurricane {
 
     /**
      * Returns whether the hurricane is currently active.
-     *
      * @return true if the hurricane is active, false otherwise
      */
     public boolean isActive() {
@@ -128,7 +116,6 @@ public class Hurricane {
 
     /**
      * Saves the current state of the hurricane to persistent storage.
-     *
      * @return true if the save operation is successful, false otherwise
      */
     public boolean saveHurricane() {

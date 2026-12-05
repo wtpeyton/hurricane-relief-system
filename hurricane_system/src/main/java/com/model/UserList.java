@@ -1,10 +1,10 @@
 package com.model;
 
-import com.location.Address;
-
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.UUID;
+
+import com.location.Address;
 
 /**
  * Represents a list of users in the hurricane relief system.
@@ -189,102 +189,10 @@ public class UserList implements Iterable<User> {
 
     /**
      * Returns an iterator over the users in the system.
-     *
      * @return an Iterator of User objects
      */
     @Override
     public Iterator<User> iterator() {
         return users.iterator();
-    }
-
-    /**
-     * Main method for testing the UserList class.
-     * @param args command line arguements
-     */
-    public static void main(String[] args) {
-        UserList userList = UserList.getInstance();
-
-        // Create a user for testing
-        User testUser = new User(
-            "Amy",
-            "Smith",
-            "password123",
-            "8035551234",
-            new Address("701 Sumter Street", "Columbia", "SC", "29201")
-        );
-
-        userList.addUser(testUser);
-
-        // Test correct login
-        System.out.println("Correct login:");
-        System.out.println(userList.getUser("8035551234", "password123"));
-
-        // Test incorrect password
-        System.out.println("Incorrect password:");
-        System.out.println(userList.getUser("8035551234", "wrongpassword"));
-
-        // Test unknown phone number
-        System.out.println("Unknown user:");
-        System.out.println(userList.getUser("9999999999", "password123"));
-
-        // Test the other overloaded getUser method
-        System.out.println("Find by ID:");
-        System.out.println(userList.getUser(testUser.getUserId()));
-
-        // Test adding a new user
-        System.out.println("Add new user:");
-        User newUser = userList.addUser(
-            "John",
-            "Doe",
-            "password456",
-            "8035555678",
-            new Address("701 Sumter Street", "Columbia", "SC", "29205")
-        );
-        System.out.println(newUser);
-
-        // Test adding a user with a duplicate phone number
-        System.out.println("Add duplicate phone number:");
-        User duplicateUser = userList.addUser(
-            "Jane",
-            "Doe",
-            "password789",
-            "8035555678",
-            new Address("701 Sumter Street", "Columbia", "SC", "29208")
-        );
-        System.out.println(duplicateUser);
-
-        // Test adding a user with an empty first name
-        System.out.println("Add user with empty first name:");
-        User emptyName = userList.addUser(
-                "",
-                "Jones",
-                "password123",
-                "8035559999",
-                new Address("701 Sumter Street", "Columbia", "SC", "29201")
-        );
-        System.out.println(emptyName);
-
-        // Test adding a user with an invalid phone number
-        System.out.println("Add user with invalid phone number:");
-        User invalidPhone = userList.addUser(
-            "Sam",
-            "Jones",
-            "password123",
-            "803555",
-            new Address("701 Sumter Street", "Columbia", "SC", "29201")
-        );
-        System.out.println(invalidPhone);
-
-        System.out.println("Add user with letters in phone number:");
-        System.out.println(userList.addUser("Jane", "Doe", "password123",
-                "803ABC5678", new Address("701 Sumter Street", "Columbia", "SC", "29205")));
-
-        System.out.println("Add user with letters in ZIP code:");
-        System.out.println(userList.addUser("Jane", "Doe", "password123",
-                "8035559999", new Address("701 Sumter Street", "Columbia", "SC", "29ABC")));
-
-        System.out.println("Add user with invalid ZIP code length:");
-        System.out.println(userList.addUser("Jane", "Doe", "password123",
-                "8035559999", new Address("701 Sumter Street", "Columbia", "SC", "292")));
     }
 }

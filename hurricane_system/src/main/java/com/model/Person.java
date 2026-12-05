@@ -18,10 +18,18 @@ public class Person {
         this.age = age;
     }
     
+    /**
+     * Returns a string of the person name
+     * @return Returns a string of the persons name 
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Returns a int of the persons age
+     * @return returns a int of the persons age 
+     */
     public int getAge() {
         return age;
     }

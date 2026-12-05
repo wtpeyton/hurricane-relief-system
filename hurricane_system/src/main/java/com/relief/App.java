@@ -1,28 +1,27 @@
 package com.relief;
 
-import com.controllers.ShelterDetailsController;
-import com.controllers.MapController;
-import com.controllers.RequestController;
-import com.controllers.RequestVolunteerController;
-import com.controllers.PopupController;
-
-import com.model.Shelter;
-import com.model.Request;
-import com.model.HurricaneReliefSystem;
-import com.location.Address;
-
-import javafx.scene.control.Button;
-import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.layout.StackPane;
-import javafx.stage.Stage;
-
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.function.Consumer;
+
+import com.controllers.MapController;
+import com.controllers.PopupController;
+import com.controllers.RequestController;
+import com.controllers.RequestVolunteerController;
+import com.controllers.ShelterDetailsController;
+import com.location.Address;
+import com.model.HurricaneReliefSystem;
+import com.model.Request;
+import com.model.Shelter;
+
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 
 /**
  * JavaFX App
