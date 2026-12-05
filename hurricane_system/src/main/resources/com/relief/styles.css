@@ -1303,3 +1303,27 @@
     -fx-background-color: #E8EDF2;
     -fx-background-radius: 5px;
 }
+
+/* Request status edit popup */
+
+.request-status-dropdown {
+    -fx-background-color: #E8EDF2;
+    -fx-background-radius: 5px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-radius: 5px;
+    -fx-font-size: 12px;
+    -fx-pref-height: 34px;
+    -fx-cursor: hand;
+}
+
+.request-status-dropdown > .list-cell {
+    -fx-text-fill: #243746;
+}
+
+.request-status-dropdown:focused {
+    -fx-border-color: #008C95;
+}
+
+.request-status-dropdown .arrow {
+    -fx-background-color: #123F67;
+}

@@ -20,6 +20,9 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import java.io.IOException;
+import com.relief.App;
+import javafx.scene.control.ComboBox;
 /**
  * 
  * RequestVolunteerController manages the display and interaction with a specific volunteer request's details, including type, address, priority, description, and assignment status.
@@ -51,6 +54,8 @@ public class RequestVolunteerController {
     private Label statusLabel;
     @FXML
     private Button secondaryButton;
+    @FXML
+    private Button editStatusButton;
     /**
      * Initializes the controller, setting up the subpage header and configuring the initial state of the distance label and secondary button.
      */
@@ -172,6 +177,8 @@ public class RequestVolunteerController {
         setVolunteerAssigned(isAssignedToCurrentUser());
 
         boolean closed = currentRequest.getStatus() == RequestStatus.CLOSED;
+        editStatusButton.setVisible(isAssignedToCurrentUser() && !closed);
+        editStatusButton.setManaged(isAssignedToCurrentUser() && !closed);
         secondaryButton.setDisable(
                 closed || system.getCurrentUser() == null);
 
@@ -215,6 +222,73 @@ public class RequestVolunteerController {
                     "The assignment changed for this session, "
                     + "but could not be saved.").showAndWait();
         }
+    }
+
+    /**
+     * Opens a popup allowing the assigned volunteer to update
+     * the request status.
+     * @throws IOException if the popup cannot be loaded
+     */
+    @FXML
+    private void editStatus() throws IOException {
+        if (!isAssignedToCurrentUser()
+                || currentRequest.getStatus() == RequestStatus.CLOSED) {
+            return;
+        }
+
+        ComboBox<String> statusDropdown = new ComboBox<>();
+
+        statusDropdown.getItems().addAll(
+                "En Route",
+                "In Progress",
+                "Awaiting Additional Assistance");
+
+        statusDropdown.setValue(
+                formatStatus(currentRequest.getStatus().name()));
+
+        statusDropdown.setMaxWidth(Double.MAX_VALUE);
+        statusDropdown.getStyleClass().addAll(
+                "request-dropdown", "request-status-dropdown");
+
+        Button cancel = new Button("Cancel");
+        cancel.getStyleClass().add("popup-cancel-button");
+        cancel.setOnAction(event -> App.closePopup());
+
+        Button save = new Button("Save");
+        save.setOnAction(event -> {
+            String selectedStatus = statusDropdown.getValue();
+
+            if (selectedStatus == null
+                    || !statusDropdown.getItems().contains(selectedStatus)) {
+                return;
+            }
+
+            RequestStatus newStatus = RequestStatus.valueOf(
+                    selectedStatus.toUpperCase().replace(" ", "_"));
+
+            if (system.updateRequestStatus(currentRequest, newStatus)) {
+                refreshAssignmentState();
+
+                if (!system.getRequestList().saveRequests()) {
+                    new Alert(Alert.AlertType.WARNING,
+                            "The status changed but could not be saved.")
+                            .showAndWait();
+                }
+
+                App.closePopup();
+            } else {
+                new Alert(Alert.AlertType.ERROR,
+                        "Could not update request status.")
+                        .showAndWait();
+            }
+        });
+
+        App.showPopup(
+                "Edit Request Status",
+                new VBox(8, new Label("Request Status"), statusDropdown),
+                cancel,
+                save
+        );
     }
     /**
      * Formats the request status string by replacing underscores with spaces and capitalizing the first letter of each word.

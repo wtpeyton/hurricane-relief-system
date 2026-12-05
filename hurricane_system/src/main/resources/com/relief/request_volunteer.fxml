@@ -10,6 +10,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
+
 <VBox xmlns="http://javafx.com/javafx/13"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.controllers.RequestVolunteerController">
@@ -139,13 +140,20 @@
 
                                                     <Region HBox.hgrow="ALWAYS" />
 
-                                                    <ImageView fitHeight="14.0"
-                                                            fitWidth="14.0"
-                                                            preserveRatio="true">
-                                                        <image>
-                                                            <Image url="@../../images/request/edit.png" />
-                                                        </image>
-                                                    </ImageView>
+                                                    <Button fx:id="editStatusButton"
+                                                            onAction="#editStatus"
+                                                            styleClass="profile-edit-button"
+                                                            accessibleText="Edit Request Status">
+                                                        <graphic>
+                                                            <ImageView fitHeight="14.0"
+                                                                    fitWidth="14.0"
+                                                                    preserveRatio="true">
+                                                                <image>
+                                                                    <Image url="@../../images/request/edit.png" />
+                                                                </image>
+                                                            </ImageView>
+                                                        </graphic>
+                                                    </Button>
                                                 </children>
                                             </HBox>
 
