@@ -192,7 +192,7 @@
                                            fitWidth="30.0"
                                            preserveRatio="true">
                                     <image>
-                                        <Image url="@../../images/volunteer/badge_bronze.png" />
+                                        <Image url="@../../images/profile/badgeWhite.png" />
                                     </image>
                                 </ImageView>
                             </graphic>
@@ -212,7 +212,7 @@
                                            fitWidth="30.0"
                                            preserveRatio="true">
                                     <image>
-                                        <Image url="@../../images/shelter/cart.png" />
+                                        <Image url="@../../images/profile/equipment.png" />
                                     </image>
                                 </ImageView>
                             </graphic>
@@ -253,7 +253,7 @@
                                                            fitWidth="20.0"
                                                            preserveRatio="true">
                                                     <image>
-                                                        <Image url="@../../images/login/profile.png" />
+                                                        <Image url="@../../images/profile/addUser.png" />
                                                     </image>
                                                 </ImageView>
                                             </graphic>
@@ -287,7 +287,7 @@
                                                            fitWidth="20.0"
                                                            preserveRatio="true">
                                                     <image>
-                                                        <Image url="@../../images/shelter/paw.png" />
+                                                        <Image url="@../../images/profile/addPaw.png" />
                                                     </image>
                                                 </ImageView>
                                             </graphic>
