@@ -214,7 +214,7 @@ public class ProfileController {
          * @param person the person or pet being displayed
          */
         private void addPersonCard(HBox box, Button addButton, Person person) {
-            Image image = new Image(getClass().getResourceAsStream("/images/login/profile.png"));
+            Image image = new Image(getClass().getResourceAsStream("/images/profile/Profile.png"));
 
             ImageView icon = new ImageView(image);
             icon.setFitHeight(18);

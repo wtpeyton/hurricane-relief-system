@@ -44,7 +44,7 @@
                             <children>
                                 <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true" styleClass="account-info-icon">
                                     <image>
-                                        <Image url="@../../images/login/profile.png" />
+                                        <Image url="@../../images/profile/Profile.png" />
                                     </image>
                                 </ImageView>
 
@@ -73,7 +73,7 @@
                             <children>
                                 <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true" styleClass="account-info-icon">
                                     <image>
-                                        <Image url="@../../images/login/profile.png" />
+                                        <Image url="@../../images/profile/Profile.png" />
                                     </image>
                                 </ImageView>
 
@@ -102,7 +102,7 @@
                             <children>
                                 <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true" styleClass="account-info-icon">
                                     <image>
-                                        <Image url="@../../images/login/phone.png" />
+                                        <Image url="@../../images/profile/Call.png" />
                                     </image>
                                 </ImageView>
 
@@ -131,7 +131,7 @@
                             <children>
                                 <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true" styleClass="account-info-icon">
                                     <image>
-                                        <Image url="@../../images/login/lock.png" />
+                                        <Image url="@../../images/profile/Lock.png" />
                                     </image>
                                 </ImageView>
 
@@ -160,7 +160,7 @@
                             <children>
                                 <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true" styleClass="account-info-icon">
                                     <image>
-                                        <Image url="@../../images/shelter/squares.png" />
+                                        <Image url="@../../images/profile/Category.png" />
                                     </image>
                                 </ImageView>
 
