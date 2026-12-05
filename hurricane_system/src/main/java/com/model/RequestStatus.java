@@ -9,5 +9,6 @@ public enum RequestStatus {
     EN_ROUTE,
     IN_PROGRESS,
     AWAITING_ADDITIONAL_ASSISTANCE,
+    COMPLETED,
     CLOSED
 }

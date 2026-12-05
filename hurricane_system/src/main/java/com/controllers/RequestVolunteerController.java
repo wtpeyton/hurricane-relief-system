@@ -1,10 +1,10 @@
 package com.controllers;
 
-import java.util.stream.Collectors;
 import java.io.IOException;
-import javafx.concurrent.Task;
+import java.util.stream.Collectors;
 
-
+import com.location.Address;
+import com.location.MapTools;
 import com.model.HurricaneReliefSystem;
 import com.model.Person;
 import com.model.Pet;
@@ -12,14 +12,14 @@ import com.model.Request;
 import com.model.RequestStatus;
 import com.model.RequestType;
 import com.model.User;
+import com.relief.App;
 
-import com.location.Address;
-import com.location.MapTools;
-
-import javafx.geometry.Pos;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -27,8 +27,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import com.relief.App;
-import javafx.scene.control.ComboBox;
 /**
  * 
  * RequestVolunteerController manages the display and interaction with a specific volunteer request's details, including type, address, priority, description, and assignment status.
@@ -188,7 +186,7 @@ public class RequestVolunteerController {
         boolean assigned = isAssignedToCurrentUser();
         setVolunteerAssigned(assigned);
 
-        boolean closed = currentRequest.getStatus() == RequestStatus.CLOSED;
+        boolean closed = currentRequest.getStatus() == RequestStatus.COMPLETED;
         boolean hasAnotherActiveAssignment =
                 !assigned && system.hasActiveAssignment();
         editStatusButton.setVisible(assigned && !closed);
@@ -199,7 +197,7 @@ public class RequestVolunteerController {
                         || hasAnotherActiveAssignment);
 
         if (closed) {
-            secondaryButton.setText("Request Closed");
+            secondaryButton.setText("Request Completed");
         } else if (hasAnotherActiveAssignment) {
             secondaryButton.setText("Active Assignment");
         }
@@ -315,7 +313,7 @@ public class RequestVolunteerController {
             return;
         }
 
-        if (currentRequest.getStatus() == RequestStatus.CLOSED) {
+        if (currentRequest.getStatus() == RequestStatus.COMPLETED) {
             refreshAssignmentState();
             return;
         }
@@ -359,7 +357,7 @@ public class RequestVolunteerController {
     @FXML
     private void editStatus() throws IOException {
         if (!isAssignedToCurrentUser()
-                || currentRequest.getStatus() == RequestStatus.CLOSED) {
+                || currentRequest.getStatus() == RequestStatus.COMPLETED) {
             return;
         }
 

@@ -1,29 +1,29 @@
 package com.controllers;
 
 import java.io.IOException;
+import java.util.stream.Collectors;
 
 import com.model.HurricaneReliefSystem;
 import com.model.Request;
 import com.model.RequestStatus;
+import com.model.RequestType;
 import com.model.User;
 import com.relief.App;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
+import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.layout.VBox;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import java.util.stream.Collectors;
-import com.model.RequestType;
-import javafx.geometry.Pos;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 /**
  * 
  * VolunteerController manages the display and interaction with the current volunteer's assignments, allowing them to view, update, and withdraw from requests they are assigned to.
@@ -62,7 +62,7 @@ public class VolunteerController {
 
         for (Request request : system.getRequestList()) {
             if (isAssignedToCurrentUser(request)
-                    && request.getStatus() != RequestStatus.CLOSED) {
+                    && request.getStatus() != RequestStatus.COMPLETED) {
                 found = true;
                 VBox card = createRequestCard(request);
                 myAssignmentContainer.getChildren().add(card);
@@ -116,7 +116,7 @@ public class VolunteerController {
 
         for (Request request : system.getRequestList()) {
             if (isAssignedToCurrentUser(request)
-                    && request.getStatus() == RequestStatus.CLOSED) {
+                    && request.getStatus() == RequestStatus.COMPLETED) {
                 requests.getChildren().add(createRequestCard(request));
             }
         }
