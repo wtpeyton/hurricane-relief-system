@@ -5,7 +5,7 @@ import java.util.Iterator;
 import java.util.UUID;
 
 import com.location.Address;
-
+import com.model.UserValidator;
 /**
  * Represents a list of users in the hurricane relief system.
  * @author Olivia Casper, Jack Andrin
@@ -79,9 +79,7 @@ public class UserList implements Iterable<User> {
 
     public User addUser(String firstName, String lastName, String password,
                         String phoneNumber, Address location) {
-        if (firstName.isEmpty() || lastName.isEmpty() || password.isEmpty()
-                || !isValidPhoneNumber(phoneNumber)
-                || !isValidAddress(location)
+        if (!UserValidator.isValidUser(firstName, lastName, password, phoneNumber, location)
                 || doesUserExist(phoneNumber)) {
             return null;
         }
@@ -89,48 +87,6 @@ public class UserList implements Iterable<User> {
         User user = new User(firstName, lastName, password, phoneNumber, location);
         users.add(user);
         return user;
-    }
-
-    /**
-     * Checks if a phone number contains exactly 10 digits.
-     * @param phoneNumber the phone number to check
-     * @return true if the phone number is valid, otherwise false
-     */
-    private boolean isValidPhoneNumber(String phoneNumber) {
-        if (phoneNumber.length() != 10) {
-            return false;
-        }
-
-        for (int i = 0; i < phoneNumber.length(); i++) {
-            if (!Character.isDigit(phoneNumber.charAt(i))) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    /**
-     * Checks if a ZIP code contains exactly 5 digits.
-     * @return true if the ZIP code is valid, otherwise false
-     */
-    private boolean isValidAddress(Address address) {
-        if (address == null || address.getStreet() == null || address.getStreet().isBlank()
-                || address.getCity() == null || address.getCity().isBlank()
-                || address.getState() == null || address.getState().isBlank()
-                || address.getZip() == null) {
-            return false;
-        }
-        String zip = address.getZip();
-        if (zip.length() != 5) {
-            return false;
-        }
-        for (int i = 0; i < zip.length(); i++) {
-            if (!Character.isDigit(zip.charAt(i))) {
-                return false;
-            }
-        }
-        return true;
     }
 
     /**
@@ -185,6 +141,46 @@ public class UserList implements Iterable<User> {
             }
         }
         return null;
+    }
+
+    public boolean updateFirstName(User user, String newFirstName) {
+        if (user == null || !UserValidator.isValidName(newFirstName)) {
+            return false;
+        }
+        user.setFirstName(newFirstName);
+        return true;
+    }
+    
+    public boolean updateLastName(User user, String newLastName) {
+        if (user == null || !UserValidator.isValidName(newLastName)) {
+            return false;
+        }
+        user.setLastName(newLastName);
+        return true;
+    }
+
+    public boolean updateAddress(User user, Address newAddress) {
+        if (user == null || !UserValidator.isValidAddress(newAddress)) {
+            return false;
+        }
+        user.setLocation(newAddress);
+        return true;
+    }
+
+    public boolean updatePhoneNumber(User user, String newPhoneNumber) {
+        if (user == null || !UserValidator.isValidPhoneNumber(newPhoneNumber) || doesUserExist(newPhoneNumber)) {
+            return false;
+        }
+        user.setPhoneNumber(newPhoneNumber);
+        return true;
+    }
+    
+    public boolean updatePassword(User user, String newPassword) {
+        if (user == null || !UserValidator.isValidPassword(newPassword)) {
+            return false;
+        }
+        user.setPassword(newPassword);
+        return true;
     }
 
     /**

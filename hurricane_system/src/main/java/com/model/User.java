@@ -249,6 +249,13 @@ public class User {
     }
 
     /**
+     * Sets the users location
+     */
+    public void setLocation(Address location){
+        this.location = location;
+    }
+
+    /**
      * Sets the users phone number
      */
     public void setPhoneNumber(String number){

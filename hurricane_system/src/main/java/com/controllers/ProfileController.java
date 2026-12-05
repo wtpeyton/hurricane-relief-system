@@ -11,6 +11,8 @@ import com.model.Person;
 import com.model.Pet;
 import com.model.PetType;
 import com.model.User;
+import com.model.UserList;
+import com.location.Address;
 import com.relief.App;
 
 import javafx.fxml.FXML;
@@ -28,6 +30,8 @@ public class ProfileController {
     private Label firstNameLabel;
     @FXML
     private Label lastNameLabel;
+    @FXML
+    private Label addressLabel;
     @FXML
     private Label phoneNumberLabel;
     @FXML
@@ -55,6 +59,7 @@ public class ProfileController {
 
         firstNameLabel.setText(currentUser.getFirstName());
         lastNameLabel.setText(currentUser.getLastName());
+        addressLabel.setText(currentUser.getLocation() != null ? currentUser.getLocation().toString() : "");
         phoneNumberLabel.setText(currentUser.getPhoneNumber());
         passwordLabel.setText(convertPasswordString(currentUser.getPassword()));
         accountTypeLabel.setText(selectHighestPermission(currentUser.getPermissions()));
@@ -102,9 +107,11 @@ public class ProfileController {
         Button save = new Button("Save");
         save.setOnAction(e -> {
             User user = HurricaneReliefSystem.getInstance().getCurrentUser();
-            user.setFirstName(field.getText());
-            firstNameLabel.setText(field.getText());
-            App.closePopup();
+            UserList userList = HurricaneReliefSystem.getInstance().getUserList();
+            if (userList.updateFirstName(user, field.getText())) {
+                firstNameLabel.setText(field.getText());
+                App.closePopup();
+            }
         });
         App.showPopup("Edit First Name", new VBox(8, new Label("First name"), field), cancel, save);
     }
@@ -120,11 +127,37 @@ public class ProfileController {
         Button save = new Button("Save");
         save.setOnAction(e -> {
             User user = HurricaneReliefSystem.getInstance().getCurrentUser();
-            user.setLastName(field.getText());
-            lastNameLabel.setText(field.getText());
-            App.closePopup();
+            UserList userList = HurricaneReliefSystem.getInstance().getUserList();
+            if (userList.updateLastName(user, field.getText())) {
+                lastNameLabel.setText(field.getText());
+                App.closePopup();
+            }
         });
         App.showPopup("Edit Last Name", new VBox(8, new Label("Last name"), field), cancel, save);
+    }
+
+    @FXML
+    private void editAddress() throws IOException{
+        TextField field = new TextField(addressLabel.getText());
+
+        Button cancel = new Button("Cancel");
+        cancel.setOnAction(e -> App.closePopup());
+
+        Button save = new Button("Save");
+        save.setOnAction(e -> {
+            User user = HurricaneReliefSystem.getInstance().getCurrentUser();
+            UserList userList = HurricaneReliefSystem.getInstance().getUserList();
+            try {
+                Address newAddress = Address.parse(field.getText());
+                if (userList.updateAddress(user, newAddress)) {
+                    addressLabel.setText(field.getText());
+                    App.closePopup();
+                }
+            } catch (IllegalArgumentException ex) {
+                
+            }
+        });
+        App.showPopup("Edit Address", new VBox(8, new Label("Address"), field), cancel, save);
     }
 
     @FXML
@@ -138,9 +171,11 @@ public class ProfileController {
         Button save = new Button("Save");
         save.setOnAction(e -> {
             User user = HurricaneReliefSystem.getInstance().getCurrentUser();
-            user.setPhoneNumber(field.getText());
-            phoneNumberLabel.setText(field.getText());
-            App.closePopup();
+            UserList userList = HurricaneReliefSystem.getInstance().getUserList();
+            if (userList.updatePhoneNumber(user, field.getText())) {
+                phoneNumberLabel.setText(field.getText());
+                App.closePopup();
+            }
         });
         App.showPopup("Edit Phone Number", new VBox(8, new Label("Phone Number"), field), cancel, save);
     }
@@ -156,9 +191,11 @@ public class ProfileController {
         Button save = new Button("Save");
         save.setOnAction(e -> {
             User user = HurricaneReliefSystem.getInstance().getCurrentUser();
-            user.setPassword(field.getText());
-            passwordLabel.setText(convertPasswordString(field.getText()));
-            App.closePopup();
+            UserList userList = HurricaneReliefSystem.getInstance().getUserList();
+            if (userList.updatePassword(user, field.getText())) {
+                passwordLabel.setText(convertPasswordString(field.getText()));
+                App.closePopup();
+            }
         });
         App.showPopup("Edit Password", new VBox(8, new Label("Password"), field), cancel, save);
     }

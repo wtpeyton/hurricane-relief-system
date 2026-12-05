@@ -97,6 +97,35 @@
                             </children>
                         </HBox>
 
+                        <!-- Address -->
+                        <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="account-info-row">
+                            <children>
+                                <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true" styleClass="account-info-icon">
+                                    <image>
+                                        <Image url="@../../images/login/profile.png" />
+                                    </image>
+                                </ImageView>
+
+                                <Label text="Address:" styleClass="account-info-text" />
+                                <Label fx:id="addressLabel" styleClass="account-info-text" />
+
+                                <Region HBox.hgrow="ALWAYS" />
+
+                                <Button fx:id="editAddressButton"
+                                        onAction="#editAddress"
+                                        styleClass="profile-edit-button"
+                                        accessibleText="Edit address">
+                                    <graphic>
+                                        <ImageView fitHeight="13.0" fitWidth="13.0" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../../images/request/edit.png" />
+                                            </image>
+                                        </ImageView>
+                                    </graphic>
+                                </Button>
+                            </children>
+                        </HBox>
+
                         <!-- Phone Number -->
                         <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="account-info-row">
                             <children>
