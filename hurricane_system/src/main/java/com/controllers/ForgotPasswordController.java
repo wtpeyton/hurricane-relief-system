@@ -10,6 +10,12 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+
 /**
  * Controller for the forgot password view, allowing users to retrieve their password using their phone number.
  */
@@ -22,6 +28,9 @@ public class ForgotPasswordController {
 
     @FXML 
     private Label errorLabel;
+
+    @FXML
+    private Button secondaryButton;
 
     @FXML 
     /**
@@ -74,6 +83,15 @@ public class ForgotPasswordController {
         passwordLabel.setText("Here is your password: " + user.getPassword());
         passwordLabel.setVisible(true);
         passwordLabel.setManaged(true);
+
+        secondaryButton.setText("Log In");
+        secondaryButton.setOnAction(e -> {
+            try {
+                login(e);
+            } catch (IOException ex) {
+                ex.printStackTrace();
+            }
+        });
          
     }
     /**
