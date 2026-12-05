@@ -28,7 +28,6 @@ public class ProfileController {
     private Label accountTypeLabel;
     @FXML
     private Label passwordLabel;
-<<<<<<< HEAD
     @FXML 
     private HBox dependentsBox;
     @FXML 
@@ -40,10 +39,8 @@ public class ProfileController {
     @FXML 
     private Button addPetButton;
     
-=======
     @FXML
     private HBox volunteerProfileActions;
->>>>>>> 0a9eb5d375a292b01de68e592740686fd2f2cabf
 
     @FXML 
     private void initialize(){
