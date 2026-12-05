@@ -65,38 +65,6 @@ public class VolunteerController {
                     && request.getStatus() != RequestStatus.CLOSED) {
                 found = true;
                 VBox card = createRequestCard(request);
-
-                Button start = new Button("Mark In Progress");
-                start.getStyleClass().add("volunteer-assignment-button");
-                start.setMaxWidth(Double.MAX_VALUE);
-                start.setOnAction(event ->
-                        changeStatus(request, RequestStatus.IN_PROGRESS));
-
-                Button complete = new Button("Mark Completed");
-                complete.getStyleClass().add("volunteer-assignment-button");
-                complete.setMaxWidth(Double.MAX_VALUE);
-                HBox.setHgrow(complete, Priority.ALWAYS);
-                complete.setOnAction(event ->
-                        changeStatus(request, RequestStatus.CLOSED));
-
-                Button withdraw = new Button("Withdraw");
-                withdraw.getStyleClass().add("volunteer-withdraw-button");
-                withdraw.setMaxWidth(Double.MAX_VALUE);
-                HBox.setHgrow(withdraw, Priority.ALWAYS);
-                withdraw.setOnAction(event -> {
-                    if (system.withdrawFromRequest(request)) {
-                        saveRequests();
-                        loadAssignments();
-                    } else {
-                        showError("Could not withdraw from this request.");
-                    }
-                });
-
-                if (request.getStatus() == RequestStatus.EN_ROUTE) {
-                    card.getChildren().add(start);
-                }
-                HBox actionRow = new HBox(6, complete, withdraw);
-                card.getChildren().add(actionRow);
                 myAssignmentContainer.getChildren().add(card);
             }
         }
@@ -249,19 +217,6 @@ public class VolunteerController {
                         currentUser.getUserId()));
     }
     /**
-     * Opens the details of a specific volunteer request in a new screen.
-     * @param request the request to open
-     * @param status the status of the request to display
-     */
-    private void changeStatus(Request request, RequestStatus status) {
-        if (system.updateRequestStatus(request, status)) {
-            saveRequests();
-            loadAssignments();
-        } else {
-            showError("Could not update this request's status.");
-        }
-    }
-    /**
      * Displays a popup with the specified title and content.
      * @param title the title of the popup
      * @param content the content to display in the popup
@@ -277,16 +232,6 @@ public class VolunteerController {
         close.setOnAction(event -> App.closePopup());
 
         App.showPopup(title, scrollPane, close);
-    }
-    /**
-     * Saves the current state of requests to persistent storage, displaying a warning if the save operation fails.
-     */
-    private void saveRequests() {
-        if (!system.getRequestList().saveRequests()) {
-            new Alert(Alert.AlertType.WARNING,
-                    "The change succeeded for this session, "
-                    + "but could not be saved.").showAndWait();
-        }
     }
     /**
      * Displays an error alert with the specified message.

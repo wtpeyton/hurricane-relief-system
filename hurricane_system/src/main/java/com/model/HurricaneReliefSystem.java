@@ -245,7 +245,24 @@ public class HurricaneReliefSystem {
      */
     public boolean respondToRequest(Request request) {
         if (!hasAnyPermission(Permission.VOLUNTEER)) return false;
+        if (hasActiveAssignment()) return false;
         return request.addResponder(currentUser);
+    }
+
+    /**
+     * Determines whether the current user is already assigned to an active request.
+     * @return true if the user has an active assignment, false otherwise
+     */
+    public boolean hasActiveAssignment() {
+        if (currentUser == null) return false;
+
+        return requestList.getRequests().stream()
+                .anyMatch(request ->
+                        request.getStatus() != RequestStatus.CLOSED
+                                && request.getResponders().stream()
+                                        .anyMatch(responder ->
+                                                responder.getUserId().equals(
+                                                        currentUser.getUserId())));
     }
     
     /**

@@ -137,23 +137,6 @@
                                                 <children>
                                                     <Label text="Request Status"
                                                         styleClass="request-details-label" />
-
-                                                    <Region HBox.hgrow="ALWAYS" />
-
-                                                    <Button fx:id="editStatusButton"
-                                                            onAction="#editStatus"
-                                                            styleClass="profile-edit-button"
-                                                            accessibleText="Edit Request Status">
-                                                        <graphic>
-                                                            <ImageView fitHeight="14.0"
-                                                                    fitWidth="14.0"
-                                                                    preserveRatio="true">
-                                                                <image>
-                                                                    <Image url="@../../images/request/edit.png" />
-                                                                </image>
-                                                            </ImageView>
-                                                        </graphic>
-                                                    </Button>
                                                 </children>
                                             </HBox>
 
@@ -177,12 +160,26 @@
                         </children>
                     </VBox>
 
-                    <!-- Accept Request or Unassign -->
-                    <Button fx:id="secondaryButton"
-                            text="Accept Request"
-                            onAction="#toggleAssignment"
-                            maxWidth="Infinity"
-                            styleClass="button,request-assignment-button" />
+                    <!-- Request actions -->
+                    <HBox spacing="8.0">
+                        <children>
+                            <Button fx:id="editStatusButton"
+                                    text="Update Status"
+                                    onAction="#editStatus"
+                                    maxWidth="Infinity"
+                                    visible="false"
+                                    managed="false"
+                                    HBox.hgrow="ALWAYS"
+                                    styleClass="button,request-assignment-button" />
+
+                            <Button fx:id="secondaryButton"
+                                    text="Accept Request"
+                                    onAction="#toggleAssignment"
+                                    maxWidth="Infinity"
+                                    HBox.hgrow="ALWAYS"
+                                    styleClass="button,request-assignment-button" />
+                        </children>
+                    </HBox>
 
                 </VBox>
             </content>
