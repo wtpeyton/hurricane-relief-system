@@ -20,6 +20,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 public class ProfileController {
     @FXML
@@ -203,16 +205,38 @@ public class ProfileController {
         App.showPopup("Add Pets", new VBox(8, new Label("Name"), nameField, new Label("Age"), typeList), cancel, save);
     }
 
+        /**
+         * Creates a card displaying a dependent or pet.
+         * @param box the container displaying the cards
+         * @param addButton the button used to add a person or pet
+         * @param person the person or pet being displayed
+         */
         private void addPersonCard(HBox box, Button addButton, Person person) {
-        Label name = new Label(person.getName());
-        name.getStyleClass().add("profile-member-name");
-        Label age = new Label("Age " + person.getAge());
-        age.getStyleClass().add("profile-member-age");
+            String imagePath;
 
-        VBox card = new VBox(2, name, age);
-        card.getStyleClass().add("profile-member");
-        box.getChildren().add(box.getChildren().indexOf(addButton), card);
-    }
+            if (box == petsBox) {
+                imagePath = "/images/shelter/paw.png";
+            } else {
+                imagePath = "/images/login/profile.png";
+            }
+
+            Image image = new Image(getClass().getResourceAsStream(imagePath));
+            ImageView icon = new ImageView(image);
+            icon.setFitHeight(18);
+            icon.setFitWidth(18);
+            icon.setPreserveRatio(true);
+
+            Label name = new Label(person.getName());
+            name.getStyleClass().add("profile-member-name");
+
+            Label age = new Label("Age " + person.getAge());
+            age.getStyleClass().add("profile-member-age");
+
+            VBox card = new VBox(3, icon, name, age);
+            card.getStyleClass().add("profile-member");
+
+            box.getChildren().add(box.getChildren().indexOf(addButton), card);
+        }
 
     private void addPersonCard(HBox box, Button addButton, Pet pet) {
         Label name = new Label(pet.getName());

@@ -811,34 +811,36 @@
 }
 
 /* Individual dependent and pet cards */
-.profile-member-card {
+.profile-member {
     -fx-background-color: #F5F5F5;
     -fx-background-radius: 9px;
     -fx-border-color: #D6DEE6;
     -fx-border-radius: 9px;
+    -fx-border-width: 1px;
     -fx-padding: 5px 4px;
     -fx-spacing: 3px;
     -fx-pref-width: 65px;
     -fx-pref-height: 60px;
+    -fx-min-width: 65px;
+    -fx-min-height: 60px;
+    -fx-max-width: 65px;
+    -fx-max-height: 60px;
     -fx-alignment: center;
 }
 
 /* Dependent and pet names */
 .profile-member-name {
+    -fx-font-family: "Instrument Sans Medium";
     -fx-font-size: 10px;
     -fx-text-fill: #123F67;
+    -fx-alignment: center;
 }
 
 /* Dependent and pet details */
-.profile-member-details {
+.profile-member-age {
     -fx-font-size: 10px;
     -fx-text-fill: #243746;
-}
-
-/* Volunteer request details */
-.request-details-content {
-    -fx-padding: 12px;
-    -fx-spacing: 10px;
+    -fx-alignment: center;
 }
 
 /* Request information card */
