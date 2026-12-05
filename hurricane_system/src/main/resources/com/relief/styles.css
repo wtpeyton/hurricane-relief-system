@@ -1330,3 +1330,105 @@
     -fx-background-color: #123F67;
 }
 
+/* Add Credential dropdown */
+
+.my-credential-dropdown {
+    -fx-background-color: #E8EDF2;
+    -fx-background-radius: 5px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-radius: 5px;
+    -fx-font-size: 12px;
+    -fx-min-height: 32px;
+}
+
+.my-credential-dropdown > .list-cell {
+    -fx-text-fill: #123F67;
+    -fx-font-size: 12px;
+}
+
+.my-credential-dropdown .arrow {
+    -fx-background-color: #123F67;
+}
+
+.my-credential-dropdown:focused {
+    -fx-border-color: #008C95;
+}
+
+.my-credential-dropdown .combo-box-popup .list-view {
+    -fx-background-color: white;
+    -fx-border-color: #D6DEE6;
+}
+
+.my-credential-dropdown .combo-box-popup .list-cell {
+    -fx-font-size: 11px;
+    -fx-padding: 7px;
+}
+
+.my-credential-dropdown .combo-box-popup .list-cell:hover {
+    -fx-background-color: #E8EDF2;
+    -fx-text-fill: #123F67;
+}
+
+/* My Credentials screen */
+.credentials-content {
+    -fx-padding: 16px 20px 20px 20px;
+    -fx-spacing: 12px;
+}
+
+/* Credentials list */
+.credentials-list {
+    -fx-spacing: 10px;
+    -fx-padding: 2px;
+}
+
+/* Individual credential cards */
+.credential-card {
+    -fx-background-color: #F5F5F5;
+    -fx-background-radius: 9px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-radius: 9px;
+    -fx-border-width: 1px;
+    -fx-padding: 8px 10px;
+    -fx-spacing: 6px;
+    -fx-alignment: center-left;
+    -fx-effect: dropshadow(gaussian,
+        rgba(0, 0, 0, 0.18), 4, 0, 0, 2);
+}
+
+/* Credential name */
+.credential-name {
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-size: 12px;
+    -fx-text-fill: #123F67;
+}
+
+/* No credentials message */
+.credential-empty-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: #8A949E;
+    -fx-padding: 8px 0;
+}
+
+/* Delete credential button */
+.button.credential-delete-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5px;
+    -fx-border-color: transparent;
+    -fx-padding: 3px;
+    -fx-effect: null;
+    -fx-cursor: hand;
+}
+
+.button.credential-delete-button:hover {
+    -fx-background-color: #FCE1E1;
+}
+
+/* Add Credential button */
+.credential-add-button {
+    -fx-font-size: 15px;
+    -fx-padding: 8px;
+    -fx-background-radius: 9px;
+    -fx-effect: dropshadow(gaussian,
+        rgba(0, 0, 0, 0.18), 4, 0, 0, 2);
+}
