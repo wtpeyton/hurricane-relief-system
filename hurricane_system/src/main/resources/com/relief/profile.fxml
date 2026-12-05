@@ -165,7 +165,7 @@
                                 </ImageView>
 
                                 <Label text="Password:" styleClass="account-info-text" />
-                                <Label fx:id="passwordLabel" styleClass="account-info-text" />
+                                <Label fx:id="passwordLabel" styleClass="account-info-text" text="••••••••" />
 
                                 <Region HBox.hgrow="ALWAYS" />
 
