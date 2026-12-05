@@ -70,13 +70,15 @@
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.18), 4, 0, 0, 2);
 }
 
-/* Volunteer action buttons */
+/* Volunteer dashboard action buttons */
 .volunteer-action-button {
     -fx-font-size: 13px;
-    -fx-text-alignment: center;
-    -fx-alignment: center;
     -fx-padding: 8px 5px;
     -fx-graphic-text-gap: 5px;
+    -fx-content-display: top;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+    -fx-wrap-text: true;
 }
 
 /* Headings */
@@ -1178,4 +1180,92 @@
 /* My Requests list spacing */
 .my-requests-list {
     -fx-padding: 2px 3px 5px 2px;
+}
+
+/* Volunteer assignment list */
+.volunteer-assignment-list {
+    -fx-padding: 2px 3px 5px 2px;
+}
+
+/* Current assignment card */
+.volunteer-assignment-card {
+    -fx-background-color: #F5F5F5;
+    -fx-background-radius: 9px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-radius: 9px;
+    -fx-border-width: 1px;
+    -fx-padding: 10px;
+    -fx-spacing: 6px;
+    -fx-effect: dropshadow(gaussian,
+        rgba(0, 0, 0, 0.18), 4, 0, 0, 2);
+}
+
+/* Assignment action buttons */
+.volunteer-assignment-button {
+    -fx-font-size: 11px;
+    -fx-background-radius: 5px;
+    -fx-padding: 6px 8px;
+}
+
+/* Withdraw assignment button */
+.volunteer-withdraw-button {
+    -fx-background-color: white;
+    -fx-text-fill: #11468C;
+    -fx-border-color: #11468C;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-font-size: 11px;
+    -fx-padding: 6px 8px;
+}
+
+.volunteer-withdraw-button:hover {
+    -fx-background-color: #DDECF5;
+}
+
+/* Completed Requests button */
+.volunteer-completed-button {
+    -fx-font-size: 15px;
+    -fx-padding: 8px;
+}
+
+/* Additional assignments message */
+.volunteer-assignment-hint {
+    -fx-font-size: 10px;
+    -fx-text-fill: #929292;
+    -fx-text-alignment: center;
+}
+
+/* Current assignment title */
+.volunteer-assignment-title {
+    -fx-font-family: "Instrument Sans Medium";
+    -fx-font-size: 13px;
+    -fx-text-fill: #123F67;
+}
+
+/* Current assignment information */
+.volunteer-assignment-text {
+    -fx-font-size: 10px;
+    -fx-text-fill: #243746;
+}
+
+/* Current assignment status indicator */
+.volunteer-status-dot {
+    -fx-background-color: #07569B;
+    -fx-background-radius: 10px;
+    -fx-min-width: 6px;
+    -fx-min-height: 6px;
+    -fx-pref-width: 6px;
+    -fx-pref-height: 6px;
+    -fx-max-width: 6px;
+    -fx-max-height: 6px;
+}
+
+/* Clickable assignment information */
+.volunteer-assignment-info {
+    -fx-cursor: hand;
+}
+
+.volunteer-assignment-info:hover {
+    -fx-background-color: #E8EDF2;
+    -fx-background-radius: 5px;
 }

@@ -9,126 +9,213 @@
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.ScrollPane?>
 
-<VBox styleClass="home-screen" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VolunteerController">
-    <Label fx:id="titleLabel"
-        text="Volunteer"
-        styleClass="page-title,profile-title"
-        alignment="CENTER"
-        maxWidth="Infinity">
-        <VBox.margin>
-            <Insets top="12.0" bottom="8.0" />
-        </VBox.margin>
-    </Label>
+<VBox styleClass="home-screen"
+      xmlns="http://javafx.com/javafx/13"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.controllers.VolunteerController">
 
-    <VBox spacing="15.0">
-        <children>
-            <VBox styleClass="volunteer-message-box">
-                <children>
-                    <HBox spacing="10.0" alignment="CENTER_LEFT">
-                        <children>
-                            <ImageView fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
-                                <image>
-                                <Image url="@../../images/volunteer/heart.png" />
-                                </image>
-                            </ImageView>
-                            <VBox spacing="2.0" minWidth="0.0" HBox.hgrow="ALWAYS">
-                                <children>
-                                <Label text="You're a Volunteer!" styleClass="volunteer-message-title" wrapText="true" />
-                                <Label text="Respond to relief requests in your area" styleClass="volunteer-message-text" wrapText="true" />
-                                </children>
-                            </VBox>
-                        </children>
-                    </HBox>
-                </children>
+    <ScrollPane fitToWidth="true"
+                hbarPolicy="NEVER"
+                vbarPolicy="AS_NEEDED"
+                minHeight="0.0"
+                styleClass="shelter-scroll"
+                VBox.vgrow="ALWAYS">
+
+        <content>
+            <VBox spacing="12.0">
+
+                <!-- Page title -->
+                <Label fx:id="titleLabel"
+                       text="Volunteer"
+                       styleClass="page-title,profile-title"
+                       alignment="CENTER"
+                       maxWidth="Infinity">
+                    <VBox.margin>
+                        <Insets top="12.0" bottom="8.0" />
+                    </VBox.margin>
+                </Label>
+
+                <VBox spacing="12.0">
+                    <children>
+
+                        <!-- Volunteer message -->
+                        <VBox styleClass="volunteer-message-box">
+                            <children>
+                                <HBox spacing="10.0"
+                                      alignment="CENTER_LEFT">
+                                    <children>
+                                        <ImageView fitHeight="25.0"
+                                                   fitWidth="25.0"
+                                                   pickOnBounds="true"
+                                                   preserveRatio="true">
+                                            <image>
+                                                <Image url="@../../images/volunteer/heart.png" />
+                                            </image>
+                                        </ImageView>
+
+                                        <VBox spacing="2.0"
+                                              minWidth="0.0"
+                                              HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label text="You're a Volunteer!"
+                                                       styleClass="volunteer-message-title"
+                                                       wrapText="true" />
+
+                                                <Label text="Respond to relief requests in your area"
+                                                       styleClass="volunteer-message-text"
+                                                       wrapText="true" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+
+                        <!-- Volunteer action buttons -->
+                        <HBox spacing="15.0" alignment="CENTER">
+                            <children>
+                                <Button text="Available&#10;Requests"
+                                        contentDisplay="TOP"
+                                        styleClass="action-button,volunteer-action-button"
+                                        onAction="#showAvailableRequests"
+                                        prefWidth="120.0"
+                                        prefHeight="90.0"
+                                        minHeight="90.0"
+                                        maxHeight="90.0"
+                                        minWidth="0.0"
+                                        maxWidth="Infinity"
+                                        wrapText="true"
+                                        textAlignment="CENTER"
+                                        HBox.hgrow="ALWAYS">
+                                    <graphic>
+                                        <ImageView fitHeight="30.0"
+                                                   fitWidth="30.0"
+                                                   pickOnBounds="true"
+                                                   preserveRatio="true">
+                                            <image>
+                                                <Image url="@../../images/volunteer/request.png" />
+                                            </image>
+                                        </ImageView>
+                                    </graphic>
+                                </Button>
+
+                                <Button text="Find&#10;Shelter"
+                                        contentDisplay="TOP"
+                                        styleClass="action-button,volunteer-action-button"
+                                        onAction="#findShelters"
+                                        prefWidth="120.0"
+                                        prefHeight="90.0"
+                                        minHeight="90.0"
+                                        maxHeight="90.0"
+                                        minWidth="0.0"
+                                        maxWidth="Infinity"
+                                        wrapText="true"
+                                        textAlignment="CENTER"
+                                        HBox.hgrow="ALWAYS">
+                                    <graphic>
+                                        <ImageView fitHeight="30.0"
+                                                   fitWidth="30.0"
+                                                   pickOnBounds="true"
+                                                   preserveRatio="true">
+                                            <image>
+                                                <Image url="@../../images/volunteer/location.png" />
+                                            </image>
+                                        </ImageView>
+                                    </graphic>
+                                </Button>
+                            </children>
+                        </HBox>
+
+                        <!-- Savior badge -->
+                        <VBox styleClass="savior-badge-card"
+                              spacing="8.0"
+                              maxWidth="Infinity">
+                            <children>
+                                <StackPane prefHeight="30.0"
+                                           minHeight="30.0">
+                                    <children>
+                                        <ImageView fitHeight="25.0"
+                                                   fitWidth="25.0"
+                                                   pickOnBounds="true"
+                                                   preserveRatio="true"
+                                                   StackPane.alignment="CENTER_LEFT">
+                                            <image>
+                                                <Image url="@../../images/volunteer/badge_bronze.png" />
+                                            </image>
+                                        </ImageView>
+
+                                        <VBox alignment="CENTER"
+                                              spacing="0.0"
+                                              prefHeight="30.0"
+                                              StackPane.alignment="CENTER">
+                                            <children>
+                                                <Label text="Savior Badge"
+                                                       styleClass="savior-badge-title" />
+
+                                                <Label text="Points: 250"
+                                                       styleClass="savior-badge-points" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </StackPane>
+
+                                <HBox spacing="6.0"
+                                      alignment="CENTER_LEFT">
+                                    <children>
+                                        <ProgressBar progress="0.5"
+                                                     styleClass="savior-badge-progress"
+                                                     prefHeight="15.0"
+                                                     minHeight="15.0"
+                                                     maxHeight="15.0"
+                                                     maxWidth="Infinity"
+                                                     HBox.hgrow="ALWAYS" />
+
+                                        <ImageView fitHeight="15.0"
+                                                   fitWidth="15.0"
+                                                   pickOnBounds="true"
+                                                   preserveRatio="true">
+                                            <image>
+                                                <Image url="@../../images/volunteer/badge_silver.png" />
+                                            </image>
+                                        </ImageView>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+
+                        <!-- Current assignment -->
+                        <Label text="Current Assignment"
+                               styleClass="section-title" />
+
+                        <VBox fx:id="myAssignmentContainer"
+                              spacing="10.0"
+                              styleClass="volunteer-assignment-list">
+                            <children>
+                                <!-- My assignment will be dynamically added here -->
+                                <Label text="No current assignment"
+                                       styleClass="hurricane-warning-text"
+                                       wrapText="true" />
+
+                                <Button fx:id="secondaryButton"
+                                        onAction="#viewCompletedRequests"
+                                        maxWidth="Infinity"
+                                        text="Completed Requests"
+                                        styleClass="volunteer-completed-button" />
+                            </children>
+                        </VBox>
+
+                    </children>
+
+                    <padding>
+                        <Insets bottom="20.0"
+                                left="20.0"
+                                right="20.0"
+                                top="0.0" />
+                    </padding>
+                </VBox>
             </VBox>
-
-            <HBox spacing="15.0" alignment="CENTER">
-                <children>
-            <Button text="Available&#10;Requests"
-                contentDisplay="TOP"
-                styleClass="action-button,volunteer-action-button"
-                onAction="#showAvailableRequests"
-                prefWidth="120.0"
-                prefHeight="90.0"
-                minWidth="0.0"
-                maxWidth="Infinity"
-                wrapText="true"
-                textAlignment="CENTER"
-                HBox.hgrow="ALWAYS">
-                <graphic>
-                    <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-                        <image>
-                        <Image url="@../../images/volunteer/request.png" />
-                        </image>
-                    </ImageView>
-                </graphic>
-            </Button>
-            <Button text="Find&#10;Shelter"
-                    contentDisplay="TOP"
-                    styleClass="action-button,volunteer-action-button"
-                    onAction="#findShelters"
-                    prefWidth="120.0"
-                    prefHeight="90.0"
-                    minWidth="0.0"
-                    maxWidth="Infinity"
-                    wrapText="true"
-                    textAlignment="CENTER"
-                    HBox.hgrow="ALWAYS">
-                <graphic>
-                    <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-                        <image>
-                        <Image url="@../../images/volunteer/location.png" />
-                        </image>
-                    </ImageView>
-                </graphic>
-            </Button>
-                </children>
-            </HBox>
-
-            <!-- Savior badge -->
-            <VBox styleClass="savior-badge-card" spacing="8.0" maxWidth="Infinity">
-                <children>
-            <StackPane prefHeight="30.0" minHeight="30.0">
-                <children>
-                    <ImageView fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true" StackPane.alignment="CENTER_LEFT">
-                        <image>
-                            <Image url="@../../images/volunteer/badge_bronze.png" />
-                        </image>
-                    </ImageView>
-                    <VBox alignment="CENTER" spacing="0.0" prefHeight="30.0" StackPane.alignment="CENTER">
-                        <children>
-                            <Label text="Savior Badge" styleClass="savior-badge-title" />
-                            <Label text="Points: 250" styleClass="savior-badge-points" />
-                        </children>
-                    </VBox>
-                </children>
-            </StackPane>
-
-            <HBox spacing="6.0" alignment="CENTER_LEFT">
-                <children>
-                    <ProgressBar progress="0.5" styleClass="savior-badge-progress" prefHeight="15.0" minHeight="15.0" maxHeight="15.0" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                    <ImageView fitHeight="15.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true">
-                        <image>
-                            <Image url="@../../images/volunteer/badge_silver.png" />
-                        </image>
-                    </ImageView>
-                </children>
-            </HBox>
-                </children>
-            </VBox>
-
-            <Label text="Current Assignment" styleClass="section-title" />
-            <VBox fx:id="myAssignmentContainer" spacing="10.0">
-                <children>
-                    <!-- My assignment will be dynamically added here -->
-                    <Label text="No current assignment" styleClass="hurricane-warning-text" wrapText="true" />
-                    <Button fx:id="secondaryButton" onAction="#viewCompletedRequests" prefWidth="324.0" text="Completed Requests" />
-                </children>
-            </VBox>
-        </children>
-        <padding>
-            <Insets bottom="20.0" left="20.0" right="20.0" top="0.0" />
-        </padding>
-    </VBox>
+        </content>
+    </ScrollPane>
 </VBox>
