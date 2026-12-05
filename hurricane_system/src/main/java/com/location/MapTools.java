@@ -476,4 +476,21 @@ public class MapTools {
             );
         }
     }
+    /**
+    * Calculates the driving distance in miles between two addresses.
+    *
+    * @param start the starting address
+    * @param end the destination address
+    * @return the driving distance in miles
+    * @throws IOException if the addresses or route cannot be retrieved
+    * @throws InterruptedException if the lookup is interrupted
+    */
+    public double getDrivingDistance(Address start, Address end) throws IOException, InterruptedException {
+        JsonNode route = getRoute(getCoordinates(start), getCoordinates(end));
+        JsonNode distance = route.path("summary").path("distance");
+        if (!distance.isNumber()) {
+            throw new IOException("Driving distance was missing.");
+        }
+        return distance.asDouble() / 1609.344;
+    }
 }

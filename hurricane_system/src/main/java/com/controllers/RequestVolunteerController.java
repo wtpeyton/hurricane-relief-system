@@ -1,6 +1,9 @@
 package com.controllers;
 
 import java.util.stream.Collectors;
+import java.io.IOException;
+import javafx.concurrent.Task;
+
 
 import com.model.HurricaneReliefSystem;
 import com.model.Person;
@@ -9,6 +12,9 @@ import com.model.Request;
 import com.model.RequestStatus;
 import com.model.RequestType;
 import com.model.User;
+
+import com.location.Address;
+import com.location.MapTools;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -106,6 +112,7 @@ public class RequestVolunteerController {
         }
 
         refreshAssignmentState();
+        updateDistance();
     }
 
     /**
@@ -235,5 +242,45 @@ public class RequestVolunteerController {
         }
 
         return formatted.toString();
+    }
+    /**
+     * Loads the driving distance from the current user's saved address
+     * to the request without blocking the screen
+     */
+    private void updateDistance() {
+        distanceLabel.setText("Distance unavailable");
+
+        User user = system.getCurrentUser();
+        Request request = currentRequest;
+        if ( user == null || user.getLocation() == null || request == null || request.getLocation() == null) {
+            return;
+        }
+
+        Address start = user.getLocation();
+        Address end = request.getLocation();
+
+        distanceLabel.setText("Calculating...");
+
+        Task<Double> task = new Task<>() {
+            @Override
+            protected Double call() throws IOException, InterruptedException {
+                return MapTools.getInstance().getDrivingDistance(start, end);
+            }
+        };
+        task.setOnSucceeded(event -> {
+            if (currentRequest == request) {
+                distanceLabel.setText(String.format(java.util.Locale.US, "%.1f miles", task.getValue()));
+            }
+        });
+        task.setOnFailed(event -> {
+            if (currentRequest == request) {
+                distanceLabel.setText("Distance unavailable");
+            }
+            System.err.println("Could not calculate request distance: "
+                + task.getException().getMessage());
+        });
+        Thread thread = new Thread(task, "request-distance");
+        thread.setDaemon(true);
+        thread.start();
     }
 }
