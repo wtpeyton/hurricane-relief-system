@@ -4,22 +4,20 @@ import java.io.IOException;
 import java.util.EnumSet;
 import java.util.stream.Collectors;
 
+import com.location.Address;
+import com.model.HurricaneReliefSystem;
 import com.model.Request;
 import com.model.RequestType;
-import com.location.Address;
 import com.relief.App;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.CheckMenuItem;
 import javafx.scene.control.MenuButton;
-
-import com.model.HurricaneReliefSystem;
-import javafx.scene.control.Alert;
 
 public class RequestHelpController {
     @FXML
     private SubpageHeaderController subpageHeaderController;
-
     @FXML
     private javafx.scene.control.ComboBox<String> typeDropdown;
     @FXML

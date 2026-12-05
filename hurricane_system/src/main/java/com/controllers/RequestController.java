@@ -1,25 +1,26 @@
 package com.controllers;
 
 import java.io.IOException;
-import javafx.fxml.FXML;
+
+import com.model.HurricaneReliefSystem;
+import com.model.Request;
+import com.model.RequestType;
+import com.relief.App;
+
 import javafx.animation.PauseTransition;
 import javafx.beans.binding.Bindings;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
-import com.model.Request;
-import com.model.RequestType;
-import com.relief.App;
-import com.model.HurricaneReliefSystem;
-import javafx.scene.control.Alert;
 
 public class RequestController {
     @FXML
     private SubpageHeaderController subpageHeaderController;
-
     @FXML
     private javafx.scene.control.TextField typeDropdown;
     @FXML

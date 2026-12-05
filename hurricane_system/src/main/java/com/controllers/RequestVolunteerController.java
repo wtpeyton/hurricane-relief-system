@@ -4,6 +4,7 @@ import java.util.stream.Collectors;
 
 import com.model.HurricaneReliefSystem;
 import com.model.Person;
+import com.model.Pet;
 import com.model.Request;
 import com.model.RequestStatus;
 import com.model.RequestType;
@@ -13,12 +14,12 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 
 public class RequestVolunteerController {
     private static final String WHITE_BUTTON_STYLE = "outline-button";
@@ -72,7 +73,7 @@ public class RequestVolunteerController {
 
         peopleContainer.getChildren().clear();
 
-        for (Person person : request.getPeople()) {
+        for (Person person : request.getRequester().getDependents()) {
             peopleContainer.getChildren().add(createDetailsRow(
                     person.getName(),
                     "Age " + person.getAge(),
@@ -86,10 +87,10 @@ public class RequestVolunteerController {
 
         petsContainer.getChildren().clear();
 
-        for (String pet : request.getPets()) {
+        for (Pet pet : request.getRequester().getPets()) {
             petsContainer.getChildren().add(createDetailsRow(
-                    pet,
-                    "",
+                    pet.getName(),
+                    pet.getPetType().toString(),
                     "/images/shelter/paw.png"));
         }
 
