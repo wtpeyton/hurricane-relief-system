@@ -300,10 +300,22 @@
     -fx-background-color: #DDECF5;
 }
 
+/* Request submitted confirmation */
 .submitted-popup {
-    -fx-spacing: 12px;
+    -fx-spacing: 8px;
     -fx-max-width: 250px;
-    -fx-padding: 18px 14px;
+    -fx-padding: 14px 12px;
+    -fx-background-color: #F5F5F5;
+    -fx-background-radius: 9px;
+    -fx-border-color: #35922C;
+    -fx-border-radius: 9px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.18), 8, 0, 0, 2);
+}
+
+.submitted-popup .popup-title {
+    -fx-font-size: 15px;
+    -fx-text-fill: #35922C;
 }
 
 /* Popup background overlay */
@@ -661,6 +673,50 @@
     -fx-font-size: 15px;
     -fx-background-radius: 5px;
     -fx-padding: 8px;
+}
+
+/* Submitted request screen */
+.submitted-request-content {
+    -fx-padding: 16px;
+    -fx-spacing: 12px;
+}
+
+/* Submitted request category and description */
+.submitted-request-text {
+    -fx-background-color: #E8EDF2;
+    -fx-background-radius: 5px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-radius: 5px;
+    -fx-font-size: 12px;
+    -fx-text-fill: #243746;
+    -fx-background-insets: 0;
+}
+
+.submitted-request-text .content {
+    -fx-background-color: #E8EDF2;
+    -fx-background-radius: 5px;
+    -fx-background-insets: 0;
+}
+
+/* Edit description popup text area */
+.edit-description-text {
+    -fx-background-color: #E8EDF2;
+    -fx-background-radius: 5px;
+    -fx-border-color: #D6DEE6;
+    -fx-border-radius: 5px;
+    -fx-font-size: 12px;
+    -fx-text-fill: #243746;
+    -fx-background-insets: 0;
+}
+
+.edit-description-text .content {
+    -fx-background-color: #E8EDF2;
+    -fx-background-radius: 5px;
+    -fx-background-insets: 0;
+}
+
+.edit-description-text:focused {
+    -fx-border-color: #008C95;
 }
 
 /* Request dropdown placeholders */
