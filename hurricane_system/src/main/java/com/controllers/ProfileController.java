@@ -190,6 +190,8 @@ public class ProfileController {
         ComboBox<PetType> typeList = new ComboBox<>();
         typeList.getItems().addAll(PetType.values());
         typeList.setPromptText("Select Pet Type");
+        typeList.setMaxWidth(Double.MAX_VALUE);
+        typeList.getStyleClass().addAll("request-dropdown", "pet-type-dropdown");
 
         Button cancel = new Button("Cancel");
         cancel.setOnAction(e -> App.closePopup());
@@ -202,7 +204,7 @@ public class ProfileController {
             addPersonCard(petsBox, addPetButton, dependent);
             App.closePopup();
         });
-        App.showPopup("Add Pets", new VBox(8, new Label("Name"), nameField, new Label("Age"), typeList), cancel, save);
+        App.showPopup("Add Pets", new VBox(8, new Label("Name"), nameField, new Label("Pet Type"), typeList), cancel, save);
     }
 
         /**
@@ -212,15 +214,8 @@ public class ProfileController {
          * @param person the person or pet being displayed
          */
         private void addPersonCard(HBox box, Button addButton, Person person) {
-            String imagePath;
+            Image image = new Image(getClass().getResourceAsStream("/images/login/profile.png"));
 
-            if (box == petsBox) {
-                imagePath = "/images/shelter/paw.png";
-            } else {
-                imagePath = "/images/login/profile.png";
-            }
-
-            Image image = new Image(getClass().getResourceAsStream(imagePath));
             ImageView icon = new ImageView(image);
             icon.setFitHeight(18);
             icon.setFitWidth(18);
@@ -238,14 +233,28 @@ public class ProfileController {
             box.getChildren().add(box.getChildren().indexOf(addButton), card);
         }
 
+    /**
+     * Creates a card displaying a pet.
+     * @param box the container displaying the pet cards
+     * @param addButton the button used to add a pet
+     * @param pet the pet being displayed
+     */
     private void addPersonCard(HBox box, Button addButton, Pet pet) {
+        Image image = new Image(getClass().getResourceAsStream("/images/shelter/paw.png"));
+        ImageView icon = new ImageView(image);
+        icon.setFitHeight(18);
+        icon.setFitWidth(18);
+        icon.setPreserveRatio(true);
+
         Label name = new Label(pet.getName());
         name.getStyleClass().add("profile-member-name");
-        Label age = new Label("Age " + pet.getPetType());
-        age.getStyleClass().add("profile-member-age");
 
-        VBox card = new VBox(2, name, age);
+        Label type = new Label(pet.getPetType().toString());
+        type.getStyleClass().add("profile-member-age");
+
+        VBox card = new VBox(3, icon, name, type);
         card.getStyleClass().add("profile-member");
+
         box.getChildren().add(box.getChildren().indexOf(addButton), card);
     }
 

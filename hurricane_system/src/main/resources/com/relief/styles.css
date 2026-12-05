@@ -1029,6 +1029,38 @@
     -fx-background-color: #DDECF5;
 }
 
+/* Pet type dropdown */
+.pet-type-dropdown {
+    -fx-min-height: 33px;
+    -fx-background-insets: 0;
+    -fx-cursor: hand;
+}
+
+.pet-type-dropdown > .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.pet-type-dropdown > .arrow-button > .arrow {
+    -fx-background-color: #123F67;
+}
+
+.pet-type-dropdown .combo-box-popup .list-view {
+    -fx-background-color: white;
+    -fx-border-color: #D6DEE6;
+}
+
+.pet-type-dropdown .combo-box-popup .list-cell {
+    -fx-background-color: white;
+    -fx-text-fill: #243746;
+    -fx-padding: 7px;
+}
+
+.pet-type-dropdown .combo-box-popup .list-cell:hover,
+.pet-type-dropdown .combo-box-popup .list-cell:selected {
+    -fx-background-color: #DDECF5;
+    -fx-text-fill: #123F67;
+}
+
 /* Checkbox appearance */
 .volunteer-checkbox .box {
     -fx-background-color: white;
