@@ -202,6 +202,40 @@ public class HurricaneReliefSystemTest {
     }
 
     @Test
+    public void testVolunteerCannotAcceptASecondActiveRequest() {
+        loginTestUser();
+        Request firstRequest = facade.submitReliefRequest(
+                EnumSet.of(RequestType.ESSENTIAL_SUPPLIES),
+                false,
+                TEST_LOCATION,
+                "Need blankets");
+        Request secondRequest = facade.submitReliefRequest(
+                EnumSet.of(RequestType.ESSENTIAL_SUPPLIES),
+                false,
+                TEST_LOCATION,
+                "Need water");
+        createdRequests.add(firstRequest);
+        createdRequests.add(secondRequest);
+        facade.logout(false);
+
+        User volunteer = facade.createAccount(
+                "Active", "Volunteer", "test-password", "5555553333",
+                TEST_LOCATION);
+        createdUsers.add(volunteer);
+        facade.login("5555553333", "test-password");
+        facade.becomeVolunteer();
+
+        assertTrue(facade.respondToRequest(firstRequest));
+        assertTrue(facade.hasActiveAssignment());
+        assertFalse(facade.respondToRequest(secondRequest));
+        assertFalse(secondRequest.getResponders().contains(volunteer));
+
+        assertTrue(facade.withdrawFromRequest(firstRequest));
+        assertFalse(facade.hasActiveAssignment());
+        assertTrue(facade.respondToRequest(secondRequest));
+    }
+
+    @Test
     public void testFindVolunteerOpportunities() {
         loginTestUser();
         Request request = facade.submitReliefRequest(EnumSet.of(RequestType.ESSENTIAL_SUPPLIES), false, TEST_LOCATION, "Need water");

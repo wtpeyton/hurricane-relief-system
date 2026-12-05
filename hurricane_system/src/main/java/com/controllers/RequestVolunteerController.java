@@ -174,16 +174,23 @@ public class RequestVolunteerController {
         statusLabel.setText(formatStatus(
                 currentRequest.getStatus().name()));
 
-        setVolunteerAssigned(isAssignedToCurrentUser());
+        boolean assigned = isAssignedToCurrentUser();
+        setVolunteerAssigned(assigned);
 
         boolean closed = currentRequest.getStatus() == RequestStatus.CLOSED;
-        editStatusButton.setVisible(isAssignedToCurrentUser() && !closed);
-        editStatusButton.setManaged(isAssignedToCurrentUser() && !closed);
+        boolean hasAnotherActiveAssignment =
+                !assigned && system.hasActiveAssignment();
+        editStatusButton.setVisible(assigned && !closed);
+        editStatusButton.setManaged(assigned && !closed);
         secondaryButton.setDisable(
-                closed || system.getCurrentUser() == null);
+                closed
+                        || system.getCurrentUser() == null
+                        || hasAnotherActiveAssignment);
 
         if (closed) {
             secondaryButton.setText("Request Closed");
+        } else if (hasAnotherActiveAssignment) {
+            secondaryButton.setText("Active Assignment");
         }
     }
 
@@ -202,6 +209,14 @@ public class RequestVolunteerController {
         }
 
         boolean assigned = isAssignedToCurrentUser();
+        if (!assigned && system.hasActiveAssignment()) {
+            new Alert(Alert.AlertType.WARNING,
+                    "You already have an active request assignment.")
+                    .showAndWait();
+            refreshAssignmentState();
+            return;
+        }
+
         boolean updated = assigned
                 ? system.withdrawFromRequest(currentRequest)
                 : system.respondToRequest(currentRequest);
