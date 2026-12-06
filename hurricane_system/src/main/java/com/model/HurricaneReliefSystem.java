@@ -101,7 +101,12 @@ public class HurricaneReliefSystem {
 
         userList = UserList.getInstance();
         currentUser = userList.addGuest();
-        return currentUser != null;
+        if (currentUser == null) return false;
+
+        currentHurricane = DataLoader.getHurricane();
+        requestList = RequestList.getInstance();
+        shelterList = ShelterList.getInstance();
+        return true;
     }
 
     /**
@@ -110,12 +115,18 @@ public class HurricaneReliefSystem {
      */
     public boolean logout(boolean saveData) {
         if (currentUser != null) {
+            User loggedOutUser = currentUser;
             currentUser = null;
+            if (!loggedOutUser.hasPermission(Permission.REGISTERED_USER)) {
+                userList.removeUser(loggedOutUser);
+            }
             if (saveData) {
                 userList.saveUsers();
                 requestList.saveRequests();
                 shelterList.saveShelters();
-                currentHurricane.saveHurricane();
+                if (currentHurricane != null) {
+                    currentHurricane.saveHurricane();
+                }
             }
             return true;
         }
