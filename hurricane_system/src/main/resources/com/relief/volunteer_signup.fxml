@@ -10,7 +10,7 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER"
+<VBox alignment="TOP_CENTER"
       prefHeight="600.0"
       prefWidth="300.0"
       spacing="18.0"
@@ -44,7 +44,9 @@
                      maxWidth="Infinity"
                      styleClass="volunteer-checkbox" />
 
-            <VBox spacing="5.0">
+            <VBox spacing="5.0"
+               visible="${hasMedicalCredentialsCheckBox.selected}"
+               managed="${hasMedicalCredentialsCheckBox.selected}">
                <Label fx:id="credentialsLabel"
                         maxWidth="Infinity"
                         styleClass="volunteer-section-title"
@@ -74,7 +76,7 @@
         <Insets bottom="20.0"
                 left="20.0"
                 right="20.0"
-                top="20.0" />
+                top="100.0" />
     </padding>
 
     <stylesheets>

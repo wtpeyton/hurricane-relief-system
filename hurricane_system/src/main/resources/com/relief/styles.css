@@ -1076,11 +1076,27 @@
     -fx-border-color: #008C95;
     -fx-border-radius: 3px;
     -fx-border-width: 1px;
+    -fx-padding: 3px;
 }
 
 /* Selected checkbox */
 .volunteer-checkbox:selected .box {
     -fx-background-color: #008C95;
+}
+
+.volunteer-checkbox .mark {
+    -fx-padding: 6px;
+}
+
+/* White check mark */
+.volunteer-checkbox:selected .mark {
+    -fx-background-color: transparent;
+    -fx-shape: null;
+    -fx-background-image: url("../../images/volunteer/checkWhite.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+    -fx-background-size: 12px 12px;
+    -fx-padding: 6px;
 }
 
 /* Volunteer medical credentials checkbox */
