@@ -75,6 +75,11 @@ public class DataLoader extends DataConstants {
 
                 UUID requestId = UUID.fromString((String) requestJson.get(REQUEST_ID));
                 User requester = UserList.getInstance().getUser(UUID.fromString((String) requestJson.get(REQUEST_REQUESTER)));
+                if (requester == null) {
+                    System.err.println("Skipping request " + requestId
+                            + " because its requester no longer exists.");
+                    continue;
+                }
                 ArrayList<User> responders = getResponders((JSONArray) requestJson.get(REQUEST_RESPONDERS));
                 Instant createdAt = Instant.parse((String) requestJson.get(REQUEST_CREATED_AT));
                 int priority = ((Long) requestJson.get(REQUEST_PRIORITY)).intValue();
@@ -254,8 +259,14 @@ public class DataLoader extends DataConstants {
     private static ArrayList<User> getResponders(JSONArray respondersArray) {
         ArrayList<User> responders = new ArrayList<User>();
         for (Object responderObj : respondersArray) {
-            User shelterAdmin = UserList.getInstance().getUser(UUID.fromString((String) responderObj));
-            responders.add(shelterAdmin);
+            UUID responderId = UUID.fromString((String) responderObj);
+            User responder = UserList.getInstance().getUser(responderId);
+            if (responder != null) {
+                responders.add(responder);
+            } else {
+                System.err.println("Ignoring request responder that no longer exists: "
+                        + responderId);
+            }
         }
         return responders;
     }

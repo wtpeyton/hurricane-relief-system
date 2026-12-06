@@ -63,6 +63,24 @@ public class DataLoaderTest {
     }
 
     @Test
+    public void testRequestRespondersExistAndTargetUserLoads() {
+        java.util.ArrayList<User> users = DataLoader.getUsers();
+        User target = users.stream()
+                .filter(user -> "1235550001".equals(user.getPhoneNumber()))
+                .findFirst()
+                .orElse(null);
+
+        assertNotNull(target);
+        assertEquals("Password1234", target.getPassword());
+
+        for (Request request : DataLoader.getRequests()) {
+            for (User responder : request.getResponders()) {
+                assertNotNull(responder);
+            }
+        }
+    }
+
+    @Test
     public void testGetShelters() {
         UserList users = UserList.getInstance();
 

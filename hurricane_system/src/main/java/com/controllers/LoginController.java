@@ -72,8 +72,14 @@ public class LoginController {
     void login(ActionEvent event) throws IOException {
         String phoneNumber = phoneNumberField.getText();
         String password = passwordField.getText();
-        if(HurricaneReliefSystem.getInstance().login(phoneNumber, password)){
-            App.setRoot("main");
+        HurricaneReliefSystem system = HurricaneReliefSystem.getInstance();
+        if(system.login(phoneNumber, password)){
+            try {
+                App.setRoot("main");
+            } catch (IOException e) {
+                system.logout(false);
+                throw e;
+            }
         } else {
             showError("Invalid credentials.");
         }

@@ -236,7 +236,7 @@ public class VolunteerController {
         }
 
         return request.getResponders().stream().anyMatch(
-                responder -> responder.getUserId().equals(
+                responder -> responder != null && responder.getUserId().equals(
                         currentUser.getUserId()));
     }
     /**

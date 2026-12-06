@@ -64,7 +64,7 @@ public class DataWriterTest {
                     EnumSet.of(Permission.REGISTERED_USER), EnumSet.noneOf(Credential.class),
                     new ArrayList<ReliefResource>());
             user.addDependent(new Person("Taylor", 9));
-            user.addPet(new Pet("Milo", PetType.KANINE));
+            user.addPet(new Pet("Milo", PetType.CANINE));
 
             assertTrue(DataWriter.saveUsers(new ArrayList<User>(List.of(user))));
 
@@ -74,7 +74,7 @@ public class DataWriterTest {
             assertEquals(9, loadedUser.getDependents().get(0).getAge());
             assertEquals(1, loadedUser.getPets().size());
             assertEquals("Milo", loadedUser.getPets().get(0).getName());
-            assertEquals(PetType.KANINE, loadedUser.getPets().get(0).getPetType());
+            assertEquals(PetType.CANINE, loadedUser.getPets().get(0).getPetType());
         } finally {
             DataWriter.saveUsers(temp);
         }
