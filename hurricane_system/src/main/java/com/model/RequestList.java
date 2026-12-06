@@ -151,7 +151,7 @@ public class RequestList implements Iterable<Request> {
      * @return the requests ordered from closest to farthest
      */
     public ArrayList<Request> findRequestsByDistance(Address location, ArrayList<Request> requests) {
-        return MapTools.getInstance().sortByDrivingTime(location, requests, Request::getLocation);
+        return MapTools.getInstance().sortByDrivingDistance(location, requests, Request::getLocation);
     }
 
     /**
@@ -203,19 +203,20 @@ public class RequestList implements Iterable<Request> {
     }
 
     /**
-     * Finds requests available for a volunteer to accept/respond to
+     * Finds available requests for a volunteer, ordered from closest to farthest.
      * @param volunteer the volunteer user
-     * @return the requests available for the volunteer to respond to
+     * @param requests the requests to search
+     * @return the available requests sorted by driving distance
      */
     public ArrayList<Request> findVolunteerRequests(User volunteer, ArrayList<Request> requests) {
         ArrayList<Request> results = new ArrayList<Request>();
-        
+
         for (Request request : requests) {
             if (request.getStatus() == RequestStatus.SUBMITTED) {
                 results.add(request);
             }
         }
-        return results;
+        return findRequestsByDistance(volunteer.getLocation(), results);
     }
 
     /**
