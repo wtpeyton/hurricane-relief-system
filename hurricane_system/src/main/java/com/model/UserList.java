@@ -167,10 +167,21 @@ public class UserList implements Iterable<User> {
         return true;
     }
 
+    /**
+     * Updates the user's phone number if it is valid and unique.
+     * @param user the user to update
+     * @param newPhoneNumber the new phone number
+     * @return true if the phone number was successfully updated
+     */
     public boolean updatePhoneNumber(User user, String newPhoneNumber) {
-        if (user == null || !UserValidator.isValidPhoneNumber(newPhoneNumber) || doesUserExist(newPhoneNumber)) {
+        if (user == null || !UserValidator.isValidPhoneNumber(newPhoneNumber)) {
             return false;
         }
+
+        if (!newPhoneNumber.equals(user.getPhoneNumber()) && doesUserExist(newPhoneNumber)) {
+            return false;
+        }
+
         user.setPhoneNumber(newPhoneNumber);
         return true;
     }

@@ -1445,3 +1445,10 @@
     -fx-effect: dropshadow(gaussian,
         rgba(0, 0, 0, 0.18), 4, 0, 0, 2);
 }
+
+/* Profile validation error messages */
+.popup-content .profile-error-label {
+    -fx-text-fill: #9B2434;
+    -fx-font-size: 11px;
+    -fx-wrap-text: true;
+}

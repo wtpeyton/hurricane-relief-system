@@ -98,15 +98,37 @@ public class ProfileController {
     }
 
     /**
-    * Opens a popup to edit the current user's first name and updates
-    * the profile label when saved.
-    *
-    * @throws IOException if the popup cannot be loaded
-    */
+     * Creates an error label for profile editing popups.
+     * @return the error label
+     */
+    private Label createErrorLabel() {
+        Label error = new Label();
+        error.getStyleClass().add("profile-error-label");
+        error.setWrapText(true);
+        error.setVisible(false);
+        error.setManaged(false);
+        return error;
+    }
+
+    /**
+     * Displays a validation error in the popup.
+     * @param error the error label
+     * @param message the message to display
+     */
+    private void showError(Label error, String message) {
+        error.setText(message);
+        error.setVisible(true);
+        error.setManaged(true);
+    }
+
+    /**
+     * Opens a popup to edit the current user's first name.
+     * @throws IOException if the popup cannot be loaded
+     */
     @FXML
     private void editFirstName() throws IOException {
-        // Handle edit first name action
         TextField field = new TextField(firstNameLabel.getText());
+        Label error = createErrorLabel();
 
         Button cancel = new Button("Cancel");
         cancel.setOnAction(e -> App.closePopup());
@@ -115,13 +137,20 @@ public class ProfileController {
         save.setOnAction(e -> {
             User user = HurricaneReliefSystem.getInstance().getCurrentUser();
             UserList userList = HurricaneReliefSystem.getInstance().getUserList();
+
             if (userList.updateFirstName(user, field.getText())) {
                 firstNameLabel.setText(field.getText());
                 App.closePopup();
+            } else {
+                showError(error, "Please enter a valid first name.");
             }
         });
-        App.showPopup("Edit First Name", new VBox(8, new Label("First name"), field), cancel, save);
+
+        App.showPopup("Edit First Name",
+                new VBox(8, new Label("First name"), field, error),
+                cancel, save);
     }
+
    /**
     * Opens a popup to edit the current user's last name and updates
     * the profile label when saved.
@@ -132,6 +161,7 @@ public class ProfileController {
     private void editLastName() throws IOException{
         // Handle edit last name action
         TextField field = new TextField(lastNameLabel.getText());
+        Label error = createErrorLabel();
 
         Button cancel = new Button("Cancel");
         cancel.setOnAction(e -> App.closePopup());
@@ -143,9 +173,11 @@ public class ProfileController {
             if (userList.updateLastName(user, field.getText())) {
                 lastNameLabel.setText(field.getText());
                 App.closePopup();
+            } else {
+                showError(error, "Please enter a valid last name.");
             }
         });
-        App.showPopup("Edit Last Name", new VBox(8, new Label("Last name"), field), cancel, save);
+        App.showPopup("Edit Last Name", new VBox(8, new Label("Last name"), field, error), cancel, save);
     }
 
     /**
@@ -157,6 +189,7 @@ public class ProfileController {
     @FXML
     private void editAddress() throws IOException{
         TextField field = new TextField(addressLabel.getText());
+        Label error = createErrorLabel();
 
         Button cancel = new Button("Cancel");
         cancel.setOnAction(e -> App.closePopup());
@@ -167,21 +200,25 @@ public class ProfileController {
             UserList userList = HurricaneReliefSystem.getInstance().getUserList();
             try {
                 Address newAddress = Address.parse(field.getText());
+
                 if (userList.updateAddress(user, newAddress)) {
                     addressLabel.setText(field.getText());
                     App.closePopup();
+                } else {
+                    showError(error, "Please enter a valid address.");
                 }
             } catch (IllegalArgumentException ex) {
-                
+                showError(error, "Enter a street, city, state, and 5-digit ZIP code.");
             }
         });
-        App.showPopup("Edit Address", new VBox(8, new Label("Address"), field), cancel, save);
+        App.showPopup("Edit Address", new VBox(8, new Label("Address"), field, error), cancel, save);
     }
 
     @FXML
     private void editPhoneNumber() throws IOException{
         // Handle edit phone number action
         TextField field = new TextField(phoneNumberLabel.getText());
+        Label error = createErrorLabel();
 
         Button cancel = new Button("Cancel");
         cancel.setOnAction(e -> App.closePopup());
@@ -193,9 +230,11 @@ public class ProfileController {
             if (userList.updatePhoneNumber(user, field.getText())) {
                 phoneNumberLabel.setText(field.getText());
                 App.closePopup();
+            } else {
+                showError(error, "Enter a unique 10-digit phone number.");
             }
         });
-        App.showPopup("Edit Phone Number", new VBox(8, new Label("Phone Number"), field), cancel, save);
+        App.showPopup("Edit Phone Number", new VBox(8, new Label("Phone Number"), field, error), cancel, save);
     }
     /**
     * Opens a popup to edit the current user's password and updates
@@ -207,6 +246,7 @@ public class ProfileController {
     private void editPassword() throws IOException{
         // Handle edit password action
         TextField field = new TextField(HurricaneReliefSystem.getInstance().getCurrentUser().getPassword());
+        Label error = createErrorLabel();
 
         Button cancel = new Button("Cancel");
         cancel.setOnAction(e -> App.closePopup());
@@ -216,10 +256,13 @@ public class ProfileController {
             User user = HurricaneReliefSystem.getInstance().getCurrentUser();
             UserList userList = HurricaneReliefSystem.getInstance().getUserList();
             if (userList.updatePassword(user, field.getText())) {
+                passwordLabel.setText("•".repeat(field.getText().length()));
                 App.closePopup();
+            } else {
+                showError(error, "Password cannot be empty.");
             }
         });
-        App.showPopup("Edit Password", new VBox(8, new Label("Password"), field), cancel, save);
+        App.showPopup("Edit Password", new VBox(8, new Label("Password"), field, error), cancel, save);
     }
     /**
     * Opens a popup to enter a dependent's name and age, then adds the
