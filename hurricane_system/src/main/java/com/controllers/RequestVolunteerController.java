@@ -303,7 +303,21 @@ public class RequestVolunteerController {
 
             HBox step = new HBox(8);
             step.setAlignment(Pos.TOP_LEFT);
-            step.getChildren().addAll(number, instruction);
+
+            // Display a location icon for the arrival instruction
+            if (directions[i].startsWith("Arrive")) {
+                ImageView locationIcon = new ImageView(new Image(
+                        getClass().getResourceAsStream(
+                                "/images/shelter/location.png")));
+                locationIcon.setFitWidth(13);
+                locationIcon.setFitHeight(13);
+                locationIcon.setPreserveRatio(true);
+
+                step.getChildren().addAll(locationIcon, instruction);
+            } else {
+                step.getChildren().addAll(number, instruction);
+            }
+
             directionsContainer.getChildren().add(step);
         }
     }

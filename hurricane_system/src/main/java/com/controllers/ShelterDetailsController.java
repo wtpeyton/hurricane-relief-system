@@ -12,6 +12,9 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.geometry.Pos;
 import javafx.concurrent.Task;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+
 /**
  * 
  * ShelterDetailsController manages the display of detailed information about a selected shelter, including its name, address, available space, pet policy, medical aid, accessibility, supplies, and driving directions from the user's location.
@@ -141,7 +144,20 @@ public class ShelterDetailsController {
 
             HBox step = new HBox(8);
             step.setAlignment(Pos.TOP_LEFT);
-            step.getChildren().addAll(number, instruction);
+
+            // Display a location icon for the arrival instruction
+            if (directions[i].startsWith("Arrive")) {
+                ImageView locationIcon = new ImageView(new Image(
+                        getClass().getResourceAsStream(
+                                "/images/shelter/location.png")));
+                locationIcon.setFitWidth(13);
+                locationIcon.setFitHeight(13);
+                locationIcon.setPreserveRatio(true);
+
+                step.getChildren().addAll(locationIcon, instruction);
+            } else {
+                step.getChildren().addAll(number, instruction);
+            }
 
             directionsContainer.getChildren().add(step);
         }
