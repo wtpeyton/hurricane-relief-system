@@ -185,14 +185,18 @@
                                     visible="false"
                                     managed="false"
                                     HBox.hgrow="ALWAYS"
-                                    styleClass="button,request-assignment-button" />
+                                    styleClass="button,request-assignment-button"
+                                    minWidth="0.0"
+                                    prefWidth="150.0" />
 
                             <Button fx:id="secondaryButton"
                                     text="Accept Request"
                                     onAction="#toggleAssignment"
                                     maxWidth="Infinity"
                                     HBox.hgrow="ALWAYS"
-                                    styleClass="button,request-assignment-button" />
+                                    styleClass="button,request-assignment-button"
+                                    minWidth="0.0"
+                                    prefWidth="150.0" />
                         </children>
                     </HBox>
 

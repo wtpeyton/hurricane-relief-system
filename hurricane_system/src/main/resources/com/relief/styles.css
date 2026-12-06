@@ -845,6 +845,12 @@
     -fx-alignment: center;
 }
 
+/* Request details screen */
+.request-details-content {
+    -fx-padding: 12px 20px 20px 20px;
+    -fx-spacing: 12px;
+}
+
 /* Request information card */
 .request-details-card {
     -fx-background-color: #F5F5F5;
