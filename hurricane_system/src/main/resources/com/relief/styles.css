@@ -67,7 +67,9 @@
     -fx-content-display: top;
     -fx-graphic-text-gap: 6px;
     -fx-alignment: center;
+    -fx-text-alignment: center;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.18), 4, 0, 0, 2);
+    -fx-line-spacing: 2px;
 }
 
 /* Volunteer dashboard action buttons */

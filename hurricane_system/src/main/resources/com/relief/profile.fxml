@@ -212,10 +212,12 @@
                                 styleClass="action-button"
                                 onAction="#viewCredentials"
                                 prefWidth="120.0"
-                                prefHeight="80.0"
+                                prefHeight="100.0"
+                                minHeight="100.0"
                                 minWidth="0.0"
                                 maxWidth="Infinity"
-                                HBox.hgrow="ALWAYS">
+                                HBox.hgrow="ALWAYS"
+                                wrapText="true">
                             <graphic>
                                 <ImageView fitHeight="30.0"
                                            fitWidth="30.0"
@@ -232,10 +234,12 @@
                                 styleClass="action-button"
                                 onAction="#viewEquipment"
                                 prefWidth="120.0"
-                                prefHeight="80.0"
+                                prefHeight="100.0"
+                                minHeight="100.0"
                                 minWidth="0.0"
                                 maxWidth="Infinity"
-                                HBox.hgrow="ALWAYS">
+                                HBox.hgrow="ALWAYS"
+                                wrapText="true">
                             <graphic>
                                 <ImageView fitHeight="30.0"
                                            fitWidth="30.0"
