@@ -5,7 +5,7 @@ package com.model;
  * PetType enumeration for the type of pet.
  */
 public enum PetType {
-    KANINE,
+    CANINE,
     FELINE,
     AVIAN,
     AQUATIC,
