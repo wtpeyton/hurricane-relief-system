@@ -294,15 +294,20 @@ public class RequestVolunteerController {
         for (int i = 0; i < directions.length; i++) {
             Label number = new Label((i + 1) + ".");
             number.getStyleClass().add("direction-number");
+            number.setMinWidth(24);
+            number.setPrefWidth(24);
+            number.setMaxWidth(24);
 
             Label instruction = new Label(directions[i]);
             instruction.getStyleClass().add("direction-text");
             instruction.setWrapText(true);
+            instruction.setMinWidth(0);
             instruction.setMaxWidth(Double.MAX_VALUE);
             HBox.setHgrow(instruction, Priority.ALWAYS);
 
             HBox step = new HBox(8);
             step.setAlignment(Pos.TOP_LEFT);
+            step.setMaxWidth(Double.MAX_VALUE);
 
             // Display a location icon for the arrival instruction
             if (directions[i].startsWith("Arrive")) {
@@ -313,7 +318,12 @@ public class RequestVolunteerController {
                 locationIcon.setFitHeight(13);
                 locationIcon.setPreserveRatio(true);
 
-                step.getChildren().addAll(locationIcon, instruction);
+                HBox marker = new HBox(locationIcon);
+                marker.setMinWidth(24);
+                marker.setPrefWidth(24);
+                marker.setMaxWidth(24);
+
+                step.getChildren().addAll(marker, instruction);
             } else {
                 step.getChildren().addAll(number, instruction);
             }
