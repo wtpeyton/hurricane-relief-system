@@ -209,9 +209,8 @@ public class RequestVolunteerController {
      * Shows and loads directions when a request requires travel.
      */
     private void updateDirectionsVisibility() {
-        RequestStatus status = currentRequest.getStatus();
-        boolean showDirections = status == RequestStatus.EN_ROUTE
-                || status == RequestStatus.AWAITING_ADDITIONAL_ASSISTANCE;
+        boolean showDirections = isAssignedToCurrentUser()
+                && currentRequest.getStatus() != RequestStatus.COMPLETED;
 
         directionsSection.setVisible(showDirections);
         directionsSection.setManaged(showDirections);
