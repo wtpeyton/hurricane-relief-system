@@ -7,6 +7,7 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.stream.Collectors;
 
+import com.model.Hurricane;
 import com.model.HurricaneReliefSystem;
 import com.model.Permission;
 import com.model.Request;
@@ -40,6 +41,15 @@ public class HomeController {
     private VBox singleRequestContainer;
 
     @FXML
+    private Label hurricaneNameLabel;
+
+    @FXML
+    private Label hurricaneStatusLabel;
+
+    @FXML
+    private Label hurricaneZipCodesLabel;
+
+    @FXML
     private void requestHelp() throws IOException {
         App.navigateTo("request_help");
     }
@@ -56,20 +66,58 @@ public class HomeController {
 
         if (currentUser == null || !currentUser.hasPermission(Permission.REGISTERED_USER)) {
             greetingLabel.setText("Hello, Guest");
+        } else {
+            String firstName = currentUser.getFirstName();
+            greetingLabel.setText("Hello, " + (firstName.isBlank() ? "User" : firstName));
         }
 
-        String firstName = currentUser.getFirstName();
-        greetingLabel.setText("Hello, " + (firstName.isBlank() ? "User" : firstName));
-        
+        loadHurricaneInformation(system);
         loadMyRequests(system);
         myRequestsContainer.sceneProperty().addListener(
         (observable, oldScene, newScene) -> {
         if (newScene != null) {
+            loadHurricaneInformation(system);
             loadMyRequests(system);
         }
         }   
         );
     }
+
+    /**
+     * Loads the current hurricane details into the home screen warning card.
+     *
+     * @param system the system containing the current hurricane
+     */
+    private void loadHurricaneInformation(HurricaneReliefSystem system) {
+        Hurricane hurricane = system.getCurrentHurricane();
+        if (hurricane == null) {
+            hurricaneNameLabel.setText("Hurricane information unavailable");
+            hurricaneStatusLabel.setText("");
+            hurricaneZipCodesLabel.setText("");
+            return;
+        }
+
+        hurricaneNameLabel.setText(hurricane.getName());
+        hurricaneStatusLabel.setText(
+                (hurricane.isActive() ? "Active" : "Inactive")
+                        + " \u2022 "
+                        + formatHurricaneStatus(hurricane.getStatus().name()));
+
+        String zipCodes = String.join(", ", hurricane.getAffectedZipCodes());
+        hurricaneZipCodesLabel.setText("Affected ZIP Codes: "
+                + (zipCodes.isEmpty() ? "None" : zipCodes));
+    }
+
+    private String formatHurricaneStatus(String status) {
+        if ("TROPICAL_STORM".equals(status)) {
+            return "Tropical Storm";
+        }
+        if (status.startsWith("CATEGORY_")) {
+            return "Category " + formatStatus(status.substring("CATEGORY_".length()));
+        }
+        return formatStatus(status);
+    }
+
     /**
      * Checks for the current user in the system, logging in as a guest if no user is currently logged in.
      * @param system the hurricane relief system
