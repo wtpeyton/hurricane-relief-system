@@ -69,6 +69,13 @@ public class ProfileController {
         phoneNumberLabel.setText(currentUser.getPhoneNumber());
         accountTypeLabel.setText(selectHighestPermission(currentUser.getPermissions()));
 
+        for (Person dependent : currentUser.getDependents()) {
+            addPersonCard(dependentsBox, addDependentButton, dependent);
+        }
+        for (Pet pet : currentUser.getPets()) {
+            addPersonCard(petsBox, addPetButton, pet);
+        }
+
         boolean isVolunteer = currentUser.getPermissions().contains(Permission.VOLUNTEER)
                 || currentUser.getPermissions().contains(Permission.MEDICAL_VOLUNTEER)
                 || currentUser.getPermissions().contains(

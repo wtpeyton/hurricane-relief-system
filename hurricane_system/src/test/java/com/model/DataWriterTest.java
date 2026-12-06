@@ -52,6 +52,33 @@ public class DataWriterTest {
         assertEquals(2, adaUser.getEquipment().get(0).getQuantity());
         DataWriter.saveUsers(temp);
     }
+
+    @Test
+    public void testSaveUsersWithDependentsAndPets() {
+        ArrayList<User> temp = DataLoader.getUsers();
+        try {
+            User user = new User(
+                    UUID.fromString("46ec8cfe-c556-4071-b7bd-c8c37a1f82a3"),
+                    new Address("701 Sumter Street", "Columbia", "SC", "29208"),
+                    "Ada", "Lovelace", "password123", "8035550100",
+                    EnumSet.of(Permission.REGISTERED_USER), EnumSet.noneOf(Credential.class),
+                    new ArrayList<ReliefResource>());
+            user.addDependent(new Person("Taylor", 9));
+            user.addPet(new Pet("Milo", PetType.KANINE));
+
+            assertTrue(DataWriter.saveUsers(new ArrayList<User>(List.of(user))));
+
+            User loadedUser = DataLoader.getUsers().get(0);
+            assertEquals(1, loadedUser.getDependents().size());
+            assertEquals("Taylor", loadedUser.getDependents().get(0).getName());
+            assertEquals(9, loadedUser.getDependents().get(0).getAge());
+            assertEquals(1, loadedUser.getPets().size());
+            assertEquals("Milo", loadedUser.getPets().get(0).getName());
+            assertEquals(PetType.KANINE, loadedUser.getPets().get(0).getPetType());
+        } finally {
+            DataWriter.saveUsers(temp);
+        }
+    }
     /**
      * Tests if requests are saved correctly 
      */

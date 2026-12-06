@@ -26,6 +26,12 @@ public abstract class DataConstants {
     protected static final String USER_PERMISSIONS = "permissions";
     protected static final String USER_CREDENTIALS = "credentials";
     protected static final String USER_EQUIPMENT = "equipment";
+    protected static final String USER_DEPENDENTS = "dependents";
+    protected static final String USER_PETS = "pets";
+    protected static final String PERSON_NAME = "name";
+    protected static final String PERSON_AGE = "age";
+    protected static final String PET_NAME = "name";
+    protected static final String PET_TYPE = "pet_type";
 
     // Hurricane JSON keys
     protected static final String HURRICANE_ID = "hurricane_id";
