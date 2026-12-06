@@ -8,12 +8,14 @@ import com.model.*;
 import com.relief.App;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.geometry.Pos;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import com.location.Address;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Button;
 import javafx.scene.control.ToggleButton;
@@ -75,6 +77,18 @@ public class FindShelterController {
             name.getStyleClass().add("shelter-card-title");
             name.setWrapText(true);
 
+            Region titleSpacer = new Region();
+            HBox.setHgrow(titleSpacer, Priority.ALWAYS);
+
+            Label distance = new Label();
+            distance.getStyleClass().add("shelter-card-distance");
+            distance.setMinWidth(Region.USE_PREF_SIZE);
+            HBox titleRow = new HBox(4, name, titleSpacer, distance);
+            titleRow.setAlignment(Pos.CENTER_LEFT);
+            User currentUser = HurricaneReliefSystem.getInstance().getCurrentUser();
+            Address userLocation = currentUser == null ? null : currentUser.getLocation();
+            DistanceLabelUpdater.update(distance, userLocation, shelter.getLocation());
+
             // Shelter address
             Label address = new Label(String.valueOf(shelter.getLocation()));
             address.getStyleClass().add("shelter-card-text");
@@ -106,7 +120,7 @@ public class FindShelterController {
 
             // Shelter information
             VBox information = new VBox(5);
-            information.getChildren().addAll(name, address, spaces, medical, pets);
+            information.getChildren().addAll(titleRow, address, spaces, medical, pets);
             HBox.setHgrow(information, Priority.ALWAYS);
 
             // Arrow to shelter details

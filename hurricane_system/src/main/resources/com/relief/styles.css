@@ -413,6 +413,11 @@
     -fx-text-fill: #243746;
 }
 
+.shelter-card-distance {
+    -fx-font-size: 9px;
+    -fx-text-fill: #008C95;
+}
+
 /* Shelter card arrow */
 .shelter-card-arrow {
     -fx-font-size: 22px;

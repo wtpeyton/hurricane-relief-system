@@ -109,7 +109,7 @@ public class AvailableRequestsController {
                         .map(RequestType::toString)
                         .collect(Collectors.joining(", "));
 
-                addRequestCard(
+                Label distanceLabel = addRequestCard(
                         requestType,
                         "",
                         String.valueOf(request.getLocation()),
@@ -117,6 +117,11 @@ public class AvailableRequestsController {
 
                 HBox card = (HBox) requestsContainer.getChildren().get(
                         requestsContainer.getChildren().size() - 1);
+                DistanceLabelUpdater.update(
+                        distanceLabel,
+                        system.getCurrentUser() == null
+                                ? null : system.getCurrentUser().getLocation(),
+                        request.getLocation());
 
                 card.setOnMouseClicked(event -> openVolunteerRequest(request));
             }
@@ -135,8 +140,9 @@ public class AvailableRequestsController {
      * @param distance the distance to the request
      * @param address the location of the request
      * @param priorityScore the priority score of the request
+     * @return the card's distance label for asynchronous updates
      */
-    protected void addRequestCard(String requestType, String distance,
+    protected Label addRequestCard(String requestType, String distance,
             String address, String priorityScore) {
 
         Label typeLabel = new Label(requestType);
@@ -182,6 +188,7 @@ public class AvailableRequestsController {
         card.setAlignment(Pos.CENTER_LEFT);
 
         requestsContainer.getChildren().add(card);
+        return distanceLabel;
     }
 
     /**
