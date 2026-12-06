@@ -89,6 +89,23 @@ public class HurricaneReliefSystemTest {
     }
 
     @Test
+    public void testGuestLoginCanLogout() {
+        assertTrue(facade.loginAsGuest());
+        User guest = facade.getCurrentUser();
+
+        try {
+            assertNotNull(guest);
+            assertNotNull(facade.getCurrentHurricane());
+            assertTrue(facade.logout(false));
+            assertNull(facade.getCurrentUser());
+            assertFalse(facade.getUserList().removeUser(guest));
+        } finally {
+            facade.logout(false);
+            facade.getUserList().removeUser(guest);
+        }
+    }
+
+    @Test
     public void testInvalidAccountCreation() {
         assertNull(facade.createAccount(
             "Test", "User", "test-password", "not-a-phone", TEST_LOCATION
