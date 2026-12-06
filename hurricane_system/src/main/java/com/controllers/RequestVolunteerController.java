@@ -430,7 +430,8 @@ public class RequestVolunteerController {
         statusDropdown.getItems().addAll(
                 "En Route",
                 "In Progress",
-                "Awaiting Additional Assistance");
+                "Awaiting Additional Assistance",
+                "Completed");
 
         statusDropdown.setValue(
                 formatStatus(currentRequest.getStatus().name()));
