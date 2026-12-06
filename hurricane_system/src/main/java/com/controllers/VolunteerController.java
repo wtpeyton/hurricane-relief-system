@@ -122,8 +122,12 @@ public class VolunteerController {
         }
 
         if (requests.getChildren().isEmpty()) {
-            requests.getChildren().add(
-                    new Label("No completed requests."));
+            Button close = new Button("Close");
+            close.setOnAction(event -> App.closePopup());
+
+            App.showPopup("Completed Requests",
+                    new Label("No completed requests."), close);
+            return;
         }
 
         showRequestPopup("Completed Requests", requests);
