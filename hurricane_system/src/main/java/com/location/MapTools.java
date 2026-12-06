@@ -215,6 +215,42 @@ public class MapTools {
     }
 
     /**
+     * Sorts items by driving distance from an address, shortest first.
+     * Items whose distance cannot be calculated are placed at the end.
+     * @param from the address we are driving from
+     * @param items the items to sort
+     * @param addressOf gets the address an item is located at
+     * @return a new list sorted by driving distance
+     */
+    public <T> ArrayList<T> sortByDrivingDistance(Address from, List<T> items,
+                                                Function<T, Address> addressOf) {
+        ArrayList<T> sorted = new ArrayList<>(items);
+        if (from == null) {
+            return sorted;
+        }
+
+        Map<T, Double> distances = new IdentityHashMap<>();
+        for (T item : sorted) {
+            double distance = Double.MAX_VALUE;
+            try {
+                Address address = addressOf.apply(item);
+                if (address != null) {
+                    distance = getDrivingDistance(from, address);
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return new ArrayList<>(items);
+            } catch (IOException | RuntimeException e) {
+                System.err.println("Could not calculate distance: " + e.getMessage());
+            }
+            distances.put(item, distance);
+        }
+
+        sorted.sort((a, b) -> Double.compare(distances.get(a), distances.get(b)));
+        return sorted;
+    }
+
+    /**
      * Finds the shelter with the shortest driving time.
      * @param startingAddress The address we are driving from
      * @param shelters The list of shelters we are choosing from

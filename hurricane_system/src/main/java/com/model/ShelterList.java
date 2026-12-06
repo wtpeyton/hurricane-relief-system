@@ -93,7 +93,7 @@ public class ShelterList implements Iterable<Shelter>
      */
     public ArrayList<Shelter> findSheltersByDistance(Address location)
     {
-        return MapTools.getInstance().sortByDrivingTime(location, shelters, Shelter::getLocation);
+        return MapTools.getInstance().sortByDrivingDistance(location, shelters, Shelter::getLocation);
     }
 
     /**
