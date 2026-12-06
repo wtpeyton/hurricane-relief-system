@@ -164,18 +164,37 @@ public class VolunteerController {
         location.setGraphicTextGap(4);
 
         // Request status
-        String statusText = request.getStatus().name()
-                .toLowerCase().replace("_", " ");
+        Label status = new Label();
+        status.getStyleClass().add("my-request-status");
 
-        Label status = new Label(
-                Character.toUpperCase(statusText.charAt(0))
-                        + statusText.substring(1));
-        status.getStyleClass().add("volunteer-assignment-text");
+        switch (request.getStatus()) {
+            case SUBMITTED:
+                status.setText("Submitted");
+                status.getStyleClass().add("status-submitted");
+                break;
+            case EN_ROUTE:
+                status.setText("En Route");
+                status.getStyleClass().add("status-en-route");
+                break;
+            case IN_PROGRESS:
+                status.setText("In Progress");
+                status.getStyleClass().add("status-in-progress");
+                break;
+            case AWAITING_ADDITIONAL_ASSISTANCE:
+                status.setText("Awaiting Additional Assistance");
+                status.getStyleClass().add("status-awaiting-additional-assistance");
+                break;
+            case COMPLETED:
+                status.setText("Completed");
+                status.getStyleClass().add("status-closed");
+                break;
+            default:
+                status.setText(request.getStatus().toString());
+                status.getStyleClass().add("status-closed");
+                break;
+        }
 
-        Region statusDot = new Region();
-        statusDot.getStyleClass().add("volunteer-status-dot");
-
-        HBox statusRow = new HBox(4, statusDot, status);
+        HBox statusRow = new HBox(status);
         statusRow.setAlignment(Pos.CENTER_LEFT);
 
         VBox information = new VBox(4, title, location, statusRow);

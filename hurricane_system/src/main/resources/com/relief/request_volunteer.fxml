@@ -7,7 +7,6 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 
@@ -141,15 +140,12 @@
                                             </HBox>
 
                                             <HBox alignment="CENTER_LEFT"
-                                                  spacing="5.0">
+                                                spacing="5.0">
                                                 <children>
-                                                    <Region styleClass="request-status-dot" />
-
                                                     <Label fx:id="statusLabel"
-                                                           text=""
-                                                           styleClass="request-status-content"
-                                                           wrapText="true"
-                                                           maxWidth="Infinity" />
+                                                        text=""
+                                                        styleClass="my-request-status"
+                                                        wrapText="true" />
                                                 </children>
                                             </HBox>
                                         </children>

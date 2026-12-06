@@ -722,7 +722,7 @@
 }
 
 /* Request dropdown placeholders */
-.category-dropdown > .label,
+.category-dropdown.placeholder > .label,
 .type-dropdown.placeholder > .list-cell {
     -fx-text-fill: #A0A0A0;
 }

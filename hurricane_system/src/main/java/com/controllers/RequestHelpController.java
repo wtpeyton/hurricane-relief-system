@@ -45,6 +45,8 @@ public class RequestHelpController {
             categoryMenu.getItems().add(item);
         }
 
+        updateCategoryMenuText();
+
         // Sets the placeholder color until a type is selected
         if (typeDropdown.getValue() == null) {
             typeDropdown.getStyleClass().add("placeholder");
@@ -58,16 +60,28 @@ public class RequestHelpController {
             }
         });
     }
+
     /**
-     * Updates the text of the category menu to reflect the currently selected request types, displaying them as a comma-separated list or a default message if none are selected.
+     * Updates the text and placeholder color of the category menu
+     * based on the selected request types.
      */
     private void updateCategoryMenuText() {
         String selectedNames = categoryMenu.getItems().stream()
             .filter(item -> ((CheckMenuItem) item).isSelected())
             .map(item -> item.getText())
             .collect(Collectors.joining(", "));
+
         categoryMenu.setText(selectedNames.isEmpty() ? "Select categories" : selectedNames);
+
+        if (selectedNames.isEmpty()) {
+            if (!categoryMenu.getStyleClass().contains("placeholder")) {
+                categoryMenu.getStyleClass().add("placeholder");
+            }
+        } else {
+            categoryMenu.getStyleClass().remove("placeholder");
+        }
     }
+
     /**
      * Submits the help request with the selected types, address, and description. Validates the input and displays an error alert if submission fails.
      * @throws IOException if an input or output error occurs while submitting the request

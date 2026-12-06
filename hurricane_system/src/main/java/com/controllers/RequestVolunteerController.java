@@ -183,6 +183,24 @@ public class RequestVolunteerController {
         statusLabel.setText(formatStatus(
                 currentRequest.getStatus().name()));
 
+        // Remove the previous status color
+        statusLabel.getStyleClass().removeAll(
+                "status-submitted",
+                "status-en-route",
+                "status-in-progress",
+                "status-awaiting-additional-assistance",
+                "status-closed");
+
+        // Apply the current status color
+        String statusStyle = "status-" + currentRequest.getStatus()
+                .name().toLowerCase().replace("_", "-");
+
+        if (currentRequest.getStatus() == RequestStatus.COMPLETED) {
+            statusStyle = "status-closed";
+        }
+
+        statusLabel.getStyleClass().add(statusStyle);
+
         boolean assigned = isAssignedToCurrentUser();
         setVolunteerAssigned(assigned);
 
