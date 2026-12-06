@@ -41,6 +41,8 @@ public class DataWriter extends DataConstants {
             currentUser.put(USER_PERMISSIONS, createPermissionArray(user));
             currentUser.put(USER_CREDENTIALS, createCredentialArray(user));
             currentUser.put(USER_EQUIPMENT, createEquipmentArray(user));
+            currentUser.put(USER_DEPENDENTS, createDependentsArray(user));
+            currentUser.put(USER_PETS, createUserPetsArray(user));
             //Adding the user object to the user array.
             userArray.add(currentUser);
         }
@@ -255,6 +257,28 @@ public static boolean saveShelters(ArrayList<Shelter> shelters,
         }
         
         return equipment;
+    }
+
+    private static JSONArray createDependentsArray(User user) {
+        JSONArray dependents = new JSONArray();
+        for (Person dependent : user.getDependents()) {
+            JSONObject dependentJson = new JSONObject();
+            dependentJson.put(PERSON_NAME, dependent.getName());
+            dependentJson.put(PERSON_AGE, dependent.getAge());
+            dependents.add(dependentJson);
+        }
+        return dependents;
+    }
+
+    private static JSONArray createUserPetsArray(User user) {
+        JSONArray pets = new JSONArray();
+        for (Pet pet : user.getPets()) {
+            JSONObject petJson = new JSONObject();
+            petJson.put(PET_NAME, pet.getName());
+            petJson.put(PET_TYPE, pet.getPetType().name());
+            pets.add(petJson);
+        }
+        return pets;
     }
     /**
      * Iterates through the Shelter Supplies and converts to a JSONArray

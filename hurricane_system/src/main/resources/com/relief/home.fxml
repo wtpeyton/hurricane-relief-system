@@ -37,9 +37,9 @@
                   </ImageView>
                   <VBox spacing="2.0" minWidth="0.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <Label text="Hurricane Name" styleClass="hurricane-warning-title" wrapText="true" />
-                        <Label text="Active • Category 3" styleClass="hurricane-warning-text" wrapText="true" />
-                        <Label text="Affected ZIP Codes: 29201, 29204, 20205" styleClass="hurricane-warning-text" wrapText="true" />
+                        <Label fx:id="hurricaneNameLabel" text="Hurricane information unavailable" styleClass="hurricane-warning-title" wrapText="true" />
+                        <Label fx:id="hurricaneStatusLabel" text="" styleClass="hurricane-warning-text" wrapText="true" />
+                        <Label fx:id="hurricaneZipCodesLabel" text="" styleClass="hurricane-warning-text" wrapText="true" />
                      </children>
                   </VBox>
                </children>

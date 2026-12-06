@@ -48,6 +48,12 @@ public class DataLoader extends DataConstants {
                 ArrayList<ReliefResource> equipment = getSupplies((JSONArray) userJson.get(USER_EQUIPMENT));
 
                 User user = new User(userId, location, firstName, lastName, password, phoneNumber, permissions, credentials, equipment);
+                for (Person dependent : getDependents((JSONArray) userJson.get(USER_DEPENDENTS))) {
+                    user.addDependent(dependent);
+                }
+                for (Pet pet : getUserPets((JSONArray) userJson.get(USER_PETS))) {
+                    user.addPet(pet);
+                }
                 users.add(user);
             }
         } catch (Exception e) {
@@ -204,6 +210,7 @@ public class DataLoader extends DataConstants {
      */
     private static ArrayList<ReliefResource> getSupplies(JSONArray suppliesArray) {
         ArrayList<ReliefResource> supplies = new ArrayList<ReliefResource>();
+        if (suppliesArray == null) return supplies;
         for (Object supplyObj : suppliesArray) {
             JSONObject supplyJson = (JSONObject) supplyObj;
             UUID resourceId = UUID.fromString((String) supplyJson.get(RESOURCE_ID));
@@ -213,6 +220,30 @@ public class DataLoader extends DataConstants {
             supplies.add(new ReliefResource(resourceId, type, quantity, supplyLocation));
         }
         return supplies;
+    }
+
+    private static ArrayList<Person> getDependents(JSONArray dependentsArray) {
+        ArrayList<Person> dependents = new ArrayList<Person>();
+        if (dependentsArray == null) return dependents;
+        for (Object dependentObj : dependentsArray) {
+            JSONObject dependentJson = (JSONObject) dependentObj;
+            String name = (String) dependentJson.get(PERSON_NAME);
+            int age = ((Long) dependentJson.get(PERSON_AGE)).intValue();
+            dependents.add(new Person(name, age));
+        }
+        return dependents;
+    }
+
+    private static ArrayList<Pet> getUserPets(JSONArray petsArray) {
+        ArrayList<Pet> pets = new ArrayList<Pet>();
+        if (petsArray == null) return pets;
+        for (Object petObj : petsArray) {
+            JSONObject petJson = (JSONObject) petObj;
+            String name = (String) petJson.get(PET_NAME);
+            PetType petType = PetType.valueOf((String) petJson.get(PET_TYPE));
+            pets.add(new Pet(name, petType));
+        }
+        return pets;
     }
 
     /**
