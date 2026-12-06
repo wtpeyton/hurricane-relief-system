@@ -34,6 +34,10 @@ Users can submit requests for help, volunteers can see and respond to requests i
 - Role-based permissions
 - JSON-backed data storage for persistent system information
 
+## Product Demonstration
+
+[Surge Hurricane Relief System Final Video](https://youtu.be/lKgdyKKBE-c)
+
 ## Documents
 
 [Hurricane Relief System Figma Prototype](docs/hurricane-relief-system-prototype.pdf)
